@@ -1,5 +1,5 @@
 # Work queue: TransformClassLibrary   (updated 2026-12-27)
-Next IDs: Q007 · S001 · W012 · D006 · T001 · B011 · L001 · R001
+Next IDs: Q010 · S001 · W013 · D008 · T001 · B011 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -19,21 +19,22 @@ Next IDs: Q007 · S001 · W012 · D006 · T001 · B011 · L001 · R001
 *One card per topic, its open W- and T-items inside, ranked in the user's order (#1 first); 7 cards or fewer recommended. Only this repo's own work. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The library is released
-*Both demos run from a fresh copy with no download, GPS heights are corrected, and all 28 live tests pass. What is left is the update of `CLAUDE.md` and the release request.*
+*Both demos run from a fresh copy with no download, GPS heights are corrected, and all 28 live tests pass. What is left: the move to template v1.10, the older functions that do not pass, `CLAUDE.md`, and the release request.*
 - **Status:** Waiting
 - **Goal:** G1
-- **What:** ask Sean for the merge and the release, once `CLAUDE.md` is up to date.
+- **What:** move the repo to the current template, then ask Sean for the merge and the release.
 - **Why:** Sean wants this library released before DataClean (D002).
 - **How:** skill `merge-and-release`; the receipt for DataClean's request gets its Done line with the last commit.
 - **Then:** Sean merges and releases.
 - **Next by:** Sean
-- **Next:** answer Q006 (may Claude update `CLAUDE.md`); Claude then posts the release request.
-- **Sean's part:** Light: one question, the review of the merge, and the release
-- **Duration:** Claude 10 min (estimate), Sean 20 min
-- **Can start:** after Q006
-- **Waits on:** Sean's answer to Q006
-- **As of:** 2026-12-27 04:46
+- **Next:** answer Q007 (the template change list); Claude then starts with its Part A.
+- **Sean's part:** Light: four questions, a look at the three demos, the review of the merge, and the release
+- **Duration:** Claude 30 min (estimate), Sean 30 min
+- **Can start:** after Q007
+- **Waits on:** Sean's answers to Q006 to Q009
+- **As of:** 2026-12-27 04:47
 - **W-items:**
+  - W012 (Claude, waiting): the repo follows template v1.10, with its demos as panels; the list is `Documents/Claude/w012_template_change_list.md`; next: its Part A, after Q007
   - W010 (Claude, waiting): request REQ_DataCleanClassLibrary_W003, taken; the LiDAR-to-vehicle step is in both demos already; next: add Done to the receipt with the last commit before the release
   - W011 (Claude, waiting): `CLAUDE.md` matches the repo as it is now; the new text is ready. Resumes when: Sean answers Q006
 
@@ -59,6 +60,9 @@ Next IDs: Q007 · S001 · W012 · D006 · T001 · B011 · L001 · R001
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
 - **Q006** (asked in this repo's chat) May Claude update `CLAUDE.md` to match the repo as it is now? The new text is in Claude's work folder, `scratch\claude_md_proposed.md`. (A) Yes. (B) No: it stays as it is, and its Commands, Related repos and Gotchas sections describe the state before 2026-12-27. (W011)
+- **Q007** (through the Kit's chat, 2026-12-27) May Claude make the changes that bring this repo to IVSG template v1.10? (A) Yes, Parts A and B of `Documents/Claude/w012_template_change_list.md`: the standard setup, menu and three panel demos, and two names change: `script_demo_DataTransforms` becomes `script_demo_Transform`, and `script_demo_generatePointcloudMap` becomes the function `fcn_Transform_makePointCloudMap`. (B) Part A only: no name changes; the two old demo scripts stay in the root folder, which the template does not allow without an exception. (C) Not now: then no release either. (W012)
+- **Q008** (through the Kit's chat, 2026-12-27) What happens to the older functions in `Functions/FunctionsScripts_unUsed/` before the release? 14 of their 19 test scripts stop, no current function uses them, and in that place they are on the path and in the release check. (A) Move the folder to `Archive/`, off the path: kept in the repo, but not part of the release. Seven functions that the README describes, such as `fcn_transform_predictWheelVelocity`, are then no longer found by a user's code. (B) Repair them all first: the release waits. (C) Remove them; git history keeps them. (W009, W012)
+- **Q009** (through the Kit's chat, 2026-12-27) May Claude remove three files from the repo: `Releases/TransformClass_v2023_07_24.zip` (13 MB, an old release; IVSG repos hold no code zips) and two `.DS_Store` files (left by a Mac)? Git history keeps them. (A) Yes. (B) Only the `.DS_Store` files. (C) No. (W012)
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
