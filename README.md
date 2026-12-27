@@ -101,15 +101,15 @@ To get a local copy up and running follow these simple steps.
    ```sh
    git clone https://github.com/ivsg-psu/FeatureExtraction_DataTransforms_TransformClassLibrary
    ```
-3. Run the main code in the root of the folder (script_demo_DataTransforms.m). It adds the Functions folder to the MATLAB path for the session. Nothing is downloaded or installed.
+3. Run the main code in the root of the folder (script_demo_Transform.m). It puts this repo's folders on the MATLAB path for the session. This repo needs no libraries, so nothing is downloaded or installed.
 
-4. Confirm it works! The demo should run without errors and plot a made-up drive and its map. To test the whole library, which takes about 10 seconds, run:
+4. Confirm it works! The script starts without errors, then opens a menu of demos in its own window. Click a demo (or type its number) to watch it: it plays as panels, with buttons along the bottom to step back and forward, pause, change speed, and close. Each demo is explained in the Documents folder. To test the whole library, which takes about 2 minutes, run:
 
    ```MATLAB
    results = fcn_Transform_runAllTests;
    ```
 
-5. To make a map from recorded data, see the settings at the top of script_demo_generatePointcloudMap.m.
+5. To make a map from recorded data, type "help fcn_Transform_makePointCloudMap".
 
 <a href="#featureextraction_datatransforms_transformclasslibrary">Back to top</a>
 
@@ -120,9 +120,13 @@ To get a local copy up and running follow these simple steps.
 
 The following are the top level directories within the repository:
 <ul>
- <li>Functions folder: Contains all functions and their test scripts. The TimeRelated folder inside it holds the functions that line up sensor times. The FunctionsScripts_unUsed folder holds older functions that were set aside.</li>
+ <li>Functions folder: Contains all functions and their test scripts. The TimeRelated folder inside it holds the functions that line up sensor times.</li>
+ <li>DemoScripts folder: The demos that the menu of script_demo_Transform.m runs.</li>
  <li>Data folder: Calibration files of the mapping van, and example data.</li>
- <li>Images folder: Contains images used in the README file.</li>
+ <li>Documents folder: One explanation file per demo, and other documents.</li>
+ <li>Images folder: Contains images used in the README file and in the Documents folder.</li>
+ <li>Installer folder: The standard IVSG installer. It is not used while dependencies.json lists no libraries.</li>
+ <li>Archive folder: Older functions that were set aside. They are not on the MATLAB path.</li>
 </ul>
 
 <a href="#featureextraction_datatransforms_transformclasslibrary">Back to top</a>
@@ -131,9 +135,9 @@ The following are the top level directories within the repository:
 
 ### Dependencies
 
-The current functions, their tests and the main demo need no other library. Other libraries are used only in special cases, and are not installed automatically:
+This repo needs no other library: its dependencies.json is `[]`. Other libraries are used only in special cases, and are not installed automatically:
 
-* [FeatureExtraction_DataClean_BreakDataIntoLaps](https://github.com/ivsg-psu/FeatureExtraction_DataClean_BreakDataIntoLaps) - only for one map per lap in script_demo_generatePointcloudMap.m, an option that is off by default.
+* [FeatureExtraction_DataClean_BreakDataIntoLaps](https://github.com/ivsg-psu/FeatureExtraction_DataClean_BreakDataIntoLaps) - only for one map per lap in fcn_Transform_makePointCloudMap, an option that is off by default.
 
 * [Errata_Tutorials_DebugTools](https://github.com/ivsg-psu/Errata_Tutorials_DebugTools) and [PathPlanning_GeomTools_GeomClassLibrary](https://github.com/ivsg-psu/PathPlanning_GeomTools_GeomClassLibrary) - only for a few of the older functions.
 
@@ -162,12 +166,14 @@ Each has a test script with examples, and a header that explains its inputs and 
 | fcn_Transform_transformVehicleToENU | Moves scans from the vehicle frame to ENU |
 | fcn_Transform_transformLiDARToENU | Moves scans from the LiDAR frame straight to ENU, with the stored calibration |
 | fcn_Transform_filterPointCloudInROI | Keeps only the points inside a box |
+| fcn_Transform_makePointCloudMap | Does all steps from one recorded drive to a map, and can save it |
 | fcn_Transform_CalculateTransformation_... | Five functions, one for each step between two frames |
 | fcn_Transform_CreateTransformationMatrix, fcn_Transform_createTransformMatrix | Make a transform from a position and three angles |
 | fcn_Transform_CalculateAnglesofRotation | Gives roll, pitch and yaw from a transform |
 | fcn_Transform_CalculateAngleBetweenVectors | Gives the angle between two vectors |
 | fcn_Path_convertXYtoSXY | Gives the distance along a path |
 | fcn_Transform_runAllTests | Runs all test scripts and lists the results |
+| fcn_Transform_demoPanels, fcn_Transform_demoMenu, fcn_Transform_demoIcon | Play the demos and show their menu; copied from the IVSG template |
 
 In the TimeRelated folder:
 
@@ -186,7 +192,7 @@ In the TimeRelated folder:
 
 ### Older functions
 
-The functions below are in Functions\FunctionsScripts_unUsed. The current functions do not use them, and some of their tests do not pass. Check the angle units before use: most of them take degrees, while the current functions use radians.
+The functions below are in the Archive folder, which is not on the MATLAB path. The current functions do not use them, and most of their tests do not pass. One is known to be wrong: fcn_transform_encoderCounts gives about 39.5 times too many counts. Check the angle units before use: most of them take degrees, while the current functions use radians.
 
 #### **fcn_transform_predictWheelVelocity**
 
@@ -947,13 +953,11 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 This code is still in development (alpha testing)
 
-### Next release: what may break
+### Release notes
 
-* **GPS heights change. Do not mix older saved results with new ones.** Both functions that convert GPS positions to ENU now use the height above the WGS84 ellipsoid, which is the altitude plus GeoSep. At the test track, zUp is 34.5 m lower than before in fcn_Transform_convertLLA2ENU, and 68.9 m lower in fcn_Transform_fillGPSENUFields. On a recording with a second, independent receiver, the new heights agree with it within 0.5 m on average.
-* **GPS data must have GeoSep.** If it is missing, or all of it is NaN, both functions stop with an error. If it is zero, they warn, and take the altitude as a height above the ellipsoid already.
-* **Renamed functions.** Six functions whose names began with fcn_DataClean_ now begin with fcn_Transform_: findMatchingSensors, pullDataFromFieldAcrossAllSensors, RemoveUnlockedData, TrimByCommonGPS, splitPointCloudByTime and synchronizeGPSToLiDARTime.
-* **LiDAR field name.** fcn_Transform_transformLiDARToENU reads the field Lidar_Velodyne_Rear, as the data has it, and no longer LiDAR_Velodyne_Rear.
-* **Set aside.** Five incomplete calibration functions moved to Functions\FunctionsScripts_unUsed.
+Releases are listed newest first. Changes since the last release, and what may break, are in the revision history at the top of script_demo_Transform.m; they move here when the release is made. The most important one: GPS heights are lower than before, by 34.5 m or 68.9 m at the test track, so do not mix older saved results with new ones.
+
+* TransformClass_v2023_07_24: the first release, kept only in this repo's git history.
 
 <a href="#featureextraction_datatransforms_transformclasslibrary">Back to top</a>
 

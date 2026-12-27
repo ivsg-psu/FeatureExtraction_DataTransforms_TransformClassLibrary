@@ -50,3 +50,17 @@ Affects: help texts, README.md, the release notes. Still only assumed: that the 
 The Kit reads this, for this repo, as a pause of the part shared with DataClean: renaming the copied functions, taking in DataClean's LiDAR step, and any release. Whether it covers the whole repo is being asked of Sean. It puts D002's "released first" on hold.
 Why: an unmerged branch of January 2026 in DataClean moves many of its functions to another library, LoadRawDataToMATLAB.
 Affects: W001 (already done, on the claude/ branch only), W010, W012, the release.
+
+*D009 to D011: Sean's clicks in the Kit's chat, 2026-12-27, about 5:00 AM, passed on by the Kit's session at 5:01 AM.*
+
+## D009 · 2026-12-27, about 05:00 ET · Sean Brennan (relayed by the Kit)
+This repo goes to IVSG template v1.10: Parts A and B of `w012_template_change_list.md`, the two new names included. Renaming a library function or removing files still waits for Sean.  ← Q007 A (Kit Q392)
+Affects: W012.
+
+## D010 · 2026-12-27, about 05:00 ET · Sean Brennan (relayed by the Kit)
+The older functions move from `Functions/FunctionsScripts_unUsed/` to `Archive/`, off the path. The release notes name the seven README functions that are then no longer found.  ← Q008 A (Kit Q394)
+Affects: W009, W012, B011.
+
+## D011 · 2026-12-27, about 05:00 ET · Sean Brennan (relayed by the Kit)
+The old release zip and the two `.DS_Store` files are removed from the repo, if the zip holds nothing that git history lacks.  ← Q009 A (Kit Q393)
+Checked first: all 21 files in the zip, and all 175 objects of the git folder in it, are in this repo's history. Only 24 small attribute files that a Mac adds to a zip are not.

@@ -1,5 +1,5 @@
 # Work queue: TransformClassLibrary   (updated 2026-12-27)
-Next IDs: Q010 · S001 · W013 · D009 · T001 · B012 · L001 · R001
+Next IDs: Q010 · S001 · W013 · D012 · T002 · B012 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -10,36 +10,37 @@ Next IDs: Q010 · S001 · W013 · D009 · T001 · B012 · L001 · R001
 ## Names
 - **DataClean**: DataCleanClassLibrary, the IVSG library that loads and cleans mapping-van data.
 - **ENU, LLA**: east-north-up coordinates in meters; latitude, longitude, altitude.
-- **Live functions**: those in `Functions/` and `Functions/TimeRelated/`, not in `FunctionsScripts_unUsed/`.
+- **Live functions**: those in `Functions/` and `Functions/TimeRelated/`, not in `Archive/`.
 - **GeoSep**: the GPS field with the height of sea level above the ellipsoid; about -34 m at the test track.
 - **Sample drive**: the made-up drive with known answers from `fcn_Transform_fillSampleDrive`.
 
 ## Priorities
-*As of: 2026-12-27 04:59*
+*As of: 2026-12-27 05:28*
 *One card per topic, its open W- and T-items inside, ranked in the user's order (#1 first); 7 cards or fewer recommended. Only this repo's own work. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The library is released
-*Both demos run from a fresh copy with no download, GPS heights are corrected, and all 28 live tests pass. The release and everything shared with DataClean are paused until the related repos are compared (D008). After that: template v1.10, the older functions, `CLAUDE.md`, and the release request.*
+*The repo follows template v1.10, with a menu of three panel demos; GPS heights are corrected, and all 32 tests pass. The release and everything shared with DataClean are paused until the related repos are compared (D008). Left after that: Sean's look at the demos, the release check, `CLAUDE.md`, and the release request.*
 - **Status:** Paused
 - **Goal:** G1
-- **What:** move the repo to the current template, then ask Sean for the merge and the release.
+- **What:** run the release check, then ask Sean for the merge and the release.
 - **Why:** Sean wants this library released before DataClean (D002).
 - **How:** skill `merge-and-release`; the receipt for DataClean's request gets its Done line with the last commit.
 - **Then:** Sean merges and releases.
 - **Next by:** Sean
-- **Next:** end the pause of D008, or say what of this repo it covers; then answer Q007 (the template change list).
-- **Sean's part:** Light: four questions, a look at the three demos, the review of the merge, and the release
-- **Duration:** Claude 30 min (estimate), Sean 30 min
-- **Can start:** when Sean ends the pause
-- **Waits on:** Sean's word on the pause (D008), then the answers to Q006 to Q009
-- **As of:** 2026-12-27 04:59
+- **Next:** T001, a look at the three demos; it does not have to wait for the end of the pause.
+- **Sean's part:** Light: T001, one question, the word that ends the pause, the review of the merge, and the release
+- **Duration:** Claude 15 min (estimate), Sean 30 min
+- **Can start:** T001 now; the rest when Sean ends the pause
+- **Waits on:** Sean's word that ends the pause (D008)
+- **As of:** 2026-12-27 05:28
 - **W-items:**
-  - W012 (Claude, waiting): the repo follows template v1.10, with its demos as panels; the list is `Documents/Claude/w012_template_change_list.md`; next: its Part A, after Q007
-  - W010 (Claude, waiting): request REQ_DataCleanClassLibrary_W003, taken; the LiDAR-to-vehicle step is in both demos already; next: add Done to the receipt with the last commit before the release
+  - T001 (Sean, light): the pace, clarity and look of the three demos
+  - W012 (Claude, waiting): the release check, `fcn_DebugTools_testRepoForRelease`, passes; everything else on `Documents/Claude/w012_template_change_list.md` is done; next: ask Sean, in this repo's chat, for the one download of DebugTools that it needs, when the pause ends
+  - W010 (Claude, waiting): request REQ_DataCleanClassLibrary_W003, taken; the LiDAR-to-vehicle step is in demo 3 and in `fcn_Transform_makePointCloudMap`; next: add Done to the receipt with the last commit before the release
   - W011 (Claude, waiting): `CLAUDE.md` matches the repo as it is now; the new text is ready. Resumes when: Sean answers Q006
 
 ### #2 The set-aside functions are repaired or removed
-*`FunctionsScripts_unUsed/` holds older functions and five incomplete calibration functions, moved there on 2026-12-27. No live function needs them.*
+*`Archive/` holds older functions and five incomplete calibration functions, off the path (D010). No live function needs them.*
 - **Status:** Someday
 - **Goal:** G1
 - **What:** decide what to keep, repair that, and remove the rest.
@@ -60,18 +61,18 @@ Next IDs: Q010 · S001 · W013 · D009 · T001 · B012 · L001 · R001
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
 - **Q006** (asked in this repo's chat) May Claude update `CLAUDE.md` to match the repo as it is now? The new text is in Claude's work folder, `scratch\claude_md_proposed.md`. (A) Yes. (B) No: it stays as it is, and its Commands, Related repos and Gotchas sections describe the state before 2026-12-27. (W011)
-- **Q007** (through the Kit's chat, 2026-12-27) May Claude make the changes that bring this repo to IVSG template v1.10? (A) Yes, Parts A and B of `Documents/Claude/w012_template_change_list.md`: the standard setup, menu and three panel demos, and two names change: `script_demo_DataTransforms` becomes `script_demo_Transform`, and `script_demo_generatePointcloudMap` becomes the function `fcn_Transform_makePointCloudMap`. (B) Part A only: no name changes; the two old demo scripts stay in the root folder, which the template does not allow without an exception. (C) Not now: then no release either. (W012)
-- **Q008** (through the Kit's chat, 2026-12-27) What happens to the older functions in `Functions/FunctionsScripts_unUsed/` before the release? 14 of their 19 test scripts stop, no current function uses them, and in that place they are on the path and in the release check. (A) Move the folder to `Archive/`, off the path: kept in the repo, but not part of the release. Seven functions that the README describes, such as `fcn_transform_predictWheelVelocity`, are then no longer found by a user's code. (B) Repair them all first: the release waits. (C) Remove them; git history keeps them. (W009, W012)
-- **Q009** (through the Kit's chat, 2026-12-27) May Claude remove three files from the repo: `Releases/TransformClass_v2023_07_24.zip` (13 MB, an old release; IVSG repos hold no code zips) and two `.DS_Store` files (left by a Mac)? Git history keeps them. (A) Yes. (B) Only the `.DS_Store` files. (C) No. (W012)
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
-- none
+- **T001 The three demos, on screen** (about 5 minutes). Setup, in MATLAB: `cd('C:\Users\snb10\Desktop\GitHubRepos\IVSG\FeatureExtraction\DataTransforms\TransformClassLibrary'); script_demo_Transform`, with the branch `claude/2026-12-27-kit-add` checked out; then press Enter in the menu for each demo. Claude has checked, hidden, that every panel opens, steps back and forward, and prints nothing. To judge:
+  - 1. Pace: is each panel long enough to read, and is the moving part (panel 6 of demo 2, panel 5 of demo 3) neither too fast nor too slow?
+  - 2. Clarity: does a student who has not seen this library follow demo 1, on GeoSep?
+  - 3. Look: colors, text sizes, and anything that covers something else.
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
 - none known in the live functions
-- **B011 `fcn_transform_encoderCounts` gives 39.5 times too many counts** (2026-12-27, about 5:00 AM, found by Claude; a set-aside function, W009). Symptom: one wheel turn at 1000 counts per revolution gives 39478 counts. Expected: 1000. Cause: line 83 (and 88) multiplies the wheel's angular speed in rad/s by 2π; it should divide by 2π. Its test script does not catch it: the expected values in it are wrong too, and its author left a question about them. Status: open, not fixed; the fix changes results, so it waits on Q008.
+- **B011 `fcn_transform_encoderCounts` gives 39.5 times too many counts** (2026-12-27, about 5:00 AM, found by Claude; a set-aside function, W009). Symptom: one wheel turn at 1000 counts per revolution gives 39478 counts. Expected: 1000. Cause: line 83 (and 88) multiplies the wheel's angular speed in rad/s by 2π; it should divide by 2π. Its test script does not catch it: the expected values in it are wrong too, and its author left a question about them. Status: open, not fixed: the function is in `Archive/`, not part of the release (D010), and the README says that it is wrong.
 
 ## Rules learned (to place into the kit)
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
@@ -82,7 +83,7 @@ Next IDs: Q010 · S001 · W013 · D009 · T001 · B012 · L001 · R001
 
 **W004.** Numbers from `claudeRun_w004_heights.m` in Claude's work folder, 2026-12-27. Each SparkFun point was compared with the nearest Hemisphere point, 0.7 to 0.8 m away on average: altitude as it is, 33.9 m too high; minus GeoSep, 68.4 m too high; plus GeoSep, 0.5 m lower. The 344.189 m is a WGS84 height (D007). Assumed, not shown: that the Hemisphere's altitude is one too, and that the 0.5 m left over is antenna mounting height.
 
-**W009.** Moved to the set-aside folder on 2026-12-27, because they call functions that are not in this repo, and no demo uses them: `fcn_Transform_CalculateAnglesOffsets`, `fcn_Transform_calculateYawAndPitchOffset`, `fcn_Transform_createCalibrateMatrix`, `fcn_Transform_computeTansformationBetweenTwoPlanes`. `fcn_Transform_constructOrthonormalBasis_VehicleXaxis` went with them: its only helper was already there. Of the missing functions, `fcn_Transform_calculateRollOffset` (removed in a5b7106) and `fcn_GPSDataPreprocess` (removed in aa5982b) are in git history.
+**W009.** All in `Archive/` since 2026-12-27, about 5:05 AM; before that, in `Functions/FunctionsScripts_unUsed/`. Moved to the set-aside folder on 2026-12-27, because they call functions that are not in this repo, and no demo uses them: `fcn_Transform_CalculateAnglesOffsets`, `fcn_Transform_calculateYawAndPitchOffset`, `fcn_Transform_createCalibrateMatrix`, `fcn_Transform_computeTansformationBetweenTwoPlanes`. `fcn_Transform_constructOrthonormalBasis_VehicleXaxis` went with them: its only helper was already there. Of the missing functions, `fcn_Transform_calculateRollOffset` (removed in a5b7106) and `fcn_GPSDataPreprocess` (removed in aa5982b) are in git history.
 Test runs of 2026-12-27, between about 4:35 AM and 4:45 AM; none of these functions was changed, only moved or, for two, a called name. 5 of 19 passed: ENUToVehicleCoord, SensorCoordToENU_vehicle, determineSensorTypeOrVehicle, generateVehiclePoseDuplicates, predictWheelVelocity. 14 stopped: five ENUToSensorCoord_... scripts and the PITCH-testing one call the missing `fcn_Transform_findVehiclePoseinENU`; four SensorCoordToENU_... scripts stop inside `determineTransformMatrix`, in sensor cases that no longer work; the `determineTransformMatrix` test lacks its parameters; ENUToSensorCoord fails a check at line 404 (not looked into), and encoderCounts at line 27 (B011); the two-planes test needs GeomClassLibrary.
 In `fcn_Transform_determineTransformMatrix.m`, the "vehicle" case takes angles in radians (line 240) and the other cases in degrees (line 394).
 

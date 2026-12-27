@@ -36,6 +36,12 @@ octave-workspace
 Utilities/
 LargeData/
 
+# The demo menu's memory of which demos were shown
+Data/answersSoFar_*.mat
+
+# Folder settings files that a Mac makes
+.DS_Store
+
 # --- Claude_BrennanStarterKit (core) ---
 # Personal Claude notes and settings for this repo (one per computer and person)
 CLAUDE.local.md

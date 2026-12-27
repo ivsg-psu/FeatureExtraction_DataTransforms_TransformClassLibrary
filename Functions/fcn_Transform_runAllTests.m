@@ -7,14 +7,11 @@ function results = fcn_Transform_runAllTests(options)
 % FORMAT:
 %
 %      results = fcn_Transform_runAllTests(...
-%          (FlagIncludeSetAside=false), (NamePattern='script_test_*.m'))
+%          (NamePattern='script_test_*.m'))
 %
 % INPUTS:
 %
 %      (OPTIONAL INPUTS, as Name=Value)
-%
-%      FlagIncludeSetAside: true also runs the tests in the folder
-%      FunctionsScripts_unUsed. Default is false.
 %
 %      NamePattern: which test scripts to run. Default is all of them.
 %      Example: 'script_test_fcn_Transform_transform*.m'
@@ -49,16 +46,12 @@ function results = fcn_Transform_runAllTests(options)
 % (none)
 
 arguments
-    options.FlagIncludeSetAside = false
     options.NamePattern = 'script_test_*.m'
 end
 
 %% Main code starts here
 functionsFolder = fileparts(mfilename('fullpath'));
 testFiles = dir(fullfile(functionsFolder,'**',options.NamePattern));
-if ~options.FlagIncludeSetAside
-    testFiles = testFiles(~contains({testFiles.folder},'FunctionsScripts_unUsed'));
-end
 % The runner's own test calls the runner, so it is left out here
 testFiles = testFiles(~strcmp({testFiles.name},'script_test_fcn_Transform_runAllTests.m'));
 
@@ -68,7 +61,7 @@ FlagPassed = false(numTests,1);
 Seconds    = zeros(numTests,1);
 Message    = repmat({''},numTests,1);
 
-fprintf(1,'Running %.0f test scripts (about 1 second each)...\n',numTests);
+fprintf(1,'Running %.0f test scripts (about 1 second each; those of the demo figures take longer)...\n',numTests);
 for ith_test = 1:numTests
     startTime = tic;
     [~, testOutput, Message{ith_test}] = fcn_INTERNAL_runOneTest(fullfile(testFiles(ith_test).folder,testFiles(ith_test).name)); %#ok<ASGLU>

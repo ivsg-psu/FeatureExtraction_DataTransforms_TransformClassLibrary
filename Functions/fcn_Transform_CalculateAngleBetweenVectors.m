@@ -50,6 +50,7 @@ function angle = fcn_Transform_CalculateAngleBetweenVectors(V_1, V_2, varargin)
 %   % * Fixed N x 3 inputs, which gave 3 wrong angles instead of N
 %   % * The angle can no longer come out complex by rounding
 %   % * The name on line 1 now matches the file name
+%   % * Reads this library's own flags, not those of another library
 
 %% Debugging and Input checks
 
@@ -60,11 +61,11 @@ else
     % Check to see if we are externally setting debug mode to be "on"
     flag_do_debug = 0; % Flag to plot the results for debugging
     flag_check_inputs = 1; % Flag to perform input checking
-    MATLABFLAG_GEOMETRY_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_GEOMETRY_FLAG_CHECK_INPUTS");
-    MATLABFLAG_GEOMETRY_FLAG_DO_DEBUG = getenv("MATLABFLAG_GEOMETRY_FLAG_DO_DEBUG");
-    if ~isempty(MATLABFLAG_GEOMETRY_FLAG_CHECK_INPUTS) && ~isempty(MATLABFLAG_GEOMETRY_FLAG_DO_DEBUG)
-        flag_do_debug = str2double(MATLABFLAG_GEOMETRY_FLAG_DO_DEBUG);
-        flag_check_inputs  = str2double(MATLABFLAG_GEOMETRY_FLAG_CHECK_INPUTS);
+    MATLABFLAG_TRANSFORM_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_TRANSFORM_FLAG_CHECK_INPUTS");
+    MATLABFLAG_TRANSFORM_FLAG_DO_DEBUG = getenv("MATLABFLAG_TRANSFORM_FLAG_DO_DEBUG");
+    if ~isempty(MATLABFLAG_TRANSFORM_FLAG_CHECK_INPUTS) && ~isempty(MATLABFLAG_TRANSFORM_FLAG_DO_DEBUG)
+        flag_do_debug = str2double(MATLABFLAG_TRANSFORM_FLAG_DO_DEBUG);
+        flag_check_inputs  = str2double(MATLABFLAG_TRANSFORM_FLAG_CHECK_INPUTS);
     end
 end
 
