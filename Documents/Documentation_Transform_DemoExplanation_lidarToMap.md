@@ -42,7 +42,7 @@ For recorded data, `fcn_Transform_makePointCloudMap` does these steps, and lines
 ## Try this
 
 - Make the box smaller, for example `'X_lim',[-3 3]`: each scan adds fewer points.
-- Change `M_LidarToGPS(1,4)` by 0.5 (meters): the points of the scans no longer land in the same places. That is what a wrong calibration looks like.
+- Change `M_LidarToGPS(1,4)` by 0.5 (meters), a wrong calibration: the whole map shifts by about 0.5 m, but the points of the scans still nearly overlap. So points that overlap do not prove that the calibration is right; that needs a point whose true position is known.
 
 ## Where it is tested
 

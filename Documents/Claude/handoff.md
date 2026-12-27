@@ -1,4 +1,5 @@
-# Handoff — 2026-12-27 05:28 ET
+# Handoff — 2026-12-27 05:32 ET
+Sean rests from 5:12 AM (told by the Kit): ask nothing in the chat until Sean writes. All unattended work is done; what is left needs Sean (below).
 PAUSED (D008, 2026-12-27 04:58): the release, and everything shared with DataClean, until Sean has compared the related repos. Change nothing in `Functions/TimeRelated/` and nothing of W010 until then.
 Was doing: W012, the move to IVSG template v1.10; done but for the release check. 32 of 32 tests pass; every panel of the three demos was checked hidden. Branch `claude/2026-12-27-kit-add`.
 Files touched (uncommitted): none; for the commit, see git log.

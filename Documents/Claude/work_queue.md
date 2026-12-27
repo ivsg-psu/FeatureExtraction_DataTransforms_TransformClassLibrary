@@ -88,6 +88,7 @@ Test runs of 2026-12-27, between about 4:35 AM and 4:45 AM; none of these functi
 In `fcn_Transform_determineTransformMatrix.m`, the "vehicle" case takes angles in radians (line 240) and the other cases in degrees (line 394).
 
 ## Finished (newest first)
+- 2026-12-27 W012, all but the release check: template v1.10 (6b4f0d3). Checked after that, 5:30 AM: a fresh copy of the branch, unpacked outside the repo, runs the main demo, the menu and all three demos. Motion compensation in `fcn_Transform_makePointCloudMap` brings the largest point error from 0.91 m to 0.05 m on a made-up drive at 10 m/s; kept as a test.
 - 2026-12-27 W004, B001: GPS heights. Cause: `convertLLA2ENU` did not use GeoSep, and `fillGPSENUFields` subtracted it. Fix: both add it, in one shared function, `fcn_Transform_convertAltitudeToEllipsoidHeight`, which stops or warns when GeoSep is missing, NaN, zero or of the unexpected sign (D006). Guard: `script_test_fcn_Transform_fillGPSENUFields` compares both with the Hemisphere receiver on the 20 s recording (-0.51 m and -0.50 m on average, 1 m allowed).
 - 2026-12-27 W007: README corrected: setup, dependencies, axes, a table of the current functions.
 - 2026-12-27 W008: the 61 MB data file stays, as a recorded exception (D003).
