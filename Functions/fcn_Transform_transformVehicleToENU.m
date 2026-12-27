@@ -44,8 +44,9 @@ function [LiDAR_Data_Output,VehiclePose] = fcn_Transform_transformVehicleToENU(L
 %       converted into the ENU frame.
 %
 %   VehiclePose
-%       N_frames x 3 array:
-%           [xEast, yNorth, yawENU]
+%       N_frames x 6 array:
+%           [xEast, yNorth, zUp, roll, pitch, yaw], in meters and radians,
+%       for the vehicle frame x forward, y left, z up.
 %       Output from fcn_Transform_estimateVehiclePoseinENU.
 %
 % NOTES:
@@ -73,6 +74,9 @@ function [LiDAR_Data_Output,VehiclePose] = fcn_Transform_transformVehicleToENU(L
 %       -- updated to use external pose-estimation function
 %   2025_11_24: xfc5113@psu.edu
 %       -- standardized documentation and refined input handling
+%   2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+%       - Corrected the size and columns of VehiclePose in the help text,
+%         and named the vehicle axes; no code change
 
 %% check input arguments
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -117,7 +121,7 @@ transformed_PointCloud_ENU_Cell = cell(N_frames,1);
 
 %% 1) Estimate vehicle pose and per-frame transforms in ENU
 % This function returns:
-%   VehiclePose: [xEast, yNorth, yaw] per frame
+%   VehiclePose: [xEast, yNorth, zUp, roll, pitch, yaw] per frame
 %   M_transform_Vehicle_to_ENU_matrix: per-frame SE(3) transforms
 [VehiclePose, M_transform_Vehicle_to_ENU_matrix] = fcn_Transform_estimateVehiclePoseinENU( ...
     GPS_Front_ENU_array, GPS_LeftRear_ENU_array, GPS_RightRear_ENU_array, ...

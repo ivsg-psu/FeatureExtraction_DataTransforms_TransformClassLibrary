@@ -1,11 +1,11 @@
-function [matchedSensorNames] = fcn_DataClean_findMatchingSensors(dataStructure, sensor_identifier_string, varargin)
+function [matchedSensorNames] = fcn_Transform_findMatchingSensors(dataStructure, sensor_identifier_string, varargin)
 
-% fcn_DataClean_findMatchingSensors
+% fcn_Transform_findMatchingSensors
 % Finds which sensors have names that match a given query
 %
 % FORMAT:
 %
-%      matchedSensorNames = fcn_DataClean_findMatchingSensors(dataStructure, sensor_identifier_string, (fid))
+%      matchedSensorNames = fcn_Transform_findMatchingSensors(dataStructure, sensor_identifier_string, (fid))
 %
 % INPUTS:
 %
@@ -34,7 +34,7 @@ function [matchedSensorNames] = fcn_DataClean_findMatchingSensors(dataStructure,
 %
 % EXAMPLES:
 %
-%     See the script: script_test_fcn_DataClean_findMatchingSensors
+%     See the script: script_test_fcn_Transform_findMatchingSensors
 %     for a full test suite.
 %
 % This function was written on 2023_07_04 by S. Brennan
@@ -48,6 +48,10 @@ function [matchedSensorNames] = fcn_DataClean_findMatchingSensors(dataStructure,
 % -- updated to comments
 % -- added debug flag area
 % -- fixed fid printing error
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_Transform_findMatchingSensors
+%   % * Renamed from the DataClean library's name, so that this library no
+%   %   % longer needs DataClean; flags renamed the same way
 
 %% Debugging and Input checks
 
@@ -63,11 +67,11 @@ else
     % Check to see if we are externally setting debug mode to be "on"
     flag_do_debug = 0; % % % % Flag to plot the results for debugging
     flag_check_inputs = 1; % Flag to perform input checking
-    MATLABFLAG_DATACLEAN_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_DATACLEAN_FLAG_CHECK_INPUTS");
-    MATLABFLAG_DATACLEAN_FLAG_DO_DEBUG = getenv("MATLABFLAG_DATACLEAN_FLAG_DO_DEBUG");
-    if ~isempty(MATLABFLAG_DATACLEAN_FLAG_CHECK_INPUTS) && ~isempty(MATLABFLAG_DATACLEAN_FLAG_DO_DEBUG)
-        flag_do_debug = str2double(MATLABFLAG_DATACLEAN_FLAG_DO_DEBUG);
-        flag_check_inputs  = str2double(MATLABFLAG_DATACLEAN_FLAG_CHECK_INPUTS);
+    MATLABFLAG_TRANSFORM_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_TRANSFORM_FLAG_CHECK_INPUTS");
+    MATLABFLAG_TRANSFORM_FLAG_DO_DEBUG = getenv("MATLABFLAG_TRANSFORM_FLAG_DO_DEBUG");
+    if ~isempty(MATLABFLAG_TRANSFORM_FLAG_CHECK_INPUTS) && ~isempty(MATLABFLAG_TRANSFORM_FLAG_DO_DEBUG)
+        flag_do_debug = str2double(MATLABFLAG_TRANSFORM_FLAG_DO_DEBUG);
+        flag_check_inputs  = str2double(MATLABFLAG_TRANSFORM_FLAG_CHECK_INPUTS);
     end
 end
 

@@ -1,14 +1,13 @@
 function [VehiclePose,M_transform_Vehicle_to_ENU_cell, tforms] = fcn_Transform_estimateVehiclePoseinENU(GPSFront_ENU_array, GPSLeft_ENU_array, GPSRight_ENU_array, varargin)
-% fcn_Transform_findVehiclePoseinENU
+% fcn_Transform_estimateVehiclePoseinENU
 %
-% This function takes two GPS Antenna centers, GPSLeft_ENU and 
-% GPSRight_ENU, in ENU coordinates as a (1 x 3) vector representing 
-% [x, y, z] in meters, PITCH_vehicle_ENU in degrees and the sensor 
-% mount's offset relative to the vehicle's origin as
-% 
+% This function takes the positions of three GPS antennas (front, rear left
+% and rear right) in ENU coordinates, in meters, one row per time, and gives
+% the pose of the vehicle in ENU coordinates.
+%
 % FORMAT:
 %
-%     [VehiclePose,M_transform_VehicleOrigin_to_ENU_matrix] = fcn_Transform_findVehiclePoseinENU(GPSFront_ENU,GPSLeft_ENU, GPSRight_ENU, (RearRightGPS_offset_relative_to_VehicleOrigin), (M_calibration_GPS_to_Vehicle),(fid), (fig_num))
+%     [VehiclePose,M_transform_Vehicle_to_ENU_cell,tforms] = fcn_Transform_estimateVehiclePoseinENU(GPSFront_ENU,GPSLeft_ENU, GPSRight_ENU, (RearRightGPS_offset_relative_to_VehicleOrigin), (M_calibration_GPS_to_Vehicle),(fid), (fig_num), (ref_baseStationLLA))
 %
 % INPUTS:
 %
@@ -36,7 +35,8 @@ function [VehiclePose,M_transform_Vehicle_to_ENU_cell, tforms] = fcn_Transform_e
 % OUTPUTS:
 %
 %      VehiclePose: a Nx6 array contains vehicle pose, format: [x, y, z,
-%      roll, pitch, yaw]
+%      roll, pitch, yaw], in meters and radians. The vehicle frame is x
+%      forward, y left, z up.
 %
 %      M_transform_Vehicle_to_ENU: a transformation matrix from vehicle frame to ENU coordinate system
 %
@@ -54,6 +54,11 @@ function [VehiclePose,M_transform_Vehicle_to_ENU_cell, tforms] = fcn_Transform_e
 % Revision history
 % 2024_11_03 - Xinyu Cao, xfc5113@psu.edu
 % -- wrote the code originally
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_Transform_estimateVehiclePoseinENU
+%   % * Fixed the default antenna offset: calls with 3 inputs stopped
+%   % * Fixed the base station input, which was used as a figure number
+%   % * Named the vehicle axes and the angle unit in the help text
 
 
 % To do list:
@@ -97,7 +102,8 @@ end
 
 % Does user want to specify RearRightGPS_offset_relative_to_VehicleOrigin?
 % RearRightGPS_offset_relative_to_VehicleOrigin = load("Data\RearRightGPS_offset_relative_to_VehicleOrigin.mat");
-RearRightGPS_offset_relative_to_VehicleOrigin  = 0;
+% Default: the vehicle origin is at the rear right GPS antenna
+RearRightGPS_offset_relative_to_VehicleOrigin  = [0 0 0];
 if 4 <= nargin
     temp = varargin{1};
     if ~isempty(temp)
@@ -153,7 +159,7 @@ ref_baseStationLLA = [40.86368573 -77.83592832 344.189];
 if 8 <= nargin
     temp = varargin{5};
     if ~isempty(temp)
-        fig_num = temp;
+        ref_baseStationLLA = temp;
     end
 end
 

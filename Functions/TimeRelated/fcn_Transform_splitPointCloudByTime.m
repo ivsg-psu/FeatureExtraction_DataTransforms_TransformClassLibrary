@@ -1,6 +1,6 @@
-function [dataStructure_out, Bin_Time_Start] = fcn_DataClean_splitPointCloudByTime(dataStructure, time_offset, time_decimation, varargin)
+function [dataStructure_out, Bin_Time_Start] = fcn_Transform_splitPointCloudByTime(dataStructure, time_offset, time_decimation, varargin)
 
-% fcn_DataClean_splitPointCloudByTime
+% fcn_Transform_splitPointCloudByTime
 %
 % This function temporally splits raw LiDAR point cloud data into uniform
 % time bins using corrected LiDAR reference timestamps. It performs alignment
@@ -16,6 +16,11 @@ function [dataStructure_out, Bin_Time_Start] = fcn_DataClean_splitPointCloudByTi
 % OUTPUTS:
 %   split_LiDAR_DataStructure - struct with point clouds split into time bins
 %   Bins_timestamps           - vector of start times for each bin
+
+% Revision history:
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_Transform_splitPointCloudByTime
+%   % * Renamed from the DataClean library's name
 
 %% check input arguments
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -91,8 +96,8 @@ else
     LiDAR_Time_Ref = LiDAR_DataStructure.(TimeField);
     LiDAR_Time_Device_ns = LiDAR_DataStructure.Device_Time;
     LiDAR_Time_Device = LiDAR_Time_Device_ns*(1e-9);
-    % [GPS_ROS_Time_cell_array, GPS_units] = fcn_DataClean_pullDataFromFieldAcrossAllSensors(dataStructure, TimeField, 'gps');
-    % [GPS_Time_cell_array, ~] = fcn_DataClean_pullDataFromFieldAcrossAllSensors(dataStructure, "GPS_Time", 'gps');
+    % [GPS_ROS_Time_cell_array, GPS_units] = fcn_Transform_pullDataFromFieldAcrossAllSensors(dataStructure, TimeField, 'gps');
+    % [GPS_Time_cell_array, ~] = fcn_Transform_pullDataFromFieldAcrossAllSensors(dataStructure, "GPS_Time", 'gps');
     % N_GPS_units = length(GPS_units);
     % 
     % std_tGPS_ROS = zeros(N_GPS_units,1);

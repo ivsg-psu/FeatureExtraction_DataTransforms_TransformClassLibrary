@@ -1,9 +1,10 @@
 function LiDAR_Data_Output = fcn_Transform_transformVehicleToLiDAR(LiDAR_Data,RearRightGPS_offset_relative_to_VehicleOrigin,...
                                     M_calibration_GPS_to_Vehicle, M_transform_LiDARVelodyne_to_RearRightGPS)
-% fcn_Transform_transformLiDARToVehicle
+% fcn_Transform_transformVehicleToLiDAR
 %
-% Transforms a sequence of LiDAR point clouds from the LiDAR frame into
-% the vehicle coordinate frame using known rigid-body transformations.
+% Transforms a sequence of LiDAR point clouds from the vehicle frame (x
+% forward, y left, z up) into the LiDAR frame using known rigid-body
+% transformations. It undoes fcn_Transform_transformLiDARToVehicle.
 %
 % INPUTS:
 %   LiDAR_Data                             - A struct with field 'PointCloud' (cell array), or a raw cell array of point clouds
@@ -14,7 +15,7 @@ function LiDAR_Data_Output = fcn_Transform_transformVehicleToLiDAR(LiDAR_Data,Re
 %                                          - 4x4 homogeneous matrix: LiDAR → rear-right GPS transform
 %
 % OUTPUT:
-%   LiDAR_Data_Output                      - Same format as input, with each point cloud transformed into the vehicle frame
+%   LiDAR_Data_Output                      - Same format as input, with each point cloud transformed into the LiDAR frame
 
 
 % This function was written on 2025_04_23 by X. Cao
@@ -23,6 +24,10 @@ function LiDAR_Data_Output = fcn_Transform_transformVehicleToLiDAR(LiDAR_Data,Re
 % Revision history
 % 2025_04_23 - Xinyu Cao, xfc5113@psu.edu
 % -- wrote the code originally
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_Transform_transformVehicleToLiDAR
+%   % * Fixed a call spelled with a small c, which MATLAB did not find
+%   % * Corrected the help text, which described the opposite direction
 % -----------------------------
 
 
@@ -61,7 +66,7 @@ end
 %% Compute overall LiDAR → Vehicle transformation
 
 
-M_transform_LiDAR_to_Vehicle = fcn_Transform_calculateTransformation_LiDARVelodyneToVehicle( ...
+M_transform_LiDAR_to_Vehicle = fcn_Transform_CalculateTransformation_LiDARVelodyneToVehicle( ...
             RearRightGPS_offset_relative_to_VehicleOrigin, ...
             M_calibration_GPS_to_Vehicle, ...
             M_transform_LiDARVelodyne_to_RearRightGPS);

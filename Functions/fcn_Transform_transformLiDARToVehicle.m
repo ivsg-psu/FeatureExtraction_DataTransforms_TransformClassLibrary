@@ -3,7 +3,8 @@ function [LiDAR_Data_Output, M_transform_LiDAR_to_Vehicle] = fcn_Transform_trans
 % fcn_Transform_transformLiDARToVehicle
 %
 % Transforms a sequence of LiDAR point clouds from the LiDAR frame into
-% the vehicle coordinate frame using known rigid-body transformations.
+% the vehicle coordinate frame (x forward, y left, z up) using known
+% rigid-body transformations.
 %
 % INPUTS:
 %   LiDAR_Data                             - A struct with field 'PointCloud' (cell array), or a raw cell array of point clouds
@@ -23,6 +24,9 @@ function [LiDAR_Data_Output, M_transform_LiDAR_to_Vehicle] = fcn_Transform_trans
 % Revision history
 % 2025_04_23 - Xinyu Cao, xfc5113@psu.edu
 % -- wrote the code originally
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_Transform_transformLiDARToVehicle
+%   % * Named the vehicle axes in the help text; no code change
 % -----------------------------
 
 

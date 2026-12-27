@@ -35,15 +35,16 @@ function M_transform_Vehicle_to_ENU = fcn_Transform_CalculateTransformation_Vehi
 %
 % OUTPUTS:
 %
-%      M_transform_Vehicle_to_ENU: a transformation matrix from rear
-%      right GPS coordiante system to ENU coordinate system
+%      M_transform_Vehicle_to_ENU: a transformation (se3 object) from the
+%      vehicle coordinate system (x forward, y left, z up) to the ENU
+%      coordinate system
 %
 % DEPENDENCIES:
 %
 %
 % EXAMPLES:
 %
-%     See the script: script_fcn_Transform_CalculateTransformation_VehicleToENU
+%     See the script: script_test_fcn_Transform_CalculateTransformation_VehicleToENU
 %     for a full test suite.
 %
 % This function was written on 2024_11_03 by X. Cao
@@ -52,6 +53,10 @@ function M_transform_Vehicle_to_ENU = fcn_Transform_CalculateTransformation_Vehi
 % Revision history
 % 2024_11_03 - Xinyu Cao, xfc5113@psu.edu
 % -- wrote the code originally
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_Transform_CalculateTransformation_VehicleToENU
+%   % * Fixed the plot, which stopped with an index error
+%   % * Named the vehicle axes in the help text
 
 
 % To do list:
@@ -163,9 +168,10 @@ M_transform_Vehicle_to_ENU = se3(M_transform_RearRightGPS_to_ENU)/M_transform_Re
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if flag_do_plots
     figure(fig_num)
-    v_x_unit = M_transform_Vehicle_to_ENU(1:3,1).';
-    v_y_unit = M_transform_Vehicle_to_ENU(1:3,2).';
-    v_z_unit = M_transform_Vehicle_to_ENU(1:3,3).';
+    M_rotation_Vehicle_to_ENU = rotm(M_transform_Vehicle_to_ENU);
+    v_x_unit = M_rotation_Vehicle_to_ENU(1:3,1).';
+    v_y_unit = M_rotation_Vehicle_to_ENU(1:3,2).';
+    v_z_unit = M_rotation_Vehicle_to_ENU(1:3,3).';
     VehicleOrigin = [0 0 0];
     % Plot the Left GPS center
     quiver3(VehicleOrigin(1,1), VehicleOrigin(1,2), VehicleOrigin(1,3), v_x_unit(1,1), v_x_unit(1,2), v_x_unit(1,3), 'Color', 'b', 'LineWidth', 1);

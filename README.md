@@ -44,6 +44,8 @@ Search for this, and you will find!
     </li>
     <li><a href="#functions">Functions</li>
         <ul>
+          <li><a href="#current-functions">Current functions - GPS and LiDAR data into vehicle and ENU coordinates</li>
+          <li><a href="#older-functions">Older functions, set aside:</li>
           <li><a href="#fcn_transform_predictwheelvelocity">fcn_transform_predictWheelVelocity - Predicts wheel velocity given the vehicle's angular velocity</li>
           <li><a href="#fcn_transform_encodercounts">fcn_transform_encoderCounts - Calculates encoder counts given the wheel's velocity</li>
           <li><a href="#fcn_transform_determinesensortypeorvehicle">fcn_Transform_determineSensorTypeOrVehicle - Used for determining sensor type.</li>
@@ -72,6 +74,15 @@ Search for this, and you will find!
 
 The purpose of this set of functions is to process cartesian data by doing transformations between coordinate systems: ENU coordinates, sensor coordinates, and vehicle-body coordinates, and by calculating wheel velocities and encoder readings. 
 
+The coordinate systems are:
+
+* **ENU:** x is east, y is north, z is up, in meters from a base station.
+* **Vehicle:** x is forward, y is left, z is up.
+* **GPS:** starts at the rear right antenna; y points toward the rear left antenna, z up and x forward.
+* **LiDAR:** the frame in which the LiDAR gives its points.
+
+Roll, pitch and yaw are the turns about the x-, y- and z-axis of the vehicle. The current functions give them in radians.
+
 <a href="#featureextraction_datatransforms_transformclasslibrary">Back to top</a>
 
 ***
@@ -83,16 +94,22 @@ To get a local copy up and running follow these simple steps.
 
 ### Installation
 
-1. Make sure to run MATLAB 2020b or higher. Why? The "digitspattern" command used in the DebugTools utilities was released late 2020 and this is used heavily in the Debug routines. If debugging is shut off, then earlier MATLAB versions will likely work, and this has been tested back to 2018 releases.
+1. Use a recent MATLAB: the code is tested in R2025b. It needs the "se3" and "lla2enu" commands, which come with the Navigation Toolbox or the UAV Toolbox (either one is enough). Saving a map as a .ply file also needs the Computer Vision Toolbox.
 
 2. Clone the repo
 
    ```sh
    git clone https://github.com/ivsg-psu/FeatureExtraction_DataTransforms_TransformClassLibrary
    ```
-3. Run the main code in the root of the folder (script_demo_DataTransforms.m). This will download the required utilities for this code, unzip the zip files into a Utilities folder (.\Utilities), and update the MATLAB path to include the Utility locations. This install process will only occur the first time. Note: to force the install to occur again, delete the Utilities directory
+3. Run the main code in the root of the folder (script_demo_DataTransforms.m). It adds the Functions folder to the MATLAB path for the session. Nothing is downloaded or installed.
 
-4. Confirm it works! Run script_demo_DataTransforms. If the code works, the script should run without errors. This script produces numerous example images such as those in this README file.
+4. Confirm it works! The demo should run without errors and plot a made-up drive and its map. To test the whole library, which takes about 10 seconds, run:
+
+   ```MATLAB
+   results = fcn_Transform_runAllTests;
+   ```
+
+5. To make a map from recorded data, see the settings at the top of script_demo_generatePointcloudMap.m.
 
 <a href="#featureextraction_datatransforms_transformclasslibrary">Back to top</a>
 
@@ -103,8 +120,8 @@ To get a local copy up and running follow these simple steps.
 
 The following are the top level directories within the repository:
 <ul>
- <li>Functions folder: Contains all functions and their test scripts.</li>
- <li>Utilities: Dependencies that are utilized but not implemented in this repository are placed in the Utilities directory. These can be single files but are most often other cloned repositories.</li>
+ <li>Functions folder: Contains all functions and their test scripts. The TimeRelated folder inside it holds the functions that line up sensor times. The FunctionsScripts_unUsed folder holds older functions that were set aside.</li>
+ <li>Data folder: Calibration files of the mapping van, and example data.</li>
  <li>Images folder: Contains images used in the README file.</li>
 </ul>
 
@@ -114,16 +131,61 @@ The following are the top level directories within the repository:
 
 ### Dependencies
 
-* [Errata_Tutorials_DebugTools](https://github.com/ivsg-psu/Errata_Tutorials_DebugTools) - The DebugTools repo is used for the initial automated folder setup, and for input checking and general debugging calls within subfunctions. The repo can be found at: <https://github.com/ivsg-psu/Errata_Tutorials_DebugTools>
+The current functions, their tests and the main demo need no other library. Other libraries are used only in special cases, and are not installed automatically:
+
+* [FeatureExtraction_DataClean_BreakDataIntoLaps](https://github.com/ivsg-psu/FeatureExtraction_DataClean_BreakDataIntoLaps) - only for one map per lap in script_demo_generatePointcloudMap.m, an option that is off by default.
+
+* [Errata_Tutorials_DebugTools](https://github.com/ivsg-psu/Errata_Tutorials_DebugTools) and [PathPlanning_GeomTools_GeomClassLibrary](https://github.com/ivsg-psu/PathPlanning_GeomTools_GeomClassLibrary) - only for a few of the older functions.
 
 <a href="#featureextraction_datatransforms_transformclasslibrary">Back to top</a>
-
-The dependencies are automatically installed by running the root master script (script_demo_DataTransforms.m).
 
 ***
 
 <!-- FUNCTION DEFINITIONS -->
 ## Functions
+
+### Current functions
+
+Each has a test script with examples, and a header that explains its inputs and outputs.
+
+| Function | What it does |
+|---|---|
+| fcn_Transform_fillSampleDrive | Makes a short made-up drive, with the true answers |
+| fcn_Transform_convertLLA2ENU | Converts the GPS positions in a data structure to ENU |
+| fcn_Transform_fillGPSENUFields | Does the same for raw data |
+| fun_Transform_extractENUCoordinatesFromGPS | Takes the ENU positions of the three antennas out of a data structure |
+| fcn_Transform_constructOrthonormalBasis_GPSCoordinateSystem | Gives the axes of the GPS frame from three antenna positions |
+| fcn_Transform_estimateVehiclePoseinENU | Gives the vehicle's position, roll, pitch and yaw at each time |
+| fcn_Transform_transformLiDARToVehicle | Moves LiDAR scans to the vehicle frame |
+| fcn_Transform_transformVehicleToLiDAR | Moves them back |
+| fcn_Transform_transformVehicleToENU | Moves scans from the vehicle frame to ENU |
+| fcn_Transform_transformLiDARToENU | Moves scans from the LiDAR frame straight to ENU, with the stored calibration |
+| fcn_Transform_filterPointCloudInROI | Keeps only the points inside a box |
+| fcn_Transform_CalculateTransformation_... | Five functions, one for each step between two frames |
+| fcn_Transform_CreateTransformationMatrix, fcn_Transform_createTransformMatrix | Make a transform from a position and three angles |
+| fcn_Transform_CalculateAnglesofRotation | Gives roll, pitch and yaw from a transform |
+| fcn_Transform_CalculateAngleBetweenVectors | Gives the angle between two vectors |
+| fcn_Path_convertXYtoSXY | Gives the distance along a path |
+| fcn_Transform_runAllTests | Runs all test scripts and lists the results |
+
+In the TimeRelated folder:
+
+| Function | What it does |
+|---|---|
+| fcn_Transform_findMatchingSensors | Lists the sensors whose names contain a text |
+| fcn_Transform_pullDataFromFieldAcrossAllSensors | Collects one field from several sensors |
+| fcn_Transform_RemoveUnlockedData | Removes GPS data of poor quality |
+| fcn_Transform_TrimByCommonGPS | Starts all sensors at the same time |
+| fcn_Transform_synchronizeGPSToLiDARTime | Gives the GPS data at the time of each scan |
+| fcn_Transform_splitPointCloudByTime | Cuts scans into short pieces of time |
+
+<a href="#featureextraction_datatransforms_transformclasslibrary">Back to top</a>
+
+***
+
+### Older functions
+
+The functions below are in Functions\FunctionsScripts_unUsed. The current functions do not use them, and some of their tests do not pass. Check the angle units before use: most of them take degrees, while the current functions use radians.
 
 #### **fcn_transform_predictWheelVelocity**
 
@@ -319,7 +381,7 @@ No dependencies
 
 **Examples:**
 
-See the script: script_demo_Transforms 
+There is no example script for this function.
 
 <a href="#featureextraction_datatransforms_transformclasslibrary">Back to top</a>
 
@@ -458,6 +520,8 @@ See the script: script_test_fcn_Transform_determineTransformMatrix.m for a full 
 ***
 
 #### **fcn_Transform_findVehiclePoseinENU**
+
+Replaced by fcn_Transform_estimateVehiclePoseinENU. The old code is kept as fcn_Transform_findVehiclePoseinENU_OLD.
 
 This function takes two GPS Antenna centers, GPSLeft_ENU and 
 GPSRight_ENU, in ENU coordinates as a (1 x 3) vector representing 
@@ -700,8 +764,8 @@ No dependencies
 
 **Examples:**
 
-See the script: script_test_fcn_Transform_SensorCoordToENU
-for a full test suite.
+See the script: script_test_fcn_Transform_SensorCoordToENU_vehicle.
+The scripts for the other sensors have similar names.
 
 <a href="#featureextraction_datatransforms_transformclasslibrary">Back to top</a>
 

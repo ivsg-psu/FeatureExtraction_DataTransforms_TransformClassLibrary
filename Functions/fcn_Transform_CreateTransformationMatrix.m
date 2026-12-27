@@ -1,5 +1,5 @@
-function Transformation_Matrix = fcn_Transform_createTransformationMatrix(translation, x_angle,y_angle,z_angle)
-% fcn_Transform_createTransformationMatrix creates a homogeneous transformation matrix
+function Transformation_Matrix = fcn_Transform_CreateTransformationMatrix(translation, x_angle,y_angle,z_angle)
+% fcn_Transform_CreateTransformationMatrix creates a homogeneous transformation matrix
 % FORMAT:
 %
 %  Mtransform = fcn_Transform_CreateTransformationMatrix(translation, x_angle,y_angle,z_angle)
@@ -18,12 +18,13 @@ function Transformation_Matrix = fcn_Transform_createTransformationMatrix(transl
 %
 % OUTPUTS:
 %
-%      Transformation_Matrix: a 4x4 homogeneous transformation matrix
+%      Transformation_Matrix: the homogeneous transformation, as an se3
+%      object; tform(Transformation_Matrix) gives the 4x4 matrix
 %
 %      
 % DEPENDENCIES:
 %
-%      fcn_DebugTools_checkInputsToFunctions
+%      (none)
 %
 % EXAMPLES:   
 %
@@ -36,6 +37,10 @@ function Transformation_Matrix = fcn_Transform_createTransformationMatrix(transl
 % Revision history:
 % 2024_02_08 - xfc5113@psu.edu
 % -- original write of the code
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_Transform_CreateTransformationMatrix
+%   % * Input check now uses MATLAB's own functions, so DebugTools is not
+%   %   % needed
 
 %% Debugging and Input checks
 
@@ -69,10 +74,12 @@ if flag_check_inputs
         % Are there the right number of inputs?
         narginchk(4,4);
 
-        % Check the inputPoints input
-        fcn_DebugTools_checkInputsToFunctions(...
-            translation, '3column_of_numbers');
-       
+        % Check the translation input: numbers, in 3 columns
+        if ~isnumeric(translation) || size(translation,2)~=3 || any(isnan(translation),'all')
+            error('fcn_Transform_CreateTransformationMatrix:badTranslation',...
+                'The translation input must be numbers in 3 columns, [x y z], with no NaN values.');
+        end
+
 
 end
 %% Compute the matrix

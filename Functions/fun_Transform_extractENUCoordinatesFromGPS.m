@@ -47,6 +47,9 @@ function [GPS_SparkFun_Front_ENU, GPS_SparkFun_LeftRear_ENU, GPS_SparkFun_RightR
 % Revision history
 % 2024_11_05 - Xinyu Cao, xfc5113@psu.edu
 % -- wrote the code originally
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fun_Transform_extractENUCoordinatesFromGPS
+%   % * Calls this library's own copy of the data-pulling function
 
 
 % To do list:
@@ -130,11 +133,11 @@ end
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-[cell_array_xEast,GPS_Units_names] = fcn_DataClean_pullDataFromFieldAcrossAllSensors(dataStructure, 'xEast','GPS');
+[cell_array_xEast,GPS_Units_names] = fcn_Transform_pullDataFromFieldAcrossAllSensors(dataStructure, 'xEast','GPS');
 
-[cell_array_yNorth,~] = fcn_DataClean_pullDataFromFieldAcrossAllSensors(dataStructure, 'yNorth','GPS');
+[cell_array_yNorth,~] = fcn_Transform_pullDataFromFieldAcrossAllSensors(dataStructure, 'yNorth','GPS');
 
-[cell_array_zUp,~] = fcn_DataClean_pullDataFromFieldAcrossAllSensors(dataStructure, 'zUp','GPS');
+[cell_array_zUp,~] = fcn_Transform_pullDataFromFieldAcrossAllSensors(dataStructure, 'zUp','GPS');
 
 N_GPS_units = length(GPS_Units_names);
 
@@ -158,7 +161,7 @@ for idx_GPS_unit = 1:N_GPS_units
     end
 end
 
-[cell_array_DGPS,~] = fcn_DataClean_pullDataFromFieldAcrossAllSensors(dataStructure, 'DGPS_mode','GPS');
+[cell_array_DGPS,~] = fcn_Transform_pullDataFromFieldAcrossAllSensors(dataStructure, 'DGPS_mode','GPS');
 array_DGPS = cell2mat(cell_array_DGPS);
 % Choose the smallest DGPS mode among three GPS units as the vehicle DGPS
 % mode, smaller DGPS mode indicates poor DGPS connection

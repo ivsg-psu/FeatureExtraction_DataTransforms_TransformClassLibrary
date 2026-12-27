@@ -1,33 +1,28 @@
-function [alignedDataStructure, referenceTime] = fcn_DataClean_synchronizeGPSToLiDARTime( ...
+function [alignedDataStructure, referenceTime] = fcn_Transform_synchronizeGPSToLiDARTime( ...
     dataStructure, lidar_fieldname, varargin)
-% fcn_DataClean_synchronizeGPSToLiDARTime
+% fcn_Transform_synchronizeGPSToLiDARTime
 % ------------------------------------------------------------------------------
 % Interpolate ALL GPS fields onto LiDAR time bins.
 % Baseline time axis comes from LiDAR:
-%   - If UseDeviceTime = true (default):  ref_timestamps = LiDAR.Device_Time
-%   - Else:                               ref_timestamps = LiDAR.ROS_Time + TimeOffset
+%   ref_timestamps = LiDAR.(TimeField) + TimeOffset, in seconds
 %
 % FORMAT:
-%   alignedDataStructure = fcn_SynchronizeGPS_to_LiDARTime( ...
-%       dataStructure, GPS_units, GPS_Time_cell_array, lidar_fieldname, ...
-%       split_LiDAR_DataStructure, ...
-%       'UseDeviceTime', true, ...
+%   [alignedDataStructure, referenceTime] = fcn_Transform_synchronizeGPSToLiDARTime( ...
+%       dataStructure, lidar_fieldname, ...
+%       'TimeField', 'Device_Time', ...
 %       'TimeOffset', 0, ...
 %       'Debug', false);
 %
 % REQUIRED INPUTS:
-%   dataStructure               : struct. Contains per-GPS-unit sub-structs.
-%   GPS_units                   : 1xN cellstr. Names of GPS unit fields in dataStructure.
-%   GPS_Time_cell_array         : 1xN cell, each is numeric vector of GPS time for that unit.
-%   lidar_fieldname             : char/string. Field name for LiDAR block in aligned structure.
-%   split_LiDAR_DataStructure   : struct or table-like with LiDAR time fields:
-%                                 must contain 'Device_Time' and 'ROS_Time' (numeric vectors).
+%   dataStructure               : struct. Contains per-GPS-unit sub-structs and the LiDAR block.
+%   lidar_fieldname             : char/string. Field name of the LiDAR block in dataStructure.
 %
 % OPTIONAL NAME-VALUE PAIRS:
-%   'UseDeviceTime' (bool)      : default true. If false, use ROS_Time - TimeOffset.
-%   'TimeOffset'   (double)     : default 0. Offset in seconds applied to ROS_Time
-%                                 when UseDeviceTime == false.
-%   'Debug'        (bool)       : default false. Verbose prints and basic sanity plots.
+%   'TimeField'                 : the LiDAR time to use: 'Device_Time' (default,
+%                                 in nanoseconds), 'GPS_Time', 'ROS_Time' or
+%                                 'Bag_Time' (in seconds).
+%   'TimeOffset'   (double)     : default 0. Seconds added to the LiDAR time.
+%   'Debug'        (bool)       : default false. Prints what is done.
 %
 % OUTPUT:
 %   alignedDataStructure        : struct mirroring dataStructure with all GPS-unit
@@ -37,13 +32,18 @@ function [alignedDataStructure, referenceTime] = fcn_DataClean_synchronizeGPSToL
 % NOTES:
 %   - Time fields (name contains 'Time') are interpolated with 'linear'.
 %   - Non-time numeric vectors (len > 1) are interpolated with 'pchip'.
-%   - Extrapolation enabled to avoid edge NaNs. Adjust locally if undesired.
+%   - No extrapolation: LiDAR times outside the GPS data give NaN.
 %
 % This function was written on 2025_03_15 by X. Cao
 % Questions or comments? xfc5113@psu.edu
 % Revision history
 % 2025_03_15 - X. Cao, xfc5113@psu.edu
 % -- wrote the code originally
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_Transform_synchronizeGPSToLiDARTime
+%   % * Renamed from the DataClean library's name
+%   % * Fixed the debug print, which read an option that does not exist
+%   % * Corrected the help text: the inputs and options it listed were old
 
 %% check input arguments
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -82,7 +82,6 @@ LiDAR_DataStructure = dataStructure.(lidar_fieldname);
 alignedDataStructure.(lidar_fieldname) = LiDAR_DataStructure;
 
 %% Derive LiDAR-based baseline time bins
-% Priority: Device_Time (if UseDeviceTime), otherwise ROS_Time - TimeOffset.
 TimeField = opt.TimeField;
 TimeOffset = opt.TimeOffset;
 % 
@@ -105,13 +104,13 @@ end
 LiDAR_GPS_Time = LiDAR_Time + TimeOffset;
 
 if opt.Debug
-    fprintf('[Sync] UseDeviceTime=%d, TimeOffset=%.9f s\n', opt.UseDeviceTime, opt.TimeOffset);
+    fprintf('[Sync] TimeField=%s, TimeOffset=%.9f s\n', opt.TimeField, opt.TimeOffset);
     fprintf('[Sync] LiDAR bins: N=%d, span=[%.6f, %.6f] s\n', ...
         numel(LiDAR_GPS_Time), LiDAR_GPS_Time(1), LiDAR_GPS_Time(end));
 end
 
 %% Step: Interpolate all GPS fields to LiDAR time bins
-[GPS_Time_cell_array, GPS_units] = fcn_DataClean_pullDataFromFieldAcrossAllSensors(dataStructure, GPS_Time_Field, 'gps');
+[GPS_Time_cell_array, GPS_units] = fcn_Transform_pullDataFromFieldAcrossAllSensors(dataStructure, GPS_Time_Field, 'gps');
 
 N_gps_units = length(GPS_units);
 for idx_gps = 1:N_gps_units

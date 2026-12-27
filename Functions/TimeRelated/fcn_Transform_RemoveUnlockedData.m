@@ -1,10 +1,10 @@
-function lockedDataStruct = fcn_DataClean_RemoveUnlockedData(dataStructure)
+function lockedDataStruct = fcn_Transform_RemoveUnlockedData(dataStructure)
 
-% fcn_DataClean_RemoveUnlockedData removes unlocked GPS data from dataStructure
+% fcn_Transform_RemoveUnlockedData removes unlocked GPS data from dataStructure
 %
 % FORMAT:
 %
-% lockedDataStruct = fcn_DataClean_RemoveUnlockedData(dataStructure,method)
+% lockedDataStruct = fcn_Transform_RemoveUnlockedData(dataStructure,method)
 %
 % INPUTS:
 %
@@ -33,6 +33,9 @@ function lockedDataStruct = fcn_DataClean_RemoveUnlockedData(dataStructure)
 % 2023_10_20 - wrote the code
 % 2024_01_28 - added more comments, particularly to explain inputs more
 % clearly
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_Transform_RemoveUnlockedData
+%   % * Renamed from the DataClean library's name
 
 %% Debugging and Input checks
 flag_do_debug = 0;

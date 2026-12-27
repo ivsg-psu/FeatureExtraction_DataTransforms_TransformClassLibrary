@@ -1,11 +1,11 @@
-function [dataArray, sensorNames] = fcn_DataClean_pullDataFromFieldAcrossAllSensors(dataStructure, field_string, varargin)
-% fcn_DataClean_pullDataFromFieldAcrossAllSensors
+function [dataArray, sensorNames] = fcn_Transform_pullDataFromFieldAcrossAllSensors(dataStructure, field_string, varargin)
+% fcn_Transform_pullDataFromFieldAcrossAllSensors
 % Pulls a given field's data from all sensors. If the field does not exist,
 % it returns an empty array for that field
 %
 % FORMAT:
 %
-%      dataArray = fcn_DataClean_pullDataFromFieldAcrossAllSensors(dataStructure, field_string, (sensor_identifier_string), (entry_location), (fid), (fig_num))
+%      dataArray = fcn_Transform_pullDataFromFieldAcrossAllSensors(dataStructure, field_string, (sensor_identifier_string), (entry_location), (fid), (fig_num))
 %
 % INPUTS:
 %
@@ -49,7 +49,7 @@ function [dataArray, sensorNames] = fcn_DataClean_pullDataFromFieldAcrossAllSens
 %
 % EXAMPLES:
 %
-%     See the script: script_test_fcn_DataClean_pullDataFromFieldAcrossAllSensors
+%     See the script: script_test_fcn_Transform_pullDataFromFieldAcrossAllSensors
 %     for a full test suite.
 %
 % This function was written on 2023_06_29 by S. Brennan
@@ -65,6 +65,10 @@ function [dataArray, sensorNames] = fcn_DataClean_pullDataFromFieldAcrossAllSens
 % -- fixed bug where it breaks if query 1st or last entry in empty field
 % -- added debug modes
 % -- added fig_num input for speed
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_Transform_pullDataFromFieldAcrossAllSensors
+%   % * Renamed from the DataClean library's name, so that this library no
+%   %   % longer needs DataClean; flags renamed the same way
 
 % TO DO
 
@@ -82,11 +86,11 @@ else
     % Check to see if we are externally setting debug mode to be "on"
     flag_do_debug = 0; % % % % Flag to plot the results for debugging
     flag_check_inputs = 1; % Flag to perform input checking
-    MATLABFLAG_DATACLEAN_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_DATACLEAN_FLAG_CHECK_INPUTS");
-    MATLABFLAG_DATACLEAN_FLAG_DO_DEBUG = getenv("MATLABFLAG_DATACLEAN_FLAG_DO_DEBUG");
-    if ~isempty(MATLABFLAG_DATACLEAN_FLAG_CHECK_INPUTS) && ~isempty(MATLABFLAG_DATACLEAN_FLAG_DO_DEBUG)
-        flag_do_debug = str2double(MATLABFLAG_DATACLEAN_FLAG_DO_DEBUG);
-        flag_check_inputs  = str2double(MATLABFLAG_DATACLEAN_FLAG_CHECK_INPUTS);
+    MATLABFLAG_TRANSFORM_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_TRANSFORM_FLAG_CHECK_INPUTS");
+    MATLABFLAG_TRANSFORM_FLAG_DO_DEBUG = getenv("MATLABFLAG_TRANSFORM_FLAG_DO_DEBUG");
+    if ~isempty(MATLABFLAG_TRANSFORM_FLAG_CHECK_INPUTS) && ~isempty(MATLABFLAG_TRANSFORM_FLAG_DO_DEBUG)
+        flag_do_debug = str2double(MATLABFLAG_TRANSFORM_FLAG_DO_DEBUG);
+        flag_check_inputs  = str2double(MATLABFLAG_TRANSFORM_FLAG_CHECK_INPUTS);
     end
 end
 
@@ -181,7 +185,7 @@ end
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % Produce a list of all the sensors (each is a field in the structure)
-sensorNames = fcn_DataClean_findMatchingSensors(dataStructure, sensor_identifier_string);
+sensorNames = fcn_Transform_findMatchingSensors(dataStructure, sensor_identifier_string);
 Nsensors = length(sensorNames);
 
 if Nsensors==0

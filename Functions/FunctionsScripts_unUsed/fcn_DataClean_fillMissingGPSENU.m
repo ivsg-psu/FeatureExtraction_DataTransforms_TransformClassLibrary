@@ -83,7 +83,7 @@ end
 
 
 %% Grab GPS units
-[~, sensor_names_GPS_Time] = fcn_DataClean_pullDataFromFieldAcrossAllSensors(dataStructure, 'GPS_Time','GPS');
+[~, sensor_names_GPS_Time] = fcn_Transform_pullDataFromFieldAcrossAllSensors(dataStructure, 'GPS_Time','GPS');
 
 %% Convert LLA to ENU for all GPS units
 filled_dataStructure = dataStructure;

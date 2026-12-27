@@ -1,5 +1,5 @@
-function [trimmedDataStructure, t0] = fcn_DataClean_TrimByCommonGPS(dataStructure, varargin)
-% fcn_DataClean_TrimByCommonGPS
+function [trimmedDataStructure, t0] = fcn_Transform_TrimByCommonGPS(dataStructure, varargin)
+% fcn_Transform_TrimByCommonGPS
 % -------------------------------------------------------------------------
 % Purpose:
 %   Trim all GPS and LiDAR data streams so that they start from a common
@@ -14,8 +14,8 @@ function [trimmedDataStructure, t0] = fcn_DataClean_TrimByCommonGPS(dataStructur
 %       3) Trims each GPS sub-structure so that time >= t0.
 %       4) (Optional) Trims LiDAR scans using Device_Time (epoch ns).
 %
-%   This function is part of the DataClean library and used internally by
-%   several preprocessing and mapping pipelines.
+%   This function came from the DataClean library; the point-cloud demo of
+%   this library uses it.
 %
 % INPUTS:
 %   dataStructure
@@ -62,6 +62,8 @@ function [trimmedDataStructure, t0] = fcn_DataClean_TrimByCommonGPS(dataStructur
 %   2025_11_24: xfc5113@psu.edu
 %       -- improved heading, added detailed documentation and notes
 %       -- updated parameter list and clarified assumptions
+%   2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+%       - Renamed from the DataClean library's name
 %% check input arguments
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____                   _       

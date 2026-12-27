@@ -1,4 +1,4 @@
-function angle = fcn_Transform_calculateAngleBetweenVectors(V_1, V_2, varargin)
+function angle = fcn_Transform_CalculateAngleBetweenVectors(V_1, V_2, varargin)
 % fcn_Transform_CalculateAngleBetweenVectors calculates the angle in rad
 % between two vectors
 % two vectors given as V_1 and V_2
@@ -9,9 +9,9 @@ function angle = fcn_Transform_calculateAngleBetweenVectors(V_1, V_2, varargin)
 %
 % INPUTS:
 %
-%      V_1: a 1x3 vector
+%      V_1: a 1x3 vector, or N x 3 with one vector per row
 %
-%      V_2: a 1x3 vector
+%      V_2: the same size as V_1
 %
 %      (OPTIONAL INPUTS)
 %
@@ -45,6 +45,11 @@ function angle = fcn_Transform_calculateAngleBetweenVectors(V_1, V_2, varargin)
 % 2023_10_20 - wrote the code
 % 2024_01_28 - added more comments, particularly to explain inputs more
 % clearly
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_Transform_CalculateAngleBetweenVectors
+%   % * Fixed N x 3 inputs, which gave 3 wrong angles instead of N
+%   % * The angle can no longer come out complex by rounding
+%   % * The name on line 1 now matches the file name
 
 %% Debugging and Input checks
 
@@ -113,7 +118,11 @@ V_2_mag = vecnorm(V_2,2,2);
 V_2_unit = V_2./V_2_mag;
 % Use the cross product to calculate the angle from V_1_unit to V_2_unit
 % angle = (asin(vecnorm(cross(V_1_unit,V_2_unit,2),2,2)));
-angle = acos(dot(V_1_unit, V_2_unit));
+% The sum is along each row, so that N x 3 inputs give N angles. Rounding can
+% push the sum just past 1 or -1, where acos gives a complex number, so it is
+% held within these limits.
+cos_angle = sum(V_1_unit.*V_2_unit,2);
+angle = acos(max(min(cos_angle,1),-1));
 %% Plot the results (for debugging)?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____       _                 

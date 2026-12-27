@@ -10,11 +10,14 @@ function LiDAR_PointCloud_Transformed_Cell = fcn_Transform_transformLiDARToENU(d
 %
 % FORMAT:
 %
-%      LiDAR_PointCloudArray_ENU = fcn_Transform_CalculateTransformation_VehicleToENU(dataStructure, (fid), (fig_num))
+%      LiDAR_PointCloud_Transformed_Cell = fcn_Transform_transformLiDARToENU(dataStructure, (fid), (fig_num))
 %
 % INPUTS:
-%      
-%      dataStructure: cleaned data structure
+%
+%      dataStructure: cleaned data structure, with the ENU positions of
+%      GPS_SparkFun_Front, GPS_SparkFun_LeftRear and GPS_SparkFun_RightRear
+%      at the time of each scan, and the scans in
+%      Lidar_Velodyne_Rear.PointCloud
 %
 %
 %      fid: the fileID where to print. Default is 1, to print results to
@@ -43,6 +46,10 @@ function LiDAR_PointCloud_Transformed_Cell = fcn_Transform_transformLiDARToENU(d
 % Revision history
 % 2024_11_05 - Xinyu Cao, xfc5113@psu.edu
 % -- wrote the code originally
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_Transform_transformLiDARToENU
+%   % * Fixed the LiDAR field name: the data has Lidar_Velodyne_Rear, and
+%   %   % the function looked for LiDAR_Velodyne_Rear
 
 
 % To do list:
@@ -138,7 +145,7 @@ end
 %% Step 1 - Grab ENU data from GPS units
 [GPS_SparkFun_Front_ENU_array, GPS_SparkFun_LeftRear_ENU_array, GPS_SparkFun_RightRear_ENU_array] = fun_Transform_extractENUCoordinatesFromGPS(dataStructure);
 %% Step 2 - Grab LiDAR point cloud data
-LiDAR_Velodyne_Rear_structure = dataStructure.LiDAR_Velodyne_Rear;
+LiDAR_Velodyne_Rear_structure = dataStructure.Lidar_Velodyne_Rear;
 LiDAR_PointCloud_Cell = LiDAR_Velodyne_Rear_structure.PointCloud;
 %% Step 3 - Transform LiDAR point cloud data from LiDAR coordinate system to ENU coordinate system
 N_scans = length(LiDAR_PointCloud_Cell);

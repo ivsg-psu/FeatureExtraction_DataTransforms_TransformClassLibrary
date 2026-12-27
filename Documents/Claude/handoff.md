@@ -1,10 +1,10 @@
-# Handoff — 2026-12-27 04:17 ET
-Was doing: the kit setup of this repo (skill bc-setup, broadcast BC011); done, on branch `claude/2026-12-27-kit-add`.
+# Handoff — 2026-12-27 04:42 ET
+Was doing: correct results first, then the release (D005). W001 to W003 and W005 to W008 are finished; W004 (GPS heights, B001) waits on Sean's answer to Q005. Branch `claude/2026-12-27-kit-add`.
 Files touched (uncommitted): none; for the commit, see git log.
 Running now: nothing
-Next step: read Sean's answers to Q001 to Q004, which come through the Kit's session; then start the card that Q003 puts first (card #1 begins with W001).
-Open questions: Q001 (61 MB file), Q002 (separating from DataClean), Q003 (first goal), Q004 (vehicle axes)
-Waiting on the user: Q001 to Q004; no T-steps
-Gotchas found this session: in `CLAUDE.md`, Gotchas. Most important: do not run `script_demo_generatePointcloudMap.m` without reading them; it deletes `Utilities/` and writes files.
+Next step: when Q005 is answered, change the height line in `Functions/fcn_Transform_fillGPSENUFields.m` (line 73) and `Functions/fcn_Transform_convertLLA2ENU.m` (the GPSLLA_array line), move the B001 check in both test scripts from "Fail conditions" to the BUG cases, and run `fcn_Transform_runAllTests`. Then the release request (skill merge-and-release).
+Open questions: Q005 (which height; asked through the Kit), Q006 (may Claude update `CLAUDE.md`; asked in this repo's chat)
+Waiting on the user: Q005, Q006; no T-steps
+Gotchas found this session: `CLAUDE.md` still describes the repo before 2026-12-27 in Commands, Layout, Related repos and Gotchas (Q006); trust `README.md` and the work queue there.
 Commit message ready: none
-Context not carried over: none. Every finding comes from reading; no MATLAB was run.
+Context not carried over: none. Not tested: the point-cloud demo on a real recording, and its one-map-per-lap option (needs the BreakDataIntoLaps library).

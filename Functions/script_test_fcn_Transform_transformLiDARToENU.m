@@ -1,48 +1,50 @@
-%% script_test_fcn_Transform_transformLiDARToENU
-% This test script is used to test
-% fcn_Transform_transformLiDARToENU
-% Revision history
-% 2024_11_05 - Xinyu Cao, xfc5113@psu.edu
-% -- wrote the code originally
-%%
-Flags.flag_do_load_SICK = 0;
-Flags.flag_do_load_Velodyne = 1;
-Flags.flag_do_load_cameras = 0;
-Flags.flag_do_load_all_data = 1;
-Flags.flag_select_scan_duration = 0;
-Flags.flag_do_load_GST = 0;
-Flags.flag_do_load_VTG = 0;
+% script_test_fcn_Transform_transformLiDARToENU
+% Exercises the function: fcn_Transform_transformLiDARToENU
 
-clear Identifiers
-Identifiers.Project = 'PennDOT ADS Workzones'; % This is the project sponsoring the data collection
-Identifiers.ProjectStage = 'TestTrack'; % Can be 'Simulation', 'TestTrack', or 'OnRoad'
-Identifiers.WorkZoneScenario = 'I376ParkwayPitt'; % Can be one of the ~20 scenarios, see key
-Identifiers.WorkZoneDescriptor = 'WorkInRightLaneOfUndividedHighway'; % Can be one of the 20 descriptors, see key
-Identifiers.Treatment = 'BaseMap'; % Can be one of 9 options, see key
-Identifiers.DataSource = 'MappingVan'; % Can be 'MappingVan', 'AV', 'CV2X', etc. see key
-Identifiers.AggregationType = 'PreRun'; % Can be 'PreCalibration', 'PreRun', 'Run', 'PostRun', or 'PostCalibration'
-Identifiers.SourceBagFileName =''; % This is filled in automatically for each file
+% REVISION HISTORY:
+%
+% 2024_11_05 by Xinyu Cao, xfc5113@psu.edu
+% - wrote the code originally
+%
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the made-up sample drive, so DataClean and raw data are not needed
+% - Added checks against the known answers
 
-%% Load static LiDAR scan
-fid = 1;
-rootdirs{1} = fullfile(cd,'LargeData','2024-10-21','One Loop');
-bagQueryString = 'mapping_van_2024-10-2*';
-OneLoopCell = fcn_DataClean_loadRawDataFromDirectories(rootdirs, Identifiers,bagQueryString, fid,Flags);
+%% Set up the workspace
+close all
 
+[sampleData, truth] = fcn_Transform_fillSampleDrive(NumScans=5);
 
-%% Apply Data Clean LiDAR scan
-num_datasets = length(OneLoopCell);
-clean_dataset = {};
-CleanOneLoopCell = [];
-ref_basestation_TestTrack = [40.86368573 -77.83592832 344.189];
-fid = 1;
-for idx_dataset = 1:1
-    rawdata_current = OneLoopCell{idx_dataset};
-    cleanDataStruct = fcn_DataClean_cleanData(rawdata_current,ref_basestation_TestTrack,fid);
-    converted_dataStructure = fcn_Transform_convertLLA2ENU(cleanDataStruct);
-    filled_dataStructure = fcn_DataClean_fillMissingGPSENU(converted_dataStructure);
-    CleanOneLoopCell{idx_dataset,1} = filled_dataStructure;
-    % clean_dataset{idx_dataset} = clean_rawdata;
+% The function has no calibration input: it always uses the calibration file
+% in the Data folder. So the scans are made again here for that calibration,
+% by going backwards from the known ENU points.
+[front, rearLeft, rearRight] = fun_Transform_extractENUCoordinatesFromGPS(sampleData);
+for ith_scan = 1:5
+    M_LidarToENU = tform(fcn_Transform_CalculateTransformation_LiDARVelodyneToENU(front(ith_scan,:), rearLeft(ith_scan,:), rearRight(ith_scan,:)));
+    pointsLidar = (M_LidarToENU\[truth.PointsENU ones(size(truth.PointsENU,1),1)].').';
+    sampleData.Lidar_Velodyne_Rear.PointCloud{ith_scan}(:,1:3) = pointsLidar(:,1:3);
 end
-%% Test Case
-LiDAR_PointCloud_Transformed_Cell = fcn_Transform_transformLiDARToENU(filled_dataStructure);
+
+%% DEMO cases: figure numbers start with 1
+% DEMO case: move all scans from the LiDAR frame to ENU
+scansENU = fcn_Transform_transformLiDARToENU(sampleData);
+assert(isequal(size(scansENU),[5 1]));
+for ith_scan = 1:5
+    assert(max(abs(scansENU{ith_scan}(:,1:3)-truth.PointsENU),[],'all')<1e-9);
+end
+
+%% TEST cases: figure numbers start with 2
+% TEST case: the other columns (intensity, time) do not change
+assert(isequal(scansENU{2}(:,4:5),sampleData.Lidar_Velodyne_Rear.PointCloud{2}(:,4:5)));
+
+%% Fast Mode Tests: figure numbers start with 8
+% (none: the function has no fast mode)
+
+%% BUG cases
+% BUG: the function looked for the field LiDAR_Velodyne_Rear, and the data has
+% Lidar_Velodyne_Rear; every case above stopped
+
+%% Fail conditions
+if 1==0
+    % (none written)
+end

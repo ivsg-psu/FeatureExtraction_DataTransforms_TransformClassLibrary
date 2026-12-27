@@ -16,3 +16,22 @@ Affects: <W-IDs, files, skills>
 Set up this repo from Claude_BrennanStarterKit with profiles core, matlab.
 Why: uniform behavior across projects.
 Affects: CLAUDE.md, .claude/, Documents/Claude/.
+
+*D002 to D005: Sean's answers of 2026-12-27, 4:22 to 4:26 AM, given in the Kit's chat and passed on here by the Kit's session at 4:27 AM. The words are the Kit's, not Sean's own.*
+
+## D002 · 2026-12-27 04:26 ET · Sean Brennan (relayed by the Kit)
+Cut the loop with DataClean: keep the two small DataClean functions here under this library's own names, and make the demo and tests use saved data, so that nothing from DataClean is needed. This library is released first, once.  ← Q002 A (Kit Q373)
+Why: the two libraries needed each other, so each would have needed two releases.
+Affects: W001, W002, W006, Functions/TimeRelated/.
+
+## D003 · 2026-12-27 04:26 ET · Sean Brennan (relayed by the Kit)
+The 61 MB file `Data/MappingVanRawData_Example_20s.mat` stays, as an approved exception.  ← Q001 B (Kit Q374 A)
+Affects: W008, style_exceptions.md.
+
+## D004 · 2026-12-27 04:26 ET · Sean Brennan (relayed by the Kit)
+The vehicle frame is x forward, y left, z up.  ← Q004 A (Kit Q377)
+Affects: CLAUDE.md, README.md, help texts.
+
+## D005 · 2026-12-27 04:26 ET · Sean Brennan (relayed by the Kit; the order is partly the Kit's default, told to Sean)
+Correct results come first, then the release. Both goals stand.  ← Q003 B, then A (Kit Q372 A)
+Affects: work_queue.md, cards #1 to #4.

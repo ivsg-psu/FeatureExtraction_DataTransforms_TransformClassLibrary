@@ -40,7 +40,7 @@ function M_transform_LiDARVelodyne_to_ENU = fcn_Transform_CalculateTransformatio
 %
 % EXAMPLES:
 %
-%     See the script: script_fcn_Transform_LiDARVelodyneToENU
+%     See the script: script_test_fcn_Transform_CalculateTransformation_LiDARVelodyneToENU
 %     for a full test suite.
 %
 % This function was written on 2024_11_03 by X. Cao
@@ -49,6 +49,13 @@ function M_transform_LiDARVelodyne_to_ENU = fcn_Transform_CalculateTransformatio
 % Revision history
 % 2024_11_03 - Xinyu Cao, xfc5113@psu.edu
 % -- wrote the code originally
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_Transform_CalculateTransformation_LiDARVelodyneToENU
+%   % * Fixed the matrix product: every call stopped, because an se3 object
+%   %   % was multiplied by a plain matrix. The output is an se3 object
+%   % * The default calibration file is loaded only when needed, and is
+%   %   % found from any folder
+%   % * Fixed the figure number input and the plot
 
 
 % To do list:
@@ -91,12 +98,19 @@ if flag_check_inputs == 1
 end
 
 % Does user want to specify calibration matrix?
-M_transform_LiDARVelodyne_to_RearRightGPS = load("Data\M_transform_LiDARVelodyne_to_RearRightGPS_2024_10_23.mat");
+M_transform_LiDARVelodyne_to_RearRightGPS = [];
 if 4 <= nargin
     temp = varargin{1};
     if ~isempty(temp)
         M_transform_LiDARVelodyne_to_RearRightGPS = temp;
     end
+end
+if isempty(M_transform_LiDARVelodyne_to_RearRightGPS)
+    % Default: the calibration file in this repo's Data folder. The path is
+    % built from this function's own location, so that it is found whatever
+    % MATLAB's current folder is.
+    repo_folder = fileparts(fileparts(mfilename('fullpath')));
+    M_transform_LiDARVelodyne_to_RearRightGPS = load(fullfile(repo_folder,'Data','M_transform_LiDARVelodyne_to_RearRightGPS_2024_10_23.mat'));
 end
 
 % Does user want to specify fid?
@@ -113,7 +127,7 @@ end
 fig_num = -1;
 flag_do_plots = 0;
 if 6 <= nargin
-    temp = varargin{2};
+    temp = varargin{3};
     if ~isempty(temp)
         fig_num = temp;
         flag_do_plots = 1;
@@ -153,7 +167,7 @@ if isstruct(M_transform_LiDARVelodyne_to_RearRightGPS)
 end
 %% Step 3 - Calculate the transformation matrix       
 
-M_transform_LiDARVelodyne_to_ENU = M_transform_RearRightGPS_to_ENU*M_transform_LiDARVelodyne_to_RearRightGPS;
+M_transform_LiDARVelodyne_to_ENU = M_transform_RearRightGPS_to_ENU*se3(M_transform_LiDARVelodyne_to_RearRightGPS);
 
 
 %% Plot the results (for debugging)?
@@ -169,9 +183,10 @@ M_transform_LiDARVelodyne_to_ENU = M_transform_RearRightGPS_to_ENU*M_transform_L
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if flag_do_plots
     figure(fig_num)
-    l_x_unit = M_transform_LiDARVelodyne_to_ENU(1:3,1).';
-    l_y_unit = M_transform_LiDARVelodyne_to_ENU(1:3,2).';
-    l_z_unit = M_transform_LiDARVelodyne_to_ENU(1:3,3).';
+    M_rotation_LiDARVelodyne_to_ENU = rotm(M_transform_LiDARVelodyne_to_ENU);
+    l_x_unit = M_rotation_LiDARVelodyne_to_ENU(1:3,1).';
+    l_y_unit = M_rotation_LiDARVelodyne_to_ENU(1:3,2).';
+    l_z_unit = M_rotation_LiDARVelodyne_to_ENU(1:3,3).';
     LiDAROrigin = [0 0 0];
     % Plot the Left GPS center
     quiver3(LiDAROrigin(1,1), LiDAROrigin(1,2), LiDAROrigin(1,3), l_x_unit(1,1), l_x_unit(1,2), l_x_unit(1,3), 'Color', 'b', 'LineWidth', 1);

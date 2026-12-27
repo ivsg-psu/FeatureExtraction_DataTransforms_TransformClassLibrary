@@ -21,11 +21,11 @@ function [roll, pitch, yaw] = fcn_Transform_CalculateAnglesofRotation(M_transfor
 %
 % OUTPUTS:
 %
-%      roll: the rotation angle around x-axis
+%      roll: the rotation angle around x-axis (forward), in radians
 %
-%      pitch: the rotation angle around y-axis
+%      pitch: the rotation angle around y-axis (left), in radians
 %
-%      yaw: the rotation angle around z-axis
+%      yaw: the rotation angle around z-axis (up), in radians
 %
 %
 % DEPENDENCIES:
@@ -40,6 +40,11 @@ function [roll, pitch, yaw] = fcn_Transform_CalculateAnglesofRotation(M_transfor
 % 2023_10_20 - wrote the code
 % 2024_01_28 - added more comments, particularly to explain inputs more
 % clearly
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_Transform_CalculateAnglesofRotation
+%   % * Fixed the figure number input: calls with 3 inputs stopped
+%   % * The plot now also works when the input is an se3 object
+%   % * Named the angle unit (radians) in the help text
 
 
 %% Debugging and Input checks
@@ -90,10 +95,12 @@ end
 
 % Does user want to specify fig_num?
 fig_num = -1;
+flag_do_plots = 0;
 if 3 <= nargin
-    temp = varargin{3};
+    temp = varargin{2};
     if ~isempty(temp)
         fig_num = temp;
+        flag_do_plots = 1;
     end
 end
 
@@ -144,10 +151,11 @@ yaw = atan2(M_Rotation_VehicleOrigin_to_ENU(2,1),M_Rotation_VehicleOrigin_to_ENU
 %                           |___/
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if flag_do_plots
+    figure(fig_num)
 
-    v_x_unit = M_transform_Vehicle_to_ENU(1:3,1).';
-    v_y_unit = M_transform_Vehicle_to_ENU(1:3,2).';
-    v_z_unit = M_transform_Vehicle_to_ENU(1:3,3).';
+    v_x_unit = M_Rotation_VehicleOrigin_to_ENU(1:3,1).';
+    v_y_unit = M_Rotation_VehicleOrigin_to_ENU(1:3,2).';
+    v_z_unit = M_Rotation_VehicleOrigin_to_ENU(1:3,3).';
     VehicleOrigin = [0 0 0];
     % Plot the Left GPS center
     quiver3(VehicleOrigin(1,1), VehicleOrigin(1,2), VehicleOrigin(1,3), v_x_unit(1,1), v_x_unit(1,2), v_x_unit(1,3), 'Color', 'b', 'LineWidth', 1);
@@ -159,7 +167,7 @@ if flag_do_plots
 end
 
 if flag_do_debug
-    fprintf(fileID,'ENDING function: %s, in file: %s\n\n',st(1).name,st(1).file);
+    fprintf(1,'ENDING function: %s, in file: %s\n\n',st(1).name,st(1).file);
 end
 
 

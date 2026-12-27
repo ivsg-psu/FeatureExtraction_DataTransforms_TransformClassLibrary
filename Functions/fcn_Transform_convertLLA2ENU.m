@@ -46,6 +46,10 @@ function converted_dataStructure = fcn_Transform_convertLLA2ENU(dataStructure, v
 %     
 % 2024_09_22: xfc5113@psu.edu
 % -- wrote the code originally
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_Transform_convertLLA2ENU
+%   % * Fixed the plot, which stopped with a brace-indexing error
+%   % * Calls this library's own copy of the data-pulling function
 
 %% Debugging and Input checks
 
@@ -124,7 +128,7 @@ end
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 %% Grab GPS units
-[~, sensor_names_GPS_Time] = fcn_DataClean_pullDataFromFieldAcrossAllSensors(dataStructure, 'GPS_Time','GPS');
+[~, sensor_names_GPS_Time] = fcn_Transform_pullDataFromFieldAcrossAllSensors(dataStructure, 'GPS_Time','GPS');
 
 %% Convert LLA to ENU for all GPS units
 converted_dataStructure = dataStructure;
@@ -159,10 +163,12 @@ if flag_do_plots
     plot_colors = ['r','g','b'];
     for idx_gps_unit = 1:length(sensor_names_GPS_Time)
 
-        GPSdataStructure = converted_dataStructure{idx_gps_unit};
+        GPSdataStructure = converted_dataStructure.(sensor_names_GPS_Time{idx_gps_unit});
         GPSENU_array = [GPSdataStructure.xEast,GPSdataStructure.yNorth,GPSdataStructure.zUp];
 
-        scatter3(GPSENU_array(:,1), GPSENU_array(:,2),GPSENU_array(:,3),30,plot_colors(idx_gps_unit),'filled');
+        % Colors repeat when there are more than 3 GPS units
+        this_color = plot_colors(mod(idx_gps_unit-1,length(plot_colors))+1);
+        scatter3(GPSENU_array(:,1), GPSENU_array(:,2),GPSENU_array(:,3),30,this_color,'filled');
         hold on
         
     end 
