@@ -45,8 +45,10 @@ addpath(genpath(fullfile(repoFolder,'Functions')));
 [sampleData, truth] = fcn_Transform_fillSampleDrive(FigNum=1);
 
 %% Step 2: from latitude, longitude and altitude to ENU
-% The base station is the origin: [latitude longitude altitude], in degrees
-% and meters
+% The base station is the origin: [latitude longitude height], in degrees and
+% meters. Its height is above the WGS84 ellipsoid. The GPS units give altitudes
+% above sea level, and GeoSep; the function adds the two, which gives the
+% height above the ellipsoid.
 baseStationLLA = [40.86368573 -77.83592832 344.189]; % LTI test track
 convertedData = fcn_Transform_convertLLA2ENU(sampleData, baseStationLLA);
 
@@ -62,9 +64,9 @@ M_GPSToVehicle = truth.M_calibration_GPS_to_Vehicle;
 % vehiclePose: one row per time, [x y z roll pitch yaw], meters and radians
 vehiclePose = fcn_Transform_estimateVehiclePoseinENU(frontENU, rearLeftENU, rearRightENU, antennaOffset, M_GPSToVehicle);
 
-worstPosition = max(vecnorm(vehiclePose(:,1:2)-truth.VehiclePose(:,1:2),2,2));
-worstYaw      = max(abs(rad2deg(vehiclePose(:,6)-truth.VehiclePose(:,6))));
-fprintf(1,'Vehicle pose: at most %.3f m (east-north) and %.4f degrees (yaw) from the true pose.\n', worstPosition, worstYaw);
+worstPosition = max(vecnorm(vehiclePose(:,1:3)-truth.VehiclePose(:,1:3),2,2));
+worstAngle    = max(abs(rad2deg(vehiclePose(:,4:6)-truth.VehiclePose(:,4:6))),[],'all');
+fprintf(1,'Vehicle pose: at most %.4f m and %.4f degrees from the true pose.\n', worstPosition, worstAngle);
 
 %% Step 4: LiDAR points from the LiDAR frame to the vehicle frame
 % M_LidarToGPS: 4x4 matrix, where the LiDAR is, seen from the antenna frame

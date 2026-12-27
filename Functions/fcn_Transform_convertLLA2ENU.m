@@ -10,13 +10,19 @@ function converted_dataStructure = fcn_Transform_convertLLA2ENU(dataStructure, v
 %
 % INPUTS:
 %
-%      dataStructure: a data structure to be analyzed that includes the following
-%      fields:
+%      dataStructure: a data structure to be analyzed. Every field with 'GPS'
+%      in its name must have GPS_Time, Latitude, Longitude, Altitude and
+%      GeoSep. The height used is Altitude + GeoSep. GeoSep is expected to be
+%      negative in the contiguous United States. A missing or NaN GeoSep is
+%      an error, and a zero gives a warning: see
+%      fcn_Transform_convertAltitudeToEllipsoidHeight
 %
 %      (OPTIONAL INPUTS)
-%       
-%      ref_baseStationLLA: a array contain the LLA coordinate of the
-%      reference base station
+%
+%      ref_baseStationLLA: the base station, [latitude longitude height], in
+%      degrees and meters. The height is above the WGS84 ellipsoid, not above
+%      sea level. Default is the LTI test track's, with 344.189 m, which Sean
+%      Brennan confirmed on 2026-12-27 to be a WGS84 height
 %
 %      fid: a file ID to print results of analysis. If not entered, the
 %      console (FID = 1) is used.
@@ -32,7 +38,8 @@ function converted_dataStructure = fcn_Transform_convertLLA2ENU(dataStructure, v
 % 
 % DEPENDENCIES:
 %
-%      fcn_DebugTools_checkInputsToFunctions
+%      fcn_Transform_convertAltitudeToEllipsoidHeight
+%      fcn_Transform_pullDataFromFieldAcrossAllSensors
 %
 % EXAMPLES:
 %
@@ -50,6 +57,10 @@ function converted_dataStructure = fcn_Transform_convertLLA2ENU(dataStructure, v
 % - In fcn_Transform_convertLLA2ENU
 %   % * Fixed the plot, which stopped with a brace-indexing error
 %   % * Calls this library's own copy of the data-pulling function
+%   % * Fixed the height: GeoSep is added to the altitude. Before, it was not
+%   %   % used. zUp drops by the size of GeoSep, 34.5 m at the test track.
+%   %   % Do not mix older saved results with new ones
+%   % * A missing or NaN GeoSep is now an error, and a zero gives a warning
 
 %% Debugging and Input checks
 
@@ -135,7 +146,9 @@ converted_dataStructure = dataStructure;
 for idx_gps_unit = 1:length(sensor_names_GPS_Time)
     GPSUnitName = sensor_names_GPS_Time{idx_gps_unit};
     GPSdataStructure = dataStructure.(GPSUnitName);
-    GPSLLA_array = [GPSdataStructure.Latitude, GPSdataStructure.Longitude, GPSdataStructure.Altitude];
+    % Height above the ellipsoid: altitude plus GeoSep
+    GPS_height = fcn_Transform_convertAltitudeToEllipsoidHeight(GPSdataStructure, UnitName=GPSUnitName);
+    GPSLLA_array = [GPSdataStructure.Latitude, GPSdataStructure.Longitude, GPS_height];
     GPSENU_array = lla2enu(GPSLLA_array,ref_baseStationLLA,'ellipsoid');
     % Fill the ENU to the GPS dataStructure
     GPSdataStructure.xEast = GPSENU_array(:,1);

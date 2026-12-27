@@ -15,47 +15,29 @@ Next IDs: Q007 · S001 · W012 · D006 · T001 · B011 · L001 · R001
 - **Sample drive**: the made-up drive with known answers from `fcn_Transform_fillSampleDrive`.
 
 ## Priorities
-*As of: 2026-12-27 04:41*
+*As of: 2026-12-27 04:46*
 *One card per topic, its open W- and T-items inside, ranked in the user's order (#1 first); 7 cards or fewer recommended. Only this repo's own work. Fields and rules: skill session-handoff, cards.md.*
 
-### #1 GPS heights are correct
-*Two functions convert GPS positions to ENU and give heights 34.5 m apart. On the repo's own recording, neither matches the van's other receiver; adding GeoSep to the altitude does, within 0.5 m.*
-- **Status:** Waiting
-- **Goal:** G2
-- **What:** make both converters use the height that Sean chooses.
-- **Why:** every height in a map made with this library is off, by 34 m or 69 m on that recording if the recommended reading is right.
-- **How:** one line in each function; then the check for B001 moves from "Fail conditions" into the BUG cases of both test scripts.
-- **Then:** the release (card #2).
-- **Next by:** Sean
-- **Next:** answer Q005 (which height is right).
-- **Sean's part:** Light: one question
-- **Duration:** Claude 10 min, Sean 3 min
-- **Can start:** after Q005
-- **Waits on:** Sean's answer to Q005, asked in the Kit's chat
-- **As of:** 2026-12-27 04:41
-- **W-items:**
-  - W004 (Claude, waiting): both converters give the chosen height (B001); next: change `fcn_Transform_fillGPSENUFields.m` and `fcn_Transform_convertLLA2ENU.m`
-
-### #2 The library is released
-*Both demos run from a fresh copy with no download, and all 27 live tests pass. The height answer is still open. DataClean's LiDAR step, which it asked this library to take, is in the demos.*
+### #1 The library is released
+*Both demos run from a fresh copy with no download, GPS heights are corrected, and all 28 live tests pass. What is left is the update of `CLAUDE.md` and the release request.*
 - **Status:** Waiting
 - **Goal:** G1
-- **What:** ask Sean for the merge and the release, once the heights are settled.
+- **What:** ask Sean for the merge and the release, once `CLAUDE.md` is up to date.
 - **Why:** Sean wants this library released before DataClean (D002).
 - **How:** skill `merge-and-release`; the receipt for DataClean's request gets its Done line with the last commit.
 - **Then:** Sean merges and releases.
-- **Next by:** Claude
-- **Next:** after Q005, run all tests and prepare the release request.
-- **Sean's part:** Light: the review of the merge, and the release
-- **Duration:** Claude 30 min (estimate), Sean 20 min
-- **Can start:** after card #1
-- **Waits on:** Sean's answer to Q005
-- **As of:** 2026-12-27 04:41
+- **Next by:** Sean
+- **Next:** answer Q006 (may Claude update `CLAUDE.md`); Claude then posts the release request.
+- **Sean's part:** Light: one question, the review of the merge, and the release
+- **Duration:** Claude 10 min (estimate), Sean 20 min
+- **Can start:** after Q006
+- **Waits on:** Sean's answer to Q006
+- **As of:** 2026-12-27 04:46
 - **W-items:**
   - W010 (Claude, waiting): request REQ_DataCleanClassLibrary_W003, taken; the LiDAR-to-vehicle step is in both demos already; next: add Done to the receipt with the last commit before the release
   - W011 (Claude, waiting): `CLAUDE.md` matches the repo as it is now; the new text is ready. Resumes when: Sean answers Q006
 
-### #3 The set-aside functions are repaired or removed
+### #2 The set-aside functions are repaired or removed
 *`FunctionsScripts_unUsed/` holds older functions and five incomplete calibration functions, moved there on 2026-12-27. No live function needs them.*
 - **Status:** Someday
 - **Goal:** G1
@@ -76,7 +58,6 @@ Next IDs: Q007 · S001 · W012 · D006 · T001 · B011 · L001 · R001
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- **Q005** (asked through the Kit's chat, 2026-12-27) Which height should this library use when it converts GPS positions to ENU? Measured on the repo's 20 s recording, average height above the base station; the van's Hemisphere receiver gives -8.37 m. (A) Altitude plus GeoSep: -8.88 m. (B) Altitude as it is: +25.57 m. (C) Altitude minus GeoSep: +60.03 m. (D) Something else, for example if the base station's 344.189 m is a height above sea level. (W004)
 - **Q006** (asked in this repo's chat) May Claude update `CLAUDE.md` to match the repo as it is now? The new text is in Claude's work folder, `scratch\claude_md_proposed.md`. (A) Yes. (B) No: it stays as it is, and its Commands, Related repos and Gotchas sections describe the state before 2026-12-27. (W011)
 
 ### Tests to run
@@ -85,7 +66,7 @@ Next IDs: Q007 · S001 · W012 · D006 · T001 · B011 · L001 · R001
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
-- **B001 GPS heights are off, differently in two functions** (2026-12-27 4:28 AM, found by Claude). Symptom: on the sample drive, heights are 34.454 m too high in `fcn_Transform_convertLLA2ENU` and 68.908 m too high in `fcn_Transform_fillGPSENUFields`. Expected: the true height, if Q005 is A. Repro: the last lines of both test scripts. Status: open, waits on Q005.
+- none in the live functions; the set-aside ones are W009
 
 ## Rules learned (to place into the kit)
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
@@ -94,13 +75,14 @@ Next IDs: Q007 · S001 · W012 · D006 · T001 · B011 · L001 · R001
 ## Item notes
 *Longer records of cards, by ID, when a card would grow too long.*
 
-**W004.** Numbers from `claudeRun_w004_heights.m` in Claude's work folder, 2026-12-27. Each SparkFun point was compared with the nearest Hemisphere point, 0.7 to 0.8 m away on average: altitude as it is, 33.9 m too high; minus GeoSep, 68.4 m too high; plus GeoSep, 0.5 m lower. Assumed, not shown: that 344.189 m and the Hemisphere's altitude are heights above the ellipsoid.
+**W004.** Numbers from `claudeRun_w004_heights.m` in Claude's work folder, 2026-12-27. Each SparkFun point was compared with the nearest Hemisphere point, 0.7 to 0.8 m away on average: altitude as it is, 33.9 m too high; minus GeoSep, 68.4 m too high; plus GeoSep, 0.5 m lower. The 344.189 m is a WGS84 height (D007). Assumed, not shown: that the Hemisphere's altitude is one too, and that the 0.5 m left over is antenna mounting height.
 
 **W009.** Moved to the set-aside folder on 2026-12-27, because they call functions that are not in this repo, and no demo uses them: `fcn_Transform_CalculateAnglesOffsets`, `fcn_Transform_calculateYawAndPitchOffset`, `fcn_Transform_createCalibrateMatrix`, `fcn_Transform_computeTansformationBetweenTwoPlanes`. `fcn_Transform_constructOrthonormalBasis_VehicleXaxis` went with them: its only helper was already there. Of the missing functions, `fcn_Transform_calculateRollOffset` (removed in a5b7106) and `fcn_GPSDataPreprocess` (removed in aa5982b) are in git history.
 Test runs of 2026-12-27, between about 4:35 AM and 4:45 AM; none of these functions was changed, only moved or, for two, a called name. 5 of 19 passed: ENUToVehicleCoord, SensorCoordToENU_vehicle, determineSensorTypeOrVehicle, generateVehiclePoseDuplicates, predictWheelVelocity. 14 stopped: five ENUToSensorCoord_... scripts and the PITCH-testing one call the missing `fcn_Transform_findVehiclePoseinENU`; four SensorCoordToENU_... scripts stop inside `determineTransformMatrix`, in sensor cases that no longer work; the `determineTransformMatrix` test lacks its parameters; ENUToSensorCoord fails a check at line 404, and encoderCounts at line 27 (not looked into); the two-planes test needs GeomClassLibrary.
 In `fcn_Transform_determineTransformMatrix.m`, the "vehicle" case takes angles in radians (line 240) and the other cases in degrees (line 394).
 
 ## Finished (newest first)
+- 2026-12-27 W004, B001: GPS heights. Cause: `convertLLA2ENU` did not use GeoSep, and `fillGPSENUFields` subtracted it. Fix: both add it, in one shared function, `fcn_Transform_convertAltitudeToEllipsoidHeight`, which stops or warns when GeoSep is missing, NaN, zero or of the unexpected sign (D006). Guard: `script_test_fcn_Transform_fillGPSENUFields` compares both with the Hemisphere receiver on the 20 s recording (-0.51 m and -0.50 m on average, 1 m allowed).
 - 2026-12-27 W007: README corrected: setup, dependencies, axes, a table of the current functions.
 - 2026-12-27 W008: the 61 MB data file stays, as a recorded exception (D003).
 - 2026-12-27 W006: `fcn_Transform_runAllTests` finds and runs the tests; every live function has a test that needs no other library; 27 of 27 pass in 8 s.

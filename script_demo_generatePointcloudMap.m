@@ -51,7 +51,8 @@ flagSaveMap  = false;
 outputFolder = fullfile(repoFolder,'LargeData','PointCloudMap');
 mapName      = 'PointCloudMap';
 
-% The base station: [latitude longitude altitude], in degrees and meters
+% The base station: [latitude longitude height], in degrees and meters. The
+% height is above the WGS84 ellipsoid, not above sea level.
 baseStationLLA = [40.86368573 -77.83592832 344.189]; % LTI test track
 
 % Motion compensation: cuts each scan into short pieces, each with its own

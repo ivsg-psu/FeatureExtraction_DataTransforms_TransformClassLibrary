@@ -76,7 +76,7 @@ The purpose of this set of functions is to process cartesian data by doing trans
 
 The coordinate systems are:
 
-* **ENU:** x is east, y is north, z is up, in meters from a base station.
+* **ENU:** x is east, y is north, z is up, in meters from a base station. The height of the base station is above the WGS84 ellipsoid, not above sea level. The test track's base station is at 344.189 m, confirmed by Sean Brennan as a WGS84 height.
 * **Vehicle:** x is forward, y is left, z is up.
 * **GPS:** starts at the rear right antenna; y points toward the rear left antenna, z up and x forward.
 * **LiDAR:** the frame in which the LiDAR gives its points.
@@ -153,6 +153,7 @@ Each has a test script with examples, and a header that explains its inputs and 
 | fcn_Transform_fillSampleDrive | Makes a short made-up drive, with the true answers |
 | fcn_Transform_convertLLA2ENU | Converts the GPS positions in a data structure to ENU |
 | fcn_Transform_fillGPSENUFields | Does the same for raw data |
+| fcn_Transform_convertAltitudeToEllipsoidHeight | Gives the height above the WGS84 ellipsoid: altitude plus GeoSep |
 | fun_Transform_extractENUCoordinatesFromGPS | Takes the ENU positions of the three antennas out of a data structure |
 | fcn_Transform_constructOrthonormalBasis_GPSCoordinateSystem | Gives the axes of the GPS frame from three antenna positions |
 | fcn_Transform_estimateVehiclePoseinENU | Gives the vehicle's position, roll, pitch and yaw at each time |
@@ -945,6 +946,14 @@ Distributed under the MIT License. See `LICENSE` for more information.
 ## Major Release Versions
 
 This code is still in development (alpha testing)
+
+### Next release: what may break
+
+* **GPS heights change. Do not mix older saved results with new ones.** Both functions that convert GPS positions to ENU now use the height above the WGS84 ellipsoid, which is the altitude plus GeoSep. At the test track, zUp is 34.5 m lower than before in fcn_Transform_convertLLA2ENU, and 68.9 m lower in fcn_Transform_fillGPSENUFields. On a recording with a second, independent receiver, the new heights agree with it within 0.5 m on average.
+* **GPS data must have GeoSep.** If it is missing, or all of it is NaN, both functions stop with an error. If it is zero, they warn, and take the altitude as a height above the ellipsoid already.
+* **Renamed functions.** Six functions whose names began with fcn_DataClean_ now begin with fcn_Transform_: findMatchingSensors, pullDataFromFieldAcrossAllSensors, RemoveUnlockedData, TrimByCommonGPS, splitPointCloudByTime and synchronizeGPSToLiDARTime.
+* **LiDAR field name.** fcn_Transform_transformLiDARToENU reads the field Lidar_Velodyne_Rear, as the data has it, and no longer LiDAR_Velodyne_Rear.
+* **Set aside.** Five incomplete calibration functions moved to Functions\FunctionsScripts_unUsed.
 
 <a href="#featureextraction_datatransforms_transformclasslibrary">Back to top</a>
 

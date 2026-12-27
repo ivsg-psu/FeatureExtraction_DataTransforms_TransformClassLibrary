@@ -35,3 +35,12 @@ Affects: CLAUDE.md, README.md, help texts.
 ## D005 · 2026-12-27 04:26 ET · Sean Brennan (relayed by the Kit; the order is partly the Kit's default, told to Sean)
 Correct results come first, then the release. Both goals stand.  ← Q003 B, then A (Kit Q372 A)
 Affects: work_queue.md, cards #1 to #4.
+
+## D006 · 2026-12-27, about 04:36 ET · Sean Brennan (relayed by the Kit)
+Both functions that convert GPS positions to ENU use the altitude plus GeoSep.  ← Q005 A (Kit Q385)
+Why: on the repo's own recording this agrees with the van's Hemisphere receiver within 0.5 m; the two old formulas were 34 m and 68 m off.
+Affects: W004, B001, fcn_Transform_convertLLA2ENU, fcn_Transform_fillGPSENUFields.
+
+## D007 · 2026-12-27 04:37 ET · Sean Brennan (relayed by the Kit)
+The test track base station's 344.189 m is a height above the WGS 84 ellipsoid: "Yes, that's the altitude as per the WGS 84 datum".
+Affects: help texts, README.md, the release notes. Still only assumed: that the 0.5 m left over is antenna mounting height.

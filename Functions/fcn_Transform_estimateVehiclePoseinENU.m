@@ -29,7 +29,8 @@ function [VehiclePose,M_transform_Vehicle_to_ENU_cell, tforms] = fcn_Transform_e
 %      fig_num: a scalar integer value
 %
 %      ref_baseStationLLA: the LLA coordinates of the reference base
-%      station
+%      station, used only for the plot. The height is above the WGS84
+%      ellipsoid
 %
 %
 % OUTPUTS:
