@@ -44,3 +44,9 @@ Affects: W004, B001, fcn_Transform_convertLLA2ENU, fcn_Transform_fillGPSENUField
 ## D007 · 2026-12-27 04:37 ET · Sean Brennan (relayed by the Kit)
 The test track base station's 344.189 m is a height above the WGS 84 ellipsoid: "Yes, that's the altitude as per the WGS 84 datum".
 Affects: help texts, README.md, the release notes. Still only assumed: that the 0.5 m left over is antenna mounting height.
+
+## D008 · 2026-12-27 04:58 ET · Sean Brennan, on DataCleanClassLibrary (relayed by the Kit)
+"Let's hold on code fixes until we have the other repos available as well, as a comparison between them all is going to be necessary."
+The Kit reads this, for this repo, as a pause of the part shared with DataClean: renaming the copied functions, taking in DataClean's LiDAR step, and any release. Whether it covers the whole repo is being asked of Sean. It puts D002's "released first" on hold.
+Why: an unmerged branch of January 2026 in DataClean moves many of its functions to another library, LoadRawDataToMATLAB.
+Affects: W001 (already done, on the claude/ branch only), W010, W012, the release.

@@ -1,5 +1,5 @@
 # Work queue: TransformClassLibrary   (updated 2026-12-27)
-Next IDs: Q010 · S001 · W013 · D008 · T001 · B011 · L001 · R001
+Next IDs: Q010 · S001 · W013 · D009 · T001 · B012 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -15,24 +15,24 @@ Next IDs: Q010 · S001 · W013 · D008 · T001 · B011 · L001 · R001
 - **Sample drive**: the made-up drive with known answers from `fcn_Transform_fillSampleDrive`.
 
 ## Priorities
-*As of: 2026-12-27 04:46*
+*As of: 2026-12-27 04:59*
 *One card per topic, its open W- and T-items inside, ranked in the user's order (#1 first); 7 cards or fewer recommended. Only this repo's own work. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The library is released
-*Both demos run from a fresh copy with no download, GPS heights are corrected, and all 28 live tests pass. What is left: the move to template v1.10, the older functions that do not pass, `CLAUDE.md`, and the release request.*
-- **Status:** Waiting
+*Both demos run from a fresh copy with no download, GPS heights are corrected, and all 28 live tests pass. The release and everything shared with DataClean are paused until the related repos are compared (D008). After that: template v1.10, the older functions, `CLAUDE.md`, and the release request.*
+- **Status:** Paused
 - **Goal:** G1
 - **What:** move the repo to the current template, then ask Sean for the merge and the release.
 - **Why:** Sean wants this library released before DataClean (D002).
 - **How:** skill `merge-and-release`; the receipt for DataClean's request gets its Done line with the last commit.
 - **Then:** Sean merges and releases.
 - **Next by:** Sean
-- **Next:** answer Q007 (the template change list); Claude then starts with its Part A.
+- **Next:** end the pause of D008, or say what of this repo it covers; then answer Q007 (the template change list).
 - **Sean's part:** Light: four questions, a look at the three demos, the review of the merge, and the release
 - **Duration:** Claude 30 min (estimate), Sean 30 min
-- **Can start:** after Q007
-- **Waits on:** Sean's answers to Q006 to Q009
-- **As of:** 2026-12-27 04:47
+- **Can start:** when Sean ends the pause
+- **Waits on:** Sean's word on the pause (D008), then the answers to Q006 to Q009
+- **As of:** 2026-12-27 04:59
 - **W-items:**
   - W012 (Claude, waiting): the repo follows template v1.10, with its demos as panels; the list is `Documents/Claude/w012_template_change_list.md`; next: its Part A, after Q007
   - W010 (Claude, waiting): request REQ_DataCleanClassLibrary_W003, taken; the LiDAR-to-vehicle step is in both demos already; next: add Done to the receipt with the last commit before the release
@@ -70,7 +70,8 @@ Next IDs: Q010 · S001 · W013 · D008 · T001 · B011 · L001 · R001
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
-- none in the live functions; the set-aside ones are W009
+- none known in the live functions
+- **B011 `fcn_transform_encoderCounts` gives 39.5 times too many counts** (2026-12-27, about 5:00 AM, found by Claude; a set-aside function, W009). Symptom: one wheel turn at 1000 counts per revolution gives 39478 counts. Expected: 1000. Cause: line 83 (and 88) multiplies the wheel's angular speed in rad/s by 2π; it should divide by 2π. Its test script does not catch it: the expected values in it are wrong too, and its author left a question about them. Status: open, not fixed; the fix changes results, so it waits on Q008.
 
 ## Rules learned (to place into the kit)
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
@@ -82,7 +83,7 @@ Next IDs: Q010 · S001 · W013 · D008 · T001 · B011 · L001 · R001
 **W004.** Numbers from `claudeRun_w004_heights.m` in Claude's work folder, 2026-12-27. Each SparkFun point was compared with the nearest Hemisphere point, 0.7 to 0.8 m away on average: altitude as it is, 33.9 m too high; minus GeoSep, 68.4 m too high; plus GeoSep, 0.5 m lower. The 344.189 m is a WGS84 height (D007). Assumed, not shown: that the Hemisphere's altitude is one too, and that the 0.5 m left over is antenna mounting height.
 
 **W009.** Moved to the set-aside folder on 2026-12-27, because they call functions that are not in this repo, and no demo uses them: `fcn_Transform_CalculateAnglesOffsets`, `fcn_Transform_calculateYawAndPitchOffset`, `fcn_Transform_createCalibrateMatrix`, `fcn_Transform_computeTansformationBetweenTwoPlanes`. `fcn_Transform_constructOrthonormalBasis_VehicleXaxis` went with them: its only helper was already there. Of the missing functions, `fcn_Transform_calculateRollOffset` (removed in a5b7106) and `fcn_GPSDataPreprocess` (removed in aa5982b) are in git history.
-Test runs of 2026-12-27, between about 4:35 AM and 4:45 AM; none of these functions was changed, only moved or, for two, a called name. 5 of 19 passed: ENUToVehicleCoord, SensorCoordToENU_vehicle, determineSensorTypeOrVehicle, generateVehiclePoseDuplicates, predictWheelVelocity. 14 stopped: five ENUToSensorCoord_... scripts and the PITCH-testing one call the missing `fcn_Transform_findVehiclePoseinENU`; four SensorCoordToENU_... scripts stop inside `determineTransformMatrix`, in sensor cases that no longer work; the `determineTransformMatrix` test lacks its parameters; ENUToSensorCoord fails a check at line 404, and encoderCounts at line 27 (not looked into); the two-planes test needs GeomClassLibrary.
+Test runs of 2026-12-27, between about 4:35 AM and 4:45 AM; none of these functions was changed, only moved or, for two, a called name. 5 of 19 passed: ENUToVehicleCoord, SensorCoordToENU_vehicle, determineSensorTypeOrVehicle, generateVehiclePoseDuplicates, predictWheelVelocity. 14 stopped: five ENUToSensorCoord_... scripts and the PITCH-testing one call the missing `fcn_Transform_findVehiclePoseinENU`; four SensorCoordToENU_... scripts stop inside `determineTransformMatrix`, in sensor cases that no longer work; the `determineTransformMatrix` test lacks its parameters; ENUToSensorCoord fails a check at line 404 (not looked into), and encoderCounts at line 27 (B011); the two-planes test needs GeomClassLibrary.
 In `fcn_Transform_determineTransformMatrix.m`, the "vehicle" case takes angles in radians (line 240) and the other cases in degrees (line 394).
 
 ## Finished (newest first)
