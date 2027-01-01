@@ -4,7 +4,7 @@ function pathSXY = fcn_Path_convertXYtoSXY(X,Y)
 %
 % FORMAT: 
 %
-%     traversal = fcn_Path_convertXYtoSXY(X,Y)
+%     pathSXY = fcn_Path_convertXYtoSXY(X,Y)
 %
 % INPUTS:
 %
@@ -17,6 +17,10 @@ function pathSXY = fcn_Path_convertXYtoSXY(X,Y)
 %         X: an N x 1 vector of X positions
 %         Y: an N x 1 vector of Y positions
 %
+% DEPENDENCIES:
+%
+%     (none)
+%
 % EXAMPLES:
 %      
 %     See the script:
@@ -26,11 +30,18 @@ function pathSXY = fcn_Path_convertXYtoSXY(X,Y)
 % This function was written on 2020_11_16 by S. Brennan
 % Questions or comments? sbrennan@psu.edu 
 
-% Revision history:
+% REVISION HISTORY:
 %     2020_11_16:
 %     - wrote the code
+%
+% 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Section titles and header as in template v1.11; no change to the results
+
+% TO-DO:
+% (none)
 
 
+%% Debugging and Input checks
 flag_do_debug = 0; % Flag to plot the results for debugging
 flag_check_inputs = 1; % Flag to perform input checking
 
@@ -40,7 +51,7 @@ if flag_do_debug
 end
 
 
-%% check input arguments
+%% check input arguments?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____                   _       
 %  |_   _|                 | |      
@@ -66,7 +77,7 @@ if flag_check_inputs == 1
 
 end
 
-%% Solve for the circle
+%% Main code
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   __  __       _       
 %  |  \/  |     (_)      
@@ -83,7 +94,7 @@ path_S = [0; cumsum(path_dist)];
 pathSXY = [path_S path];
 
 
-%% Any debugging?
+%% Plot the results (for debugging)?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____       _                 
 %  |  __ \     | |                
@@ -101,4 +112,4 @@ end
 if flag_do_debug
     fprintf(1,'ENDING function: %s, in file: %s\n\n',st(1).name,st(1).file); 
 end
-end
+end % Ends main function

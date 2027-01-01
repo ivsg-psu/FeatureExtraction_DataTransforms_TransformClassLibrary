@@ -1,5 +1,7 @@
 % script_test_fcn_Transform_CalculateTransformation_VehicleToENU
 % Exercises the function: fcn_Transform_CalculateTransformation_VehicleToENU
+%
+% IVSG template: test script v1.3 (2026-12-28)
 
 % REVISION HISTORY:
 %
@@ -10,6 +12,13 @@
 % - Uses the made-up sample drive, so DataClean and raw data are not needed
 % - Added checks against the known answers
 % - Renamed from script_test_fcn_Transform_VehicleToENU
+%
+% 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Section titles and case numbers as in template v1.11; same checks
+% - Added a fast mode case: FigNum = -1 makes no figure
+
+% TO-DO:
+% (none)
 
 %% Set up the workspace
 close all
@@ -19,22 +28,107 @@ close all
 antennaOffset  = truth.RearRightGPS_offset_relative_to_VehicleOrigin;
 M_GPSToVehicle = truth.M_calibration_GPS_to_Vehicle;
 
-%% DEMO cases: figure numbers start with 1
-% DEMO case: where the vehicle origin is, from three antenna positions
+%% Code demos start here
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%   _____                              ____   __    _____          _
+%  |  __ \                            / __ \ / _|  / ____|        | |
+%  | |  | | ___ _ __ ___   ___  ___  | |  | | |_  | |     ___   __| | ___
+%  | |  | |/ _ \ '_ ` _ \ / _ \/ __| | |  | |  _| | |    / _ \ / _` |/ _ \
+%  | |__| |  __/ | | | | | (_) \__ \ | |__| | |   | |___| (_) | (_| |  __/
+%  |_____/ \___|_| |_| |_|\___/|___/  \____/|_|    \_____\___/ \__,_|\___|
+%
+%
+% See: https://patorjk.com/software/taag/#p=display&f=Big&t=Demos%20Of%20Code
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Figures start with 1
+
+close all;
+fprintf(1,'Figure: 1XXXXXX: DEMO cases\n');
+
+%% DEMO case: where the vehicle origin is, from three antenna positions
+figNum = 10001;
+titleString = 'DEMO case: where the vehicle origin is, from three antenna positions';
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+
 M_VehicleToENU = fcn_Transform_CalculateTransformation_VehicleToENU(front(1,:), rearLeft(1,:), rearRight(1,:), antennaOffset, M_GPSToVehicle);
+
+% For automatic testing only: check the results
 assert(max(abs(transform(M_VehicleToENU,[0 0 0])-truth.VehiclePose(1,1:3)))<1e-9);
 
-%% TEST cases: figure numbers start with 2
-% TEST case: x is forward, y is left and z is up, on level ground heading north
+%% Check assertions for basic path operations and function testing
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                              _   _
+%      /\                     | | (_)
+%     /  \   ___ ___  ___ _ __| |_ _  ___  _ __  ___
+%    / /\ \ / __/ __|/ _ \ '__| __| |/ _ \| '_ \/ __|
+%   / ____ \\__ \__ \  __/ |  | |_| | (_) | | | \__ \
+%  /_/    \_\___/___/\___|_|   \__|_|\___/|_| |_|___/
+%
+%
+% See: https://patorjk.com/software/taag/#p=display&f=Big&t=Assertions
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Figures start with 2
+
+close all;
+fprintf(1,'Figure: 2XXXXXX: TEST cases\n');
+
+%% TEST case: x is forward, y is left and z is up, on level ground heading north
+figNum = 20001;
+titleString = 'TEST case: x is forward, y is left and z is up, on level ground heading north';
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+
 M_VehicleToENU = fcn_Transform_CalculateTransformation_VehicleToENU([100 203 5],[99 200 5],[101 200 5],[0 0 0],eye(4));
 assert(max(abs(transform(M_VehicleToENU,[1 0 0; 0 1 0; 0 0 1])-([101 200 5]+[0 1 0; -1 0 0; 0 0 1])),[],'all')<1e-12);
 
-%% Fast Mode Tests: figure numbers start with 8
-% (none: the function has no fast mode)
+%% Fast Mode Tests
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%  ______        _     __  __           _        _______        _
+% |  ____|      | |   |  \/  |         | |      |__   __|      | |
+% | |__ __ _ ___| |_  | \  / | ___   __| | ___     | | ___  ___| |_ ___
+% |  __/ _` / __| __| | |\/| |/ _ \ / _` |/ _ \    | |/ _ \/ __| __/ __|
+% | | | (_| \__ \ |_  | |  | | (_) | (_| |  __/    | |  __/\__ \ |_\__ \
+% |_|  \__,_|___/\__| |_|  |_|\___/ \__,_|\___|    |_|\___||___/\__|___/
+%
+%
+% See: http://patorjk.com/software/taag/#p=display&f=Big&t=Fast%20Mode%20Tests
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Figures start with 8
+
+close all;
+fprintf(1,'Figure: 8XXXXXX: FAST mode cases\n');
+
+%% FAST mode: FigNum = -1 makes no figure
+figNum = 80001;
+titleString = 'FAST mode: FigNum = -1 makes no figure';
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+
+numFiguresBefore = length(findall(groot,'Type','figure'));
+M_plain = fcn_Transform_CalculateTransformation_VehicleToENU(front(1,:), rearLeft(1,:), rearRight(1,:), antennaOffset, M_GPSToVehicle);
+M_fast  = fcn_Transform_CalculateTransformation_VehicleToENU(front(1,:), rearLeft(1,:), rearRight(1,:), antennaOffset, M_GPSToVehicle, [], -1);
+assert(isequal(tform(M_fast),tform(M_plain)));
+assert(length(findall(groot,'Type','figure'))==numFiguresBefore);
 
 %% BUG cases
-% BUG: the plot stopped with an index error
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%  ____  _    _  _____
+% |  _ \| |  | |/ ____|
+% | |_) | |  | | |  __    ___ __ _ ___  ___  ___
+% |  _ <| |  | | | |_ |  / __/ _` / __|/ _ \/ __|
+% | |_) | |__| | |__| | | (_| (_| \__ \  __/\__ \
+% |____/ \____/ \_____|  \___\__,_|___/\___||___/
+%
+% See: http://patorjk.com/software/taag/#p=display&v=0&f=Big&t=BUG%20cases
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% All bug case figures start with the number 9
+
+%% BUG case: the plot stopped with an index error
 figNum = 90003;
+titleString = 'BUG case: the plot stopped with an index error';
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+
 fcn_Transform_CalculateTransformation_VehicleToENU(front(1,:), rearLeft(1,:), rearRight(1,:), antennaOffset, M_GPSToVehicle, [], figNum);
 assert(~isempty(findall(groot,'Type','figure','Number',figNum)));
 
@@ -42,3 +136,15 @@ assert(~isempty(findall(groot,'Type','figure','Number',figNum)));
 if 1==0
     % (none written)
 end
+
+%% Functions follow
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   ______                _   _
+%  |  ____|              | | (_)
+%  | |__ _   _ _ __   ___| |_ _  ___  _ __  ___
+%  |  __| | | | '_ \ / __| __| |/ _ \| '_ \/ __|
+%  | |  | |_| | | | | (__| |_| | (_) | | | \__ \
+%  |_|   \__,_|_| |_|\___|\__|_|\___/|_| |_|___/
+%
+% See: https://patorjk.com/software/taag/#p=display&f=Big&t=Functions
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

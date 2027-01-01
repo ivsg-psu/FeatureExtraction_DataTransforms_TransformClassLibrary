@@ -138,8 +138,8 @@ function menuResult = fcn_Transform_demoMenu(demoList, options)
 %   % fcn_Transform_demoPanels opens each demo beside the menu, not over it
 %   % (B005)
 
-% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% - Copied from the Templates repo, template v1.10, and renamed for this
+% 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Copied from the Templates repo, template v1.11, and renamed for this
 %   % repo; no other change
 
 % TO-DO:

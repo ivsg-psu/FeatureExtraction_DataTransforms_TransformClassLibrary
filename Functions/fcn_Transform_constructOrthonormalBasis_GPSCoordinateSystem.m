@@ -1,7 +1,6 @@
 function [g_x_unit_gps,g_y_unit_gps,g_z_unit_gps] = fcn_Transform_constructOrthonormalBasis_GPSCoordinateSystem(GPS_SparkFun_Front_ENU,GPS_SparkFun_LeftRear_ENU,GPS_SparkFun_RightRear_ENU,varargin)
 % fcn_Transform_constructOrthonormalBasis_GPSCoordinateSystem constructs the 
-% Orthonormal Basis of rear right GPS coordiante system
-
+% Orthonormal Basis of rear right GPS coordinate system
 %
 % FORMAT:
 %
@@ -20,8 +19,8 @@ function [g_x_unit_gps,g_y_unit_gps,g_z_unit_gps] = fcn_Transform_constructOrtho
 %
 %       (OPTIONAL INPUTS)
 %
-%       fid: a file ID to print results of analysis. If not entered, the
-%       console (FID = 1) is used.
+%       fid: the fileID for the debugging messages. Default is 0, which
+%       prints nothing.
 %
 %       flag_do_calibration: a flag indicates whether the function is used
 %       for calibration, if true, the output will be arrays of unit
@@ -40,17 +39,17 @@ function [g_x_unit_gps,g_y_unit_gps,g_z_unit_gps] = fcn_Transform_constructOrtho
 %
 % DEPENDENCIES:
 %
-%      normalizeVector
+%      (none)
 %
 % EXAMPLES:
 %
-%     See the script: script_test_fcn_Transform_Basis_GPSCoordinateSystem
+%     See the script: script_test_fcn_Transform_constructOrthonormalBasis_GPSCoordinateSystem
 %     for a full test suite.
 %
 % This function was written on 2023_10_20 by X.Cao
 % Questions or comments? xfc5113@psu.edu
 
-% Revision history:
+% REVISION HISTORY:
 % 2023_10_20 - wrote the code
 % 2024_01_28 - added more comments, particularly to explain inputs more
 % clearly
@@ -58,6 +57,17 @@ function [g_x_unit_gps,g_y_unit_gps,g_z_unit_gps] = fcn_Transform_constructOrtho
 % -- updated the input check area
 % -- change flag_do_calibration from input to optional input
 % -- add fig_num to optional input
+%
+% 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Section titles and header as in template v1.11; no change to the results
+% - Renamed the internal function to fcn_INTERNAL_normalizeVector
+% - Fixed: fig_num = -1 (fast mode) stopped the function; it now makes no figure
+
+% TO-DO:
+% (none)
+
+
+%% Debugging and Input checks
 
 flag_do_debug = 0;
 flag_check_inputs = 1;
@@ -70,7 +80,7 @@ else
 end
 
 
-%% check input arguments
+%% check input arguments?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____                   _
 %  |_   _|                 | |
@@ -114,7 +124,7 @@ flag_do_plots = 0;
 
 if 6 <= nargin
     temp = varargin{3};
-    if ~isempty(temp)
+    if ~isempty(temp) && ~isequal(temp,-1) % -1 is fast mode: no figure
         fig_num = temp;
         flag_do_plots = 1;
     end
@@ -128,8 +138,7 @@ if flag_do_debug
 end
 
 
-
-%% Main code starts here
+%% Main code
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   __  __       _
 %  |  \/  |     (_)
@@ -140,7 +149,7 @@ end
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-%% Step 1: Use the position of the rear right GPS antenna as the origin of the GPS coordiante system
+%% Step 1: Use the position of the rear right GPS antenna as the origin of the GPS coordinate system
 origin_GPS_cooridnate_system = GPS_SparkFun_RightRear_ENU;
 N_points = size(origin_GPS_cooridnate_system,1);
 %% Step 2: Calculate two vectors point from the origin to the left and front GPS antenna
@@ -150,12 +159,12 @@ V_origin_front = GPS_SparkFun_Front_ENU - origin_GPS_cooridnate_system; % a vect
 %% Step 3: Compute vectors that form the basis
 % V_origin_left identify the direction of Y-axis, normalize the vector to
 % get the unit vector
-g_y_unit = normalizeVector(V_origin_left); 
+g_y_unit = fcn_INTERNAL_normalizeVector(V_origin_left); 
 % g_y_unit_2 = normalize(V_origin_left,'norm'); 
 % Compute a vector that normal to the GPS base plane with cross product
 g_z = cross(V_origin_front,V_origin_left,2); 
 % Normalized the vector, which is the second vector of the basis that identify the direction of Z-axis
-g_z_unit = normalizeVector(g_z); 
+g_z_unit = fcn_INTERNAL_normalizeVector(g_z); 
 % Use the cross product to compute the third vector of the basis, which identify the direction of X-axis
 g_x_unit = cross(g_y_unit,g_z_unit,2); 
 
@@ -215,7 +224,7 @@ if flag_do_debug
     fprintf(fileID,'ENDING function: %s, in file: %s\n\n',st(1).name,st(1).file);
 end
 
-end
+end % Ends main function
 
 %% Functions follow
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -229,7 +238,8 @@ end
 % See: https://patorjk.com/software/taag/#p=display&f=Big&t=Functions
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%§
 
-function V_unit = normalizeVector(V)
+%% fcn_INTERNAL_normalizeVector
+function V_unit = fcn_INTERNAL_normalizeVector(V)
     V_mag = vecnorm(V,2,2);
     V_unit = V./V_mag;
-end
+end % Ends fcn_INTERNAL_normalizeVector

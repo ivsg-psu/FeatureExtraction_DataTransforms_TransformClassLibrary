@@ -1,6 +1,6 @@
 # Demo: from a GPS altitude to a height in ENU
 
-*Script `DemoScripts/script_demo_Transform_gpsHeights.m`; it shows `fcn_Transform_convertAltitudeToEllipsoidHeight` and `fcn_Transform_convertLLA2ENU`. Menu option 1 of `script_demo_Transform`.*
+*Script `DemoScripts/script_demo_Transform_gpsHeights.m`; it shows `fcn_Transform_convertAltitudeToEllipsoidHeight` and `fcn_Transform_convertLLA2ENU`. Menu option 1 of `script_demo_Transform`. Units: heights in meters.*
 
 ## How to run it
 

@@ -71,8 +71,8 @@ function iconImage = fcn_Transform_demoIcon(iconName, options)
 % - wrote the code: drawn icons for the demo navigator's control strip
 %   % (layout L3) and the demo menu (layout M2), Templates W034, D027, D028
 
-% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% - Copied from the Templates repo, template v1.10, and renamed for this
+% 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Copied from the Templates repo, template v1.11, and renamed for this
 %   % repo; no other change
 
 % TO-DO:

@@ -348,9 +348,14 @@ function demoFigure = fcn_Transform_demoPanels(panels, options)
 % - In a figure less than 720 pixels tall, the plot box ends a little lower,
 %   % so a step's own title no longer reaches into the narration (Dijkstra's
 %   % request W008; Templates W055, Sean's Q083 A)
+%
+% 2026_12_28 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - A demo that sets or reads the plot's own toolbar no longer gets slower
+%   % at every step: the old toolbars are deleted when the plot is cleared
+%   % (VertexSkeleton's request W069; Templates W065)
 
-% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% - Copied from the Templates repo, template v1.10, and renamed for this
+% 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Copied from the Templates repo, template v1.11, and renamed for this
 %   % repo; no other change
 
 % TO-DO:
@@ -1536,7 +1541,15 @@ end
 legend(demoAxes, 'off');
 colorbar(demoAxes, 'off');
 plotBox = getappdata(demoFigure, 'demoPanelsPlotBox');
+% A reset leaves the plot's old toolbar in the figure, hidden, if the last
+% step set or read it; they would pile up, one per step, and slow each step
+% down. So the old ones are found first, and deleted after the reset (before
+% it, the plot would be left with no toolbar at all) (VertexSkeleton W069;
+% test case 90006).
+oldToolbars = findall(demoFigure, 'Type', 'axestoolbar');
+oldToolbars = oldToolbars(arrayfun(@(toolbarHandle) isequal(toolbarHandle.Parent, demoAxes), oldToolbars));
 cla(demoAxes, 'reset');
+delete(oldToolbars);
 set(demoAxes, 'Units', 'normalized', 'PositionConstraint', 'innerposition', 'InnerPosition', plotBox);
 hold(demoAxes, 'on');
 thisPanel = state.Panels(state.Panel);

@@ -6,7 +6,7 @@ function converted_dataStructure = fcn_Transform_convertLLA2ENU(dataStructure, v
 %
 % FORMAT:
 %
-%      converted_dataStructure = fcn_Transform_convertLLA2ENU(dataStructure,(ref_baseStationLLA),(fid))
+%      converted_dataStructure = fcn_Transform_convertLLA2ENU(dataStructure,(ref_baseStationLLA),(fid),(fig_num))
 %
 % INPUTS:
 %
@@ -24,8 +24,8 @@ function converted_dataStructure = fcn_Transform_convertLLA2ENU(dataStructure, v
 %      sea level. Default is the LTI test track's, with 344.189 m, which Sean
 %      Brennan confirmed on 2026-12-27 to be a WGS84 height
 %
-%      fid: a file ID to print results of analysis. If not entered, the
-%      console (FID = 1) is used.
+%      fid: the fileID for the debugging messages. Default is 0, which
+%      prints nothing.
 % 
 %      fig_num: a figure number to plot results. If set to -1, skips any
 %      input checking or debugging, no figures will be generated, and sets
@@ -34,7 +34,7 @@ function converted_dataStructure = fcn_Transform_convertLLA2ENU(dataStructure, v
 % OUTPUTS:
 %
 %      converted_dataStructure: a data structure to be analyzed that includes the following
-%      fields:
+%      fields, in each GPS unit: xEast, yNorth and zUp, in meters
 % 
 % DEPENDENCIES:
 %
@@ -49,7 +49,7 @@ function converted_dataStructure = fcn_Transform_convertLLA2ENU(dataStructure, v
 % This function was written on 2024_10_13 by X.Cao
 % Questions or comments? xfc5113@psu.edu
 
-% Revision history:
+% REVISION HISTORY:
 %     
 % 2024_09_22: xfc5113@psu.edu
 % -- wrote the code originally
@@ -61,6 +61,14 @@ function converted_dataStructure = fcn_Transform_convertLLA2ENU(dataStructure, v
 %   %   % used. zUp drops by the size of GeoSep, 34.5 m at the test track.
 %   %   % Do not mix older saved results with new ones
 %   % * A missing or NaN GeoSep is now an error, and a zero gives a warning
+%
+% 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Section titles and header as in template v1.11; no change to the results
+% - Fixed: fig_num = -1 (fast mode) stopped the function; it now makes no figure
+
+% TO-DO:
+% (none)
+
 
 %% Debugging and Input checks
 
@@ -77,8 +85,7 @@ else
 end
 
 
-
-%% check input arguments
+%% check input arguments?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____                   _
 %  |_   _|                 | |
@@ -120,14 +127,14 @@ fig_num = -1;
 flag_do_plots = 0;
 if 4 <= nargin
     temp = varargin{3};
-    if ~isempty(temp)
+    if ~isempty(temp) && ~isequal(temp,-1) % -1 is fast mode: no figure
         fig_num = temp;
         flag_do_plots = 1;       
     end
 end
 
 
-%% Main code starts here
+%% Main code
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   __  __       _
 %  |  \/  |     (_)
@@ -186,9 +193,9 @@ if flag_do_plots
         
     end 
     legend(sensor_names_GPS_Time);
-    xlabel('x-East [m]');
-    ylabel('y-North [m]')
-    zlabel('z-Up [m]')
+    xlabel('X East [m]');
+    ylabel('Y North [m]')
+    zlabel('Z Up [m]')
     % title(sprintf('%s',sensor_names_GPS_Time{idx_gps_unit}),'interpreter','none','FontSize',12)
 end
 
@@ -197,3 +204,5 @@ if flag_do_debug
         fprintf(fid,'ENDING function: %s, in file: %s\n\n',st(1).name,st(1).file);
     end
 end
+
+end % Ends main function

@@ -59,6 +59,9 @@ function ellipsoidHeight = fcn_Transform_convertAltitudeToEllipsoidHeight(gpsUni
 % - In fcn_Transform_convertAltitudeToEllipsoidHeight
 %   % * Wrote the code originally, so that both GPS converters use one
 %   %   % formula for the height
+%
+% 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Section titles and header as in template v1.11; no change to the results
 
 % TO-DO:
 % (none)
@@ -73,6 +76,18 @@ end
 unitName = char(options.UnitName);
 howToFix = 'If this altitude is already a height above the WGS84 ellipsoid, set GeoSep to 0 on purpose.';
 
+%% check input arguments?
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   _____                   _
+%  |_   _|                 | |
+%    | |  _ __  _ __  _   _| |_ ___
+%    | | | '_ \| '_ \| | | | __/ __|
+%   _| |_| | | | |_) | |_| | |_\__ \
+%  |_____|_| |_| .__/ \__,_|\__|___/
+%              | |
+%              |_|
+% See: http://patorjk.com/software/taag/#p=display&f=Big&t=Inputs
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if ~isfield(gpsUnit,'GeoSep') || isempty(gpsUnit.GeoSep)
     error('fcn_Transform_convertAltitudeToEllipsoidHeight:missingGeoSep',...
         '%s has no GeoSep, so its height above the ellipsoid is not known. %s',unitName,howToFix);
@@ -113,7 +128,29 @@ if isfield(gpsUnit,'Latitude') && isfield(gpsUnit,'Longitude') && any(geoSep>0)
     end
 end
 
-%% Main code starts here
+%% Main code
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   __  __       _
+%  |  \/  |     (_)
+%  | \  / | __ _ _ _ __
+%  | |\/| |/ _` | | '_ \
+%  | |  | | (_| | | | | |
+%  |_|  |_|\__,_|_|_| |_|
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 ellipsoidHeight = altitude + geoSep;
+
+%% Plot the results (for debugging)?
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   _____       _
+%  |  __ \     | |
+%  | |  | | ___| |__  _   _  __ _
+%  | |  | |/ _ \ '_ \| | | |/ _` |
+%  | |__| |  __/ |_) | |_| | (_| |
+%  |_____/ \___|_.__/ \__,_|\__, |
+%                            __/ |
+%                           |___/
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% (nothing to plot)
 
 end % Ends main function

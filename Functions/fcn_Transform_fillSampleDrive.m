@@ -58,6 +58,9 @@ function [dataStructure, truth] = fcn_Transform_fillSampleDrive(options)
 % 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - In fcn_Transform_fillSampleDrive
 %   % * Wrote the code originally
+%
+% 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Section titles and header as in template v1.11; no change to the results
 
 % TO-DO:
 % (none)
@@ -72,13 +75,25 @@ end
 flag_max_speed = isequal(options.FigNum,-1);
 flag_do_plots  = ~flag_max_speed && ~isempty(options.FigNum);
 
+%% check input arguments?
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   _____                   _
+%  |_   _|                 | |
+%    | |  _ __  _ __  _   _| |_ ___
+%    | | | '_ \| '_ \| | | | __/ __|
+%   _| |_| | | | |_) | |_| | |_\__ \
+%  |_____|_| |_| .__/ \__,_|\__|___/
+%              | |
+%              |_|
+% See: http://patorjk.com/software/taag/#p=display&f=Big&t=Inputs
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if ~flag_max_speed
     if ~isnumeric(options.NumScans) || ~isscalar(options.NumScans) || options.NumScans<2 || options.NumScans~=round(options.NumScans)
         error('fcn_Transform_fillSampleDrive:badNumScans','NumScans must be a whole number, 2 or more.');
     end
 end
 
-%% Main code starts here
+%% Main code
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   __  __       _
 %  |  \/  |     (_)
@@ -180,7 +195,7 @@ if flag_do_plots
     plot3(ah,truth.PointsENU(:,1),truth.PointsENU(:,2),truth.PointsENU(:,3),'k.','DisplayName','Points');
     plot3(ah,xPos,yPos,zPos,'b.-','DisplayName','Vehicle origin');
     plot3(ah,frontENU(:,1),frontENU(:,2),frontENU(:,3),'r.','DisplayName','Front antenna');
-    xlabel(ah,'x-East [m]'); ylabel(ah,'y-North [m]'); zlabel(ah,'z-Up [m]');
+    xlabel(ah,'X East [m]'); ylabel(ah,'Y North [m]'); zlabel(ah,'Z Up [m]');
     legend(ah,'show'); axis(ah,'equal'); grid(ah,'on'); view(ah,3);
 end
 

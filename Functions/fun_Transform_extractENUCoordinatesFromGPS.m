@@ -14,10 +14,10 @@ function [GPS_SparkFun_Front_ENU, GPS_SparkFun_LeftRear_ENU, GPS_SparkFun_RightR
 %      dataStructure: cleaned and ENU filled data structure
 %
 %
-%      fid: the fileID where to print. Default is 1, to print results to
-%      the console.
+%      fid: the fileID for the debugging messages. Default is 0, which prints
+%      nothing.
 %
-%      fig_num: a scalar integer value
+%      fig_num: not used: this function has no plot yet
 %
 %
 % OUTPUTS:
@@ -44,15 +44,17 @@ function [GPS_SparkFun_Front_ENU, GPS_SparkFun_LeftRear_ENU, GPS_SparkFun_RightR
 % This function was written on 2024_11_05 by X. Cao
 % Questions or comments? xfc5113@psu.edu
 
-% Revision history
+% REVISION HISTORY:
 % 2024_11_05 - Xinyu Cao, xfc5113@psu.edu
 % -- wrote the code originally
 % 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - In fun_Transform_extractENUCoordinatesFromGPS
 %   % * Calls this library's own copy of the data-pulling function
+%
+% 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Section titles and header as in template v1.11; no change to the results
 
-
-% To do list:
+% TO-DO:
 % Edit the comments
 % Add comments to some new created functions
 %% Debugging and Input checks
@@ -71,7 +73,7 @@ else
 end
 
 
-%% check input arguments
+%% check input arguments?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____                   _
 %  |_   _|                 | |
@@ -113,15 +115,13 @@ if 3 <= nargin
 end
 
 
-
 if flag_do_debug
     st = dbstack; %#ok<*UNRCH>
     fprintf(1,'STARTING function: %s, in file: %s\n',st(1).name,st(1).file);
 end
 
 
-
-%% Main code starts here
+%% Main code
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   __  __       _
 %  |  \/  |     (_)
@@ -210,7 +210,4 @@ if flag_do_debug
     end
 end
 
-end
-
-
-
+end % Ends main function

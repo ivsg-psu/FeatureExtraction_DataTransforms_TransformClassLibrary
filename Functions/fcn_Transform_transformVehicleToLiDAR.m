@@ -6,32 +6,53 @@ function LiDAR_Data_Output = fcn_Transform_transformVehicleToLiDAR(LiDAR_Data,Re
 % forward, y left, z up) into the LiDAR frame using known rigid-body
 % transformations. It undoes fcn_Transform_transformLiDARToVehicle.
 %
+% FORMAT:
+%
+%      LiDAR_Data_Output = fcn_Transform_transformVehicleToLiDAR(...
+%          LiDAR_Data, RearRightGPS_offset_relative_to_VehicleOrigin, ...
+%          M_calibration_GPS_to_Vehicle, M_transform_LiDARVelodyne_to_RearRightGPS)
+%
 % INPUTS:
-%   LiDAR_Data                             - A struct with field 'PointCloud' (cell array), or a raw cell array of point clouds
+%   LiDAR_Data                             - A struct with field 'PointCloud' (cell array), or a raw cell array of point clouds, one scan per row (N x 1)
 %   RearRightGPS_offset_relative_to_VehicleOrigin
-%                                          - 3x1 vector [x y z] representing the offset from the rear-right GPS to the vehicle origin (in vehicle frame)
+%                                          - vector [x y z] of the rear-right GPS antenna in the vehicle frame, in meters
 %   M_calibration_GPS_to_Vehicle           - 4x4 homogeneous matrix: GPS → Vehicle calibration transform
 %   M_transform_LiDARVelodyne_to_RearRightGPS
 %                                          - 4x4 homogeneous matrix: LiDAR → rear-right GPS transform
 %
-% OUTPUT:
+% OUTPUTS:
 %   LiDAR_Data_Output                      - Same format as input, with each point cloud transformed into the LiDAR frame
-
-
+%
+% DEPENDENCIES:
+%
+%      fcn_Transform_CalculateTransformation_LiDARVelodyneToVehicle
+%
+% EXAMPLES:
+%
+%     See the script: script_test_fcn_Transform_transformVehicleToLiDAR
+%     for a full test suite.
+%
 % This function was written on 2025_04_23 by X. Cao
 % Questions or comments? xfc5113@psu.edu
 
-% Revision history
+% REVISION HISTORY:
 % 2025_04_23 - Xinyu Cao, xfc5113@psu.edu
 % -- wrote the code originally
 % 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - In fcn_Transform_transformVehicleToLiDAR
 %   % * Fixed a call spelled with a small c, which MATLAB did not find
 %   % * Corrected the help text, which described the opposite direction
-% -----------------------------
+%
+% 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Section titles and header as in template v1.11; no change to the results
 
+% TO-DO:
+% (none)
 
-%% check input arguments
+%% Debugging and Input checks
+% (this function has no debug mode)
+
+%% check input arguments?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____                   _
 %  |_   _|                 | |
@@ -52,7 +73,7 @@ else
     error('LiDAR_Data must be a struct or cell array.');
 end
 
-%% Main code starts here
+%% Main code
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   __  __       _
 %  |  \/  |     (_)
@@ -105,4 +126,4 @@ end
 %                           |___/
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-end
+end % Ends main function

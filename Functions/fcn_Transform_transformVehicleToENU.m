@@ -16,6 +16,12 @@ function [LiDAR_Data_Output,VehiclePose] = fcn_Transform_transformVehicleToENU(L
 %   3) Returns both the transformed LiDAR point clouds and the estimated
 %      vehicle poses.
 %
+% FORMAT:
+%
+%      [LiDAR_Data_Output, VehiclePose] = fcn_Transform_transformVehicleToENU(...
+%          LiDAR_Data, GPS_Front_ENU_array, GPS_LeftRear_ENU_array, GPS_RightRear_ENU_array, ...
+%          RearRightGPS_offset_relative_to_VehicleOrigin, M_calibration_GPS_to_Vehicle)
+%
 % INPUTS:
 %   LiDAR_Data
 %       Either:
@@ -64,10 +70,19 @@ function [LiDAR_Data_Output,VehiclePose] = fcn_Transform_transformVehicleToENU(L
 %
 %   - Additional LiDAR channels (e.g., intensity) are preserved.
 %
+% DEPENDENCIES:
+%
+%      fcn_Transform_estimateVehiclePoseinENU
+%
+% EXAMPLES:
+%
+%     See the script: script_test_fcn_Transform_transformVehicleToENU
+%     for a full test suite.
+%
 % This function was written by X. Cao
 % Questions or comments? xfc5113@psu.edu
-%
-% Revision history:
+
+% REVISION HISTORY:
 %   2025_06_04: xfc5113@psu.edu
 %       -- initial implementation of vehicle-to-ENU LiDAR transformation
 %   2025_08_12: xfc5113@psu.edu
@@ -77,8 +92,17 @@ function [LiDAR_Data_Output,VehiclePose] = fcn_Transform_transformVehicleToENU(L
 %   2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 %       - Corrected the size and columns of VehiclePose in the help text,
 %         and named the vehicle axes; no code change
+%
+% 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Section titles and header as in template v1.11; no change to the results
 
-%% check input arguments
+% TO-DO:
+% (none)
+
+%% Debugging and Input checks
+% (this function has no debug mode)
+
+%% check input arguments?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____                   _
 %  |_   _|                 | |
@@ -102,7 +126,7 @@ elseif iscell(LiDAR_Data)
     LiDAR_PointCloud_Cell = LiDAR_Data;
 end
 
-%% Main code starts here
+%% Main code
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   __  __       _
 %  |  \/  |     (_)
@@ -179,4 +203,4 @@ end
 %                            __/ |
 %                           |___/
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-end
+end % Ends main function

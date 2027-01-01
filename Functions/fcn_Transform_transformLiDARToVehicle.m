@@ -6,31 +6,58 @@ function [LiDAR_Data_Output, M_transform_LiDAR_to_Vehicle] = fcn_Transform_trans
 % the vehicle coordinate frame (x forward, y left, z up) using known
 % rigid-body transformations.
 %
+% FORMAT:
+%
+%      [LiDAR_Data_Output, M_transform_LiDAR_to_Vehicle] = fcn_Transform_transformLiDARToVehicle(...
+%          LiDAR_Data, RearRightGPS_offset_relative_to_VehicleOrigin, ...
+%          M_calibration_GPS_to_Vehicle, M_transform_LiDARVelodyne_to_RearRightGPS, ...
+%          ('flag_compute', 1), ('T_LV_corrected', []))
+%
 % INPUTS:
-%   LiDAR_Data                             - A struct with field 'PointCloud' (cell array), or a raw cell array of point clouds
+%   LiDAR_Data                             - A struct with field 'PointCloud' (cell array), or a raw cell array of point clouds, one scan per row (N x 1)
 %   RearRightGPS_offset_relative_to_VehicleOrigin
-%                                          - 3x1 vector [x y z] representing the offset from the rear-right GPS to the vehicle origin (in vehicle frame)
+%                                          - vector [x y z] of the rear-right GPS antenna in the vehicle frame, in meters
 %   M_calibration_GPS_to_Vehicle           - 4x4 homogeneous matrix: GPS → Vehicle calibration transform
 %   M_transform_LiDARVelodyne_to_RearRightGPS
 %                                          - 4x4 homogeneous matrix: LiDAR → rear-right GPS transform
 %
-% OUTPUT:
+%   (OPTIONAL INPUTS, as name and value)
+%   'flag_compute'                         - 1 (default) finds the LiDAR-to-vehicle transform from the three inputs above; 0 uses 'T_LV_corrected'
+%   'T_LV_corrected'                       - 4x4 homogeneous matrix: LiDAR → Vehicle transform, used only if 'flag_compute' is 0
+%
+% OUTPUTS:
 %   LiDAR_Data_Output                      - Same format as input, with each point cloud transformed into the vehicle frame
-
-
+%   M_transform_LiDAR_to_Vehicle           - The LiDAR → Vehicle transform used
+%
+% DEPENDENCIES:
+%
+%      fcn_Transform_CalculateTransformation_LiDARVelodyneToVehicle
+%
+% EXAMPLES:
+%
+%     See the script: script_test_fcn_Transform_transformLiDARToVehicle
+%     for a full test suite.
+%
 % This function was written on 2025_04_23 by X. Cao
 % Questions or comments? xfc5113@psu.edu
 
-% Revision history
+% REVISION HISTORY:
 % 2025_04_23 - Xinyu Cao, xfc5113@psu.edu
 % -- wrote the code originally
 % 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - In fcn_Transform_transformLiDARToVehicle
 %   % * Named the vehicle axes in the help text; no code change
-% -----------------------------
+%
+% 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Section titles and header as in template v1.11; no change to the results
 
+% TO-DO:
+% (none)
 
-%% check input arguments
+%% Debugging and Input checks
+% (this function has no debug mode)
+
+%% check input arguments?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____                   _
 %  |_   _|                 | |
@@ -51,7 +78,7 @@ else
     error('LiDAR_Data must be a struct or cell array.');
 end
 
-%% Main code starts here
+%% Main code
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   __  __       _
 %  |  \/  |     (_)
@@ -114,4 +141,4 @@ end
 %                           |___/
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-end
+end % Ends main function

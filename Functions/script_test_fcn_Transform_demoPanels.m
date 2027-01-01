@@ -1,7 +1,7 @@
 % script_test_fcn_Transform_demoPanels.m
 % tests fcn_Transform_demoPanels.m
 %
-% IVSG template: test script v1.2 (2026-12-12)
+% IVSG template: test script v1.3 (2026-12-28)
 
 % REVISION HISTORY:
 %
@@ -67,9 +67,14 @@
 % - TEST 20018: uses a demo's own figure size, not this computer's default,
 %   % which may be too short for the title check, and checks the title's
 %   % room in shorter figures too (Dijkstra's request W008; Templates W055)
+%
+% 2026_12_28 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - BUG case 90006: a demo that sets the plot's toolbar leaves no old
+%   % toolbars behind (VertexSkeleton's request W069; Templates W065)
+% - Test script template v1.3: "Execution time [ms]" (Sean, T008; W064)
 
-% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% - Copied from the Templates repo, template v1.10, and renamed for this
+% 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Copied from the Templates repo, template v1.11, and renamed for this
 %   % repo; no other change
 
 % TO-DO:
@@ -1050,7 +1055,7 @@ X = categorical(barLabels);
 X = reordercats(X,barLabels); % Forces bars to appear in this exact order, not alphabetized
 Y = [slow_method fast_method]*1000/Niterations;
 bar(speedAxes, X, Y)
-ylabel(speedAxes, 'Execution time (Milliseconds)')
+ylabel(speedAxes, 'Execution time [ms]')
 fprintf(1,'Average time per call (ms): normal %.3f, fast mode %.3f\n',Y(1),Y(2));
 
 
@@ -1256,6 +1261,39 @@ fcn_INTERNAL_press(demoFigure, 'demoPanels_previousStep');
 plotBox = get(state.Axes, 'InnerPosition');
 fprintf(1,'   after a resize: %.3f, and at the next step drawn: %.3f\n', widthResized, plotBox(3));
 assert(widthResized < 0.77 && plotBox(3) < 0.77, 'after a resize, the plot leaves no room for the color bar');
+close(demoFigure);
+
+%% BUG case: A demo that sets the plot's toolbar does not get slower at every step
+% Clearing the plot for the next step used to leave the old toolbar behind,
+% hidden, if the step had set or read it. They piled up, one per step, and
+% each step took longer than the last (VertexSkeleton's request W069).
+figNum = 90006;
+titleString = sprintf('BUG case: A demo that sets the plot''s toolbar does not get slower at every step');
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+
+% The toolbar is off at odd steps and on at even ones
+numSteps = 12;
+panels = struct('Lines', {{'The plot''s toolbar, off and on'}}, 'Nsteps', numSteps, 'Seconds', 0.1, ...
+    'DrawFcn', @(axesHandle, stepIndex) fcn_INTERNAL_drawSetToolbar(axesHandle, stepIndex));
+demoFigure = fcn_Transform_demoPanels(panels, AutoPlay=false, WaitAtEnd=false, FigNum=figNum);
+state = getappdata(demoFigure, 'demoPanelsState');
+mainAxes = state.Axes;
+numToolbars = zeros(1, numSteps);
+flagToolbarKept = true(1, numSteps);
+for ith_step = 1:numSteps
+    if ith_step > 1
+        fcn_INTERNAL_press(demoFigure, 'demoPanels_nextStep');
+    end
+    % Counted before the plot's toolbar is read, as reading can make one
+    numToolbars(ith_step) = numel(findall(demoFigure, 'Type', 'axestoolbar'));
+    % The step must still have the toolbar it set
+    plotToolbar = mainAxes.Toolbar;
+    flagToolbarKept(ith_step) = ~isempty(plotToolbar) && isvalid(plotToolbar) ...
+        && isequal(logical(plotToolbar.Visible), 0==mod(ith_step,2));
+end
+fprintf(1,'   toolbars in the figure at each step: %s\n', sprintf('%.0f ', numToolbars));
+assert(all(numToolbars == numToolbars(1)), 'steps leave toolbars behind, so the demo gets slower as it goes on');
+assert(all(flagToolbarKept), 'a step lost the toolbar it had set');
 close(demoFigure);
 
 %% Fail conditions
@@ -1489,6 +1527,18 @@ if flagColorbar
 end
 stepLines = {};
 end % Ends fcn_INTERNAL_drawWithColorbar
+
+%% fcn_INTERNAL_drawSetToolbar
+function stepLines = fcn_INTERNAL_drawSetToolbar(axesHandle, stepIndex)
+% A line, with the plot's own toolbar off at odd steps and on at even ones
+plot(axesHandle, [0 1], [0 1]);
+if 0==mod(stepIndex,2)
+    axesHandle.Toolbar.Visible = 'on';
+else
+    axesHandle.Toolbar.Visible = 'off';
+end
+stepLines = {};
+end % Ends fcn_INTERNAL_drawSetToolbar
 
 %% fcn_INTERNAL_widthsOfSteps
 function plotWidths = fcn_INTERNAL_widthsOfSteps(demoFigure, numSteps)

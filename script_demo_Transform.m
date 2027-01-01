@@ -9,7 +9,7 @@
 % sbrennan@psu.edu
 %
 % IVSG template: main demo v1.9 (2026-12-23)
-% IVSG template release: v1.10 (2026-12-24)
+% IVSG template release: v1.11 (2026-12-28)
 %
 % The purpose of the code is to move mapping-van data between coordinate
 % frames: from GPS positions to ENU (east, north, up), from three GPS
@@ -55,8 +55,10 @@
 % - New: a made-up drive with known answers
 %   % (fcn_Transform_fillSampleDrive), a test script for every function, and
 %   % fcn_Transform_runAllTests, which runs them
-% - Moved to IVSG template v1.10: this script, the demo menu, and three
-%   % demos as panels in DemoScripts
+% - Fixed: FigNum = -1 (fast mode) stopped seven functions; it now makes
+%   % no figure
+% - Moved to IVSG template v1.11: this script, the demo menu, three demos
+%   % as panels in DemoScripts, and the layout of functions and tests
 
 % TO-DO:
 %

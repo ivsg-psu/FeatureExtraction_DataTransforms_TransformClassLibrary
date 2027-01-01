@@ -14,10 +14,11 @@ function [roll, pitch, yaw] = fcn_Transform_CalculateAnglesofRotation(M_transfor
 %
 % OPTIONAL INPUTS:
 %
-%      fid: the fileID where to print. Default is 1, to print results to
-%      the console.
+%      fid: the fileID for the debugging messages. Default is 0, which prints
+%      nothing.
 %
-%      fig_num: a scalar integer value
+%      fig_num: a figure number to plot results. If set to -1, no figure is
+%      made.
 %
 % OUTPUTS:
 %
@@ -30,13 +31,17 @@ function [roll, pitch, yaw] = fcn_Transform_CalculateAnglesofRotation(M_transfor
 %
 % DEPENDENCIES:
 %
-%      fcn_DebugTools_checkInputsToFunctions
+%      (none)
 %
+% EXAMPLES:
+%
+%     See the script: script_test_fcn_Transform_CalculateAnglesofRotation
+%     for a full test suite.
 %
 % This function was written on 2023_10_20 by X.Cao
 % Questions or comments? xfc5113@psu.edu
 
-% Revision history:
+% REVISION HISTORY:
 % 2023_10_20 - wrote the code
 % 2024_01_28 - added more comments, particularly to explain inputs more
 % clearly
@@ -45,11 +50,17 @@ function [roll, pitch, yaw] = fcn_Transform_CalculateAnglesofRotation(M_transfor
 %   % * Fixed the figure number input: calls with 3 inputs stopped
 %   % * The plot now also works when the input is an se3 object
 %   % * Named the angle unit (radians) in the help text
+%
+% 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Section titles and header as in template v1.11; no change to the results
+
+% TO-DO:
+% (none)
 
 
 %% Debugging and Input checks
 
-flag_do_debug = 0; % % % % Flag to plot the results for debugging
+flag_do_debug = 0; % Flag to plot the results for debugging
 flag_check_inputs = 1; % Flag to perform input checking
 
 % flag_do_debug = 1;
@@ -63,7 +74,7 @@ else
 end
 
 
-%% check input arguments
+%% check input arguments?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____                   _
 %  |_   _|                 | |
@@ -116,7 +127,7 @@ if flag_do_debug
 end
 
 
-%% Solve for the sphere
+%% Main code
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   __  __       _       
 %  |  \/  |     (_)      
@@ -135,8 +146,6 @@ M_Rotation_VehicleOrigin_to_ENU = se3(M_transform_Vehicle_to_ENU).rotm;
 roll = atan2(M_Rotation_VehicleOrigin_to_ENU(3,2), M_Rotation_VehicleOrigin_to_ENU(3,3));
 pitch = atan2(-M_Rotation_VehicleOrigin_to_ENU(3,1),sqrt(M_Rotation_VehicleOrigin_to_ENU(3,2)^2+M_Rotation_VehicleOrigin_to_ENU(3,3)^2));
 yaw = atan2(M_Rotation_VehicleOrigin_to_ENU(2,1),M_Rotation_VehicleOrigin_to_ENU(1,1));
-
-
 
 
 %% Plot the results (for debugging)?
@@ -171,7 +180,8 @@ if flag_do_debug
 end
 
 
-end
+end % Ends main function
+
 %% Functions follow
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   ______                _   _

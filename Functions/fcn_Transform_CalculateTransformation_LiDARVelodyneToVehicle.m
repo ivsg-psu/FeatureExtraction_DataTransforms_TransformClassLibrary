@@ -1,55 +1,59 @@
 function M_transform_LiDARVelodyne_to_Vehicle = fcn_Transform_CalculateTransformation_LiDARVelodyneToVehicle(RearRightGPS_offset_relative_to_VehicleOrigin,M_calibration_GPS_to_Vehicle,M_transform_LiDARVelodyne_to_RearRightGPS, varargin)
-
-
-% fcn_Transform_calculateTransformation_LiDARVelodyneToVehicle
-% This function takes three GPS Antenna centers, GPSFront_ENU, GPSLeft_ENU and 
-% GPSRight_ENU, in ENU coordinates as a (1 x 3) vector representing 
-% [x, y, z] in meters as the inputs and outputs the transformation matrix
-% from vehicle coordiante system to ENU coordinate system
-%
+% fcn_Transform_CalculateTransformation_LiDARVelodyneToVehicle
+% Gives the transformation from the LiDAR frame to the vehicle frame (x
+% forward, y left, z up), from the calibration of the rear right GPS antenna
+% and of the LiDAR.
 %
 % FORMAT:
 %
-%      M_transform_Vehicle_to_ENU = fcn_Transform_calculateTransformation_LiDARVelodyneToVehicle(GPSFront_ENU,GPSLeft_ENU, GPSRight_ENU, RearRightGPS_offset_relative_to_VehicleOrigin, M_calibration_GPS_to_Vehicle, (fid), (fig_num))
+%      M_transform_LiDARVelodyne_to_Vehicle = fcn_Transform_CalculateTransformation_LiDARVelodyneToVehicle(...
+%          RearRightGPS_offset_relative_to_VehicleOrigin, M_calibration_GPS_to_Vehicle, ...
+%          M_transform_LiDARVelodyne_to_RearRightGPS, (fid))
 %
 % INPUTS:
-% 
-%      RearRightGPS_offset_relative_to_VehicleOrigin: Relative distance
-%      from rear right GPS antenna to the vehicle origin
+%
+%      RearRightGPS_offset_relative_to_VehicleOrigin: [x y z], where the rear
+%      right GPS antenna is in the vehicle frame, in meters
 %
 %      M_calibration_GPS_to_Vehicle: a 4x4 homogeneous rotation matrix from
-%      rear right GPS coordiante system to the vehicle coordinate system
+%      rear right GPS coordinate system to the vehicle coordinate system
 %
-%      fid: the fileID where to print. Default is 1, to print results to
-%      the console.
+%      M_transform_LiDARVelodyne_to_RearRightGPS: a 4x4 homogeneous matrix or
+%      se3 object, from the LiDAR frame to the rear right GPS frame
 %
-
-%      fig_num: a scalar integer value
+%      (OPTIONAL INPUTS)
 %
+%      fid: the fileID for the debugging messages. Default is 0, which prints
+%      nothing.
 %
 % OUTPUTS:
 %
-%      M_transform_Vehicle_to_ENU: a transformation matrix from rear
-%      right GPS coordiante system to ENU coordinate system
+%      M_transform_LiDARVelodyne_to_Vehicle: the transformation, as an se3
+%      object
 %
 % DEPENDENCIES:
 %
+%      fcn_Transform_CalculateTransformation_RearRightGPSToVehicle
 %
 % EXAMPLES:
 %
-%     See the script: TO_BE_DONE
+%     See the script: script_test_fcn_Transform_CalculateTransformation_LiDARVelodyneToVehicle
 %     for a full test suite.
 %
 % This function was written on 2024_11_03 by X. Cao
 % Questions or comments? xfc5113@psu.edu
 
-% Revision history
+% REVISION HISTORY:
 % 2024_11_03 - Xinyu Cao, xfc5113@psu.edu
 % -- wrote the code originally
 % 2025_11_24 - Xinyu Cao, xfc5113@psu.edu
 % -- rename the function
+%
+% 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Section titles and header as in template v1.11; no change to the results
+% - Rewrote the help text, which described another function
 
-% To do list:
+% TO-DO:
 % Edit the comments
 % Add comments to some new created functions
 
@@ -69,7 +73,7 @@ else
 end
 
 
-%% check input arguments
+%% check input arguments?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____                   _
 %  |_   _|                 | |
@@ -105,8 +109,7 @@ if flag_do_debug
 end
 
 
-
-%% Main code starts here
+%% Main code
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   __  __       _
 %  |  \/  |     (_)
@@ -142,4 +145,4 @@ if flag_do_debug
     end
 end
 
-end
+end % Ends main function

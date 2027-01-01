@@ -1,6 +1,6 @@
 # Demo: from LiDAR scans to one map
 
-*Script `DemoScripts/script_demo_Transform_lidarToMap.m`; it shows `fcn_Transform_transformLiDARToVehicle`, `fcn_Transform_filterPointCloudInROI` and `fcn_Transform_transformVehicleToENU`. Menu option 3 of `script_demo_Transform`.*
+*Script `DemoScripts/script_demo_Transform_lidarToMap.m`; it shows `fcn_Transform_transformLiDARToVehicle`, `fcn_Transform_filterPointCloudInROI` and `fcn_Transform_transformVehicleToENU`. Menu option 3 of `script_demo_Transform`. Units: positions in meters.*
 
 ## How to run it
 

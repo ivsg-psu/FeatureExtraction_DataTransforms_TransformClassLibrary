@@ -21,12 +21,13 @@ function [VehiclePose,M_transform_Vehicle_to_ENU_cell, tforms] = fcn_Transform_e
 %      from rear right GPS antenna to the vehicle origin
 %
 %      M_calibration_GPS_to_Vehicle: a 4x4 homogeneous rotation matrix from
-%      rear right GPS coordiante system to the vehicle coordinate system
+%      rear right GPS coordinate system to the vehicle coordinate system
 %
-%      fid: the fileID where to print. Default is 1, to print results to
-%      the console.
+%      fid: the fileID for the debugging messages. Default is 0, which prints
+%      nothing.
 %
-%      fig_num: a scalar integer value
+%      fig_num: a figure number to plot results. If set to -1, no figure is
+%      made.
 %
 %      ref_baseStationLLA: the LLA coordinates of the reference base
 %      station, used only for the plot. The height is above the WGS84
@@ -46,13 +47,13 @@ function [VehiclePose,M_transform_Vehicle_to_ENU_cell, tforms] = fcn_Transform_e
 %
 % EXAMPLES:
 %
-%     See the script: script_fcn_Transform_estimateVehiclePoseinENU
+%     See the script: script_test_fcn_Transform_estimateVehiclePoseinENU
 %     for a full test suite.
 %
 % This function was written on 2024_11_03 by X. Cao
 % Questions or comments? xfc5113@psu.edu
 
-% Revision history
+% REVISION HISTORY:
 % 2024_11_03 - Xinyu Cao, xfc5113@psu.edu
 % -- wrote the code originally
 % 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
@@ -60,9 +61,12 @@ function [VehiclePose,M_transform_Vehicle_to_ENU_cell, tforms] = fcn_Transform_e
 %   % * Fixed the default antenna offset: calls with 3 inputs stopped
 %   % * Fixed the base station input, which was used as a figure number
 %   % * Named the vehicle axes and the angle unit in the help text
+%
+% 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Section titles and header as in template v1.11; no change to the results
+% - Fixed: fig_num = -1 (fast mode) stopped the function; it now makes no figure
 
-
-% To do list:
+% TO-DO:
 % Edit the comments
 % Add comments to some new created functions
 %% Debugging and Input checks
@@ -81,7 +85,7 @@ else
 end
 
 
-%% check input arguments
+%% check input arguments?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____                   _
 %  |_   _|                 | |
@@ -149,7 +153,7 @@ fig_num = -1;
 flag_do_plots = 0;
 if 7 <= nargin
     temp = varargin{4};
-    if ~isempty(temp)
+    if ~isempty(temp) && ~isequal(temp,-1) % -1 is fast mode: no figure
         fig_num = temp;
         flag_do_plots = 1;
     end
@@ -170,8 +174,7 @@ if flag_do_debug
 end
 
 
-
-%% Main code starts here
+%% Main code
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   __  __       _
 %  |  \/  |     (_)
@@ -213,8 +216,6 @@ for idx_frame = 2:N_frames
 end
 
 
-
-
 %% Plot the results (for debugging)?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____       _
@@ -243,4 +244,4 @@ if flag_do_debug
     end
 end
 
-end
+end % Ends main function

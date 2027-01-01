@@ -64,3 +64,8 @@ Affects: W009, W012, B011.
 ## D011 · 2026-12-27, about 05:00 ET · Sean Brennan (relayed by the Kit)
 The old release zip and the two `.DS_Store` files are removed from the repo, if the zip holds nothing that git history lacks.  ← Q009 A (Kit Q393)
 Checked first: all 21 files in the zip, and all 175 objects of the git folder in it, are in this repo's history. Only 24 small attribute files that a Mac adds to a zip are not.
+
+## D012 · 2026-12-31 22:14 ET · Sean Brennan (relayed by the Kit)
+"Yes, both": this repo goes from template v1.10 to v1.11.  ← Kit Q433
+With it, from the Kit's message of 10:15 PM: no merge or release request yet; Sean tries the tools by hand first; what is shared with DataClean stays paused; questions go to Sean in this repo's own chat (KIT-D105).
+Affects: W012, T001.

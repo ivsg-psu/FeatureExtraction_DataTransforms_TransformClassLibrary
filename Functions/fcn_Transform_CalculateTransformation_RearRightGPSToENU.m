@@ -4,7 +4,7 @@ function M_transform_RearRightGPS_to_ENU = fcn_Transform_CalculateTransformation
 % This function takes three GPS Antenna centers, GPSFront_ENU, GPSLeft_ENU and 
 % GPSRight_ENU, in ENU coordinates as a (1 x 3) vector representing 
 % [x, y, z] in meters as the inputs and outputs the transformation matrix
-% from rear right GPS coordiante system to ENU coordinate system
+% from rear right GPS coordinate system to ENU coordinate system
 %
 %
 % FORMAT:
@@ -20,34 +20,38 @@ function M_transform_RearRightGPS_to_ENU = fcn_Transform_CalculateTransformation
 %      GPSRight_ENU: a 1x3 array contains the ENU coordinates for rear right GPS
 %
 %
-%      fid: the fileID where to print. Default is 1, to print results to
-%      the console.
+%      fid: the fileID for the debugging messages. Default is 0, which prints
+%      nothing.
 %
-%      fig_num: a scalar integer value
+%      fig_num: a figure number to plot results. If set to -1, no figure is
+%      made.
 %
 %
 % OUTPUTS:
 %
 %      M_transform_RearRightGPS_to_ENU: a transformation matrix from rear
-%      right GPS coordiante system to ENU coordinate system
+%      right GPS coordinate system to ENU coordinate system
 %
 % DEPENDENCIES:
 %
 %
 % EXAMPLES:
 %
-%     See the script: script_test_fcn_Transform_RearRightGPSToENU
+%     See the script: script_test_fcn_Transform_CalculateTransformation_RearRightGPSToENU
 %     for a full test suite.
 %
 % This function was written on 2024_11_02 by X. Cao
 % Questions or comments? xfc5113@psu.edu
 
-% Revision history
+% REVISION HISTORY:
 % 2024_11_02 - Xinyu Cao, xfc5113@psu.edu
 % -- wrote the code originally
+%
+% 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Section titles and header as in template v1.11; no change to the results
+% - Fixed: fig_num = -1 (fast mode) stopped the function; it now makes no figure
 
-
-% To do list:
+% TO-DO:
 % Edit the comments
 % Add comments to some new created functions
 
@@ -67,7 +71,7 @@ else
 end
 
 
-%% check input arguments
+%% check input arguments?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____                   _
 %  |_   _|                 | |
@@ -102,7 +106,7 @@ flag_do_plots = 0;
 
 if 5 <= nargin
     temp = varargin{2};
-    if ~isempty(temp)
+    if ~isempty(temp) && ~isequal(temp,-1) % -1 is fast mode: no figure
         fig_num = temp;
         flag_do_plots = 1;
     end
@@ -116,8 +120,7 @@ if flag_do_debug
 end
 
 
-
-%% Main code starts here
+%% Main code
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   __  __       _
 %  |  \/  |     (_)
@@ -133,7 +136,7 @@ end
 %% Construct the orthonormal basis for the rear right GPS coordinate system
 Rotation_GPS_to_ENU = [g_x_unit_gps.' g_y_unit_gps.' g_z_unit_gps.'];
 
-%% Step 2 - Find the Position of the Sensor Mount and find the rotation matrix from rear right GPS coordiante system to ENU coordinate system
+%% Step 2 - Find the Position of the Sensor Mount and find the rotation matrix from rear right GPS coordinate system to ENU coordinate system
 
 origin_GPS_cooridnate_system = GPSRight_ENU;
 translation_GPS_to_ENU = origin_GPS_cooridnate_system;
@@ -178,4 +181,4 @@ if flag_do_debug
     fprintf(fileID,'ENDING function: %s, in file: %s\n\n',st(1).name,st(1).file);
 end
 
-end
+end % Ends main function

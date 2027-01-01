@@ -5,7 +5,7 @@ function angle = fcn_Transform_CalculateAngleBetweenVectors(V_1, V_2, varargin)
 %
 % FORMAT:
 %
-% [angle, angle_deg] = fcn_Transform_CalculateAngleBetweenVectors(V_1, V_2,(fig_num))
+% angle = fcn_Transform_CalculateAngleBetweenVectors(V_1, V_2,(fig_num))
 %
 % INPUTS:
 %
@@ -26,14 +26,12 @@ function angle = fcn_Transform_CalculateAngleBetweenVectors(V_1, V_2, varargin)
 %
 % DEPENDENCIES:
 %
-%      fcn_DebugTools_checkInputsToFunctions
-%      fcn_geometry_plotCircle
+%      (none)
 %
 % EXAMPLES:
 %      
 %      % BASIC example
-%      points = [0 0; 1 4; 0.5 -1];
-%      [centers,radii] = fcn_geometry_circleCenterFrom3Points(points,1)
+%      angle = fcn_Transform_CalculateAngleBetweenVectors([1 0 0],[0 1 0]) % pi/2
 % 
 % See the script: script_test_fcn_Transform_CalculateAngleBetweenVectors
 % for a full test suite.
@@ -41,7 +39,7 @@ function angle = fcn_Transform_CalculateAngleBetweenVectors(V_1, V_2, varargin)
 % This function was written on 2023_10_20 by X.Cao
 % Questions or comments? xfc5113@psu.edu
 
-% Revision history:
+% REVISION HISTORY:
 % 2023_10_20 - wrote the code
 % 2024_01_28 - added more comments, particularly to explain inputs more
 % clearly
@@ -51,6 +49,15 @@ function angle = fcn_Transform_CalculateAngleBetweenVectors(V_1, V_2, varargin)
 %   % * The angle can no longer come out complex by rounding
 %   % * The name on line 1 now matches the file name
 %   % * Reads this library's own flags, not those of another library
+%
+% 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Section titles and header as in template v1.11; no change to the results
+% - Corrected the FORMAT, DEPENDENCIES and EXAMPLES of the help text
+% - Fixed: fig_num = -1 (fast mode) stopped the function; it now makes no figure
+
+% TO-DO:
+% (none)
+
 
 %% Debugging and Input checks
 
@@ -75,7 +82,7 @@ if flag_do_debug
     fprintf(1,'STARTING function: %s, in file: %s\n',st(1).name,st(1).file);
 end
 
-%% check input arguments
+%% check input arguments?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____                   _       
 %  |_   _|                 | |      
@@ -93,14 +100,14 @@ end
 flag_do_plots = 0;
 if 3 == nargin
     temp = varargin{end};
-    if ~isempty(temp)
+    if ~isempty(temp) && ~isequal(temp,-1) % -1 is fast mode: no figure
         fig_num = temp;
         flag_do_plots = 1;
     end
 end
 
 
-%% Solve for the angle
+%% Main code
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   __  __       _       
 %  |  \/  |     (_)      

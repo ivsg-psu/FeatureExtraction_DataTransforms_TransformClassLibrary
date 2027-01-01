@@ -16,15 +16,20 @@
 % speed. It prints nothing to the Command Window. It ends when the reader
 % presses Close (or q, or Escape) or closes the figure.
 %
+% Units in this demo: heights in meters.
+%
 % This script was written on 2026_12_27 by S. Brennan (drafted with Claude)
 % Questions or comments? sbrennan@psu.edu
 %
-% IVSG template: demo script v2.1 (2026-12-22)
+% IVSG template: demo script v2.2 (2026-12-28)
 
 % REVISION HISTORY:
 %
 % 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - First write of the script
+%
+% 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Axis labels and the line on units as in template v1.11
 
 % TO-DO:
 %

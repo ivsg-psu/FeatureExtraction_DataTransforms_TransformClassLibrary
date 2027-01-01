@@ -1,15 +1,18 @@
 % script_test_fcn_Transform_demoIcon.m
 % tests fcn_Transform_demoIcon.m
 %
-% IVSG template: test script v1.2 (2026-12-12)
+% IVSG template: test script v1.3 (2026-12-28)
 
 % REVISION HISTORY:
 %
 % 2026_12_16 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - first write of the code (Templates W034)
+%
+% 2026_12_28 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Test script template v1.3: "Execution time [ms]" (Sean, T008; W064)
 
-% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% - Copied from the Templates repo, template v1.10, and renamed for this
+% 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Copied from the Templates repo, template v1.11, and renamed for this
 %   % repo; no other change
 
 % TO-DO:
@@ -205,7 +208,7 @@ X = categorical(barLabels);
 X = reordercats(X,barLabels); % Forces bars to appear in this exact order, not alphabetized
 Y = [slow_method fast_method]*1000/Niterations;
 bar(speedAxes, X, Y)
-ylabel(speedAxes, 'Execution time (Milliseconds)')
+ylabel(speedAxes, 'Execution time [ms]')
 fprintf(1,'Average time per call (ms): normal %.3f, fast mode %.3f\n',Y(1),Y(2));
 
 

@@ -111,6 +111,9 @@ function [maps, vehiclePose] = fcn_Transform_makePointCloudMap(rawData, options)
 %   % * Saves only when asked, and never over an existing file
 %   % * Uses only the three GPS units and the LiDAR it needs, so that other
 %   %   % units, such as one without GeoSep, do not stop it
+%
+% 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Section titles and header as in template v1.11; no change to the results
 
 % TO-DO:
 % (none)
@@ -134,6 +137,18 @@ end
 flag_max_speed = isequal(options.FigNum,-1);
 flag_do_plots  = ~flag_max_speed && ~isempty(options.FigNum);
 
+%% check input arguments?
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   _____                   _
+%  |_   _|                 | |
+%    | |  _ __  _ __  _   _| |_ ___
+%    | | | '_ \| '_ \| | | | __/ __|
+%   _| |_| | | | |_) | |_| | |_\__ \
+%  |_____|_| |_| .__/ \__,_|\__|___/
+%              | |
+%              |_|
+% See: http://patorjk.com/software/taag/#p=display&f=Big&t=Inputs
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 lidarName   = 'Lidar_Velodyne_Rear';
 sensorNames = {'GPS_SparkFun_Front_GGA','GPS_SparkFun_LeftRear_GGA','GPS_SparkFun_RightRear_GGA',lidarName};
 if ~flag_max_speed
@@ -150,7 +165,7 @@ if ~flag_max_speed
     end
 end
 
-%% Main code starts here
+%% Main code
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   __  __       _
 %  |  \/  |     (_)
@@ -251,9 +266,9 @@ if flag_do_plots
     axis(axesHandle,'equal');
     grid(axesHandle,'on');
     view(axesHandle,3);
-    xlabel(axesHandle,'x-East [m]');
-    ylabel(axesHandle,'y-North [m]');
-    zlabel(axesHandle,'z-Up [m]');
+    xlabel(axesHandle,'X East [m]');
+    ylabel(axesHandle,'Y North [m]');
+    zlabel(axesHandle,'Z Up [m]');
     legend(axesHandle,'show');
 end
 

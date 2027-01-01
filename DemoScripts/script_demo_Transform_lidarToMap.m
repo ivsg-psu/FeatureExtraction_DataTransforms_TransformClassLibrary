@@ -16,15 +16,20 @@
 % speed. It prints nothing to the Command Window. It ends when the reader
 % presses Close (or q, or Escape) or closes the figure.
 %
+% Units in this demo: positions in meters.
+%
 % This script was written on 2026_12_27 by S. Brennan (drafted with Claude)
 % Questions or comments? sbrennan@psu.edu
 %
-% IVSG template: demo script v2.1 (2026-12-22)
+% IVSG template: demo script v2.2 (2026-12-28)
 
 % REVISION HISTORY:
 %
 % 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - First write of the script
+%
+% 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Axis labels and the line on units as in template v1.11
 
 % TO-DO:
 %
@@ -157,8 +162,8 @@ if any(stage == [2 3 4])
 		plot(demoAxes, 0, 0, 's', 'MarkerSize', 12, 'MarkerFaceColor', [1 0.8 0], 'MarkerEdgeColor', 'k', 'DisplayName', 'LiDAR');
 		xlim(demoAxes, [-7 19]);
 		ylim(demoAxes, [-13 13]);
-		xlabel(demoAxes, 'x of the LiDAR frame [m]');
-		ylabel(demoAxes, 'z of the LiDAR frame [m]');
+		xlabel(demoAxes, 'X of the LiDAR frame [m]');
+		ylabel(demoAxes, 'Z of the LiDAR frame [m]');
 	else
 		scan = sceneData.ScanVehicle;
 		if 4 == stage
@@ -177,8 +182,8 @@ if any(stage == [2 3 4])
 		plot(demoAxes, 0, 0, 'p', 'MarkerSize', 16, 'MarkerFaceColor', 'r', 'MarkerEdgeColor', 'k', 'DisplayName', 'Vehicle origin');
 		xlim(demoAxes, [-21 11]);
 		ylim(demoAxes, [-14 18]);
-		xlabel(demoAxes, 'x of the vehicle frame, forward [m]');
-		ylabel(demoAxes, 'z of the vehicle frame, up [m]');
+		xlabel(demoAxes, 'X of the vehicle frame, forward [m]');
+		ylabel(demoAxes, 'Z of the vehicle frame, up [m]');
 	end
 	legend(demoAxes); % fcn_Transform_demoPanels places it under the plot, centered
 	return
@@ -187,8 +192,8 @@ end
 % Stages 1, 5 and 6: the map from above
 xlim(demoAxes, [392 418]);
 ylim(demoAxes, [192 218]);
-xlabel(demoAxes, 'x-East [m]');
-ylabel(demoAxes, 'y-North [m]');
+xlabel(demoAxes, 'X East [m]');
+ylabel(demoAxes, 'Y North [m]');
 if 1 == stage
 	return
 end

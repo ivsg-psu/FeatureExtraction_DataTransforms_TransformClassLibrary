@@ -1,9 +1,13 @@
 function convertedDataStructure = fcn_Transform_fillGPSENUFields(dataStructure, ref_basestation)
 % fcn_Transform_fillGPSENUFields
 %
-% Converts all GPS fields within the input data structure from LLA 
+% Converts all GPS fields within the input data structure from LLA
 % (latitude, longitude, altitude) to ENU (East, North, Up) coordinates and
 % fill corresponding fields
+%
+% FORMAT:
+%
+%      convertedDataStructure = fcn_Transform_fillGPSENUFields(dataStructure, ref_basestation)
 %
 % INPUTS:
 %   dataStructure      - A structure containing various sensor fields including GPS
@@ -14,7 +18,7 @@ function convertedDataStructure = fcn_Transform_fillGPSENUFields(dataStructure, 
 %                        Sean Brennan confirmed on 2026-12-27 that 344.189 m is
 %                        a WGS84 height.
 %
-% OUTPUT:
+% OUTPUTS:
 %   convertedDataStructure - The updated structure where GPS fields have new fields:
 %                             xEast, yNorth, zUp (in meters, ENU frame)
 %
@@ -24,14 +28,23 @@ function convertedDataStructure = fcn_Transform_fillGPSENUFields(dataStructure, 
 %   The height used is Altitude + GeoSep. GeoSep is expected to be negative in
 %   the contiguous United States. A missing or NaN GeoSep is an error, and a
 %   zero gives a warning: see fcn_Transform_convertAltitudeToEllipsoidHeight.
-
+%
+% DEPENDENCIES:
+%
+%      fcn_Transform_convertAltitudeToEllipsoidHeight
+%
+% EXAMPLES:
+%
+%     See the script: script_test_fcn_Transform_fillGPSENUFields
+%     for a full test suite.
+%
 % This function was written on 2025_05_17 by X. Cao
 % Questions or comments? xfc5113@psu.edu
 
-% Revision history:
-%     
+% REVISION HISTORY:
+%
 % 2025_05_17: xfc5113@psu.edu
-% -- wrote the code originally 
+% -- wrote the code originally
 % 2025_11_23: xfc5113@psu.edu
 % -- renamed the function to fcn_Transform_fillGPSENUFields
 % 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
@@ -40,8 +53,17 @@ function convertedDataStructure = fcn_Transform_fillGPSENUFields(dataStructure, 
 %   %   % zUp drops by twice the size of GeoSep, 68.9 m at the test track.
 %   %   % Do not mix older saved results with new ones
 %   % * A missing or NaN GeoSep is now an error, and a zero gives a warning
+%
+% 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Section titles and header as in template v1.11; no change to the results
 
-%% check input arguments
+% TO-DO:
+% (none)
+
+%% Debugging and Input checks
+% (this function has no debug mode)
+
+%% check input arguments?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____                   _
 %  |_   _|                 | |
@@ -55,7 +77,7 @@ function convertedDataStructure = fcn_Transform_fillGPSENUFields(dataStructure, 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-%% Main code starts here
+%% Main code
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   __  __       _
 %  |  \/  |     (_)
@@ -121,4 +143,4 @@ end
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-end
+end % Ends main function

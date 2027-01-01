@@ -1,6 +1,6 @@
 # Demo: from three GPS antennas to the pose of the vehicle
 
-*Script `DemoScripts/script_demo_Transform_vehiclePose.m`; it shows `fcn_Transform_estimateVehiclePoseinENU` and `fcn_Transform_constructOrthonormalBasis_GPSCoordinateSystem`. Menu option 2 of `script_demo_Transform`.*
+*Script `DemoScripts/script_demo_Transform_vehiclePose.m`; it shows `fcn_Transform_estimateVehiclePoseinENU` and `fcn_Transform_constructOrthonormalBasis_GPSCoordinateSystem`. Menu option 2 of `script_demo_Transform`. Units: positions in meters, yaw in degrees, time in seconds.*
 
 ## How to run it
 

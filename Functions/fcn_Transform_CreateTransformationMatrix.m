@@ -34,13 +34,20 @@ function Transformation_Matrix = fcn_Transform_CreateTransformationMatrix(transl
 % This function was written on 2024_02_08 by X.Cao
 % Questions or comments? xfc5113@psu.edu
 
-% Revision history:
+% REVISION HISTORY:
 % 2024_02_08 - xfc5113@psu.edu
 % -- original write of the code
 % 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - In fcn_Transform_CreateTransformationMatrix
 %   % * Input check now uses MATLAB's own functions, so DebugTools is not
 %   %   % needed
+%
+% 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Section titles and header as in template v1.11; no change to the results
+
+% TO-DO:
+% (none)
+
 
 %% Debugging and Input checks
 
@@ -56,7 +63,7 @@ if flag_do_debug
     % fprintf(1,'STARTING function: %s, in file: %s\n',st(1).name,st(1).file);
 end
 
-%% check input arguments
+%% check input arguments?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____                   _       
 %  |_   _|                 | |      
@@ -82,7 +89,7 @@ if flag_check_inputs
 
 
 end
-%% Compute the matrix
+%% Main code
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   __  __       _       
 %  |  \/  |     (_)      
@@ -94,3 +101,5 @@ end
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Create transformation matrix
 Transformation_Matrix = se3([z_angle, y_angle, x_angle],"eul",'ZYX',translation);
+
+end % Ends main function

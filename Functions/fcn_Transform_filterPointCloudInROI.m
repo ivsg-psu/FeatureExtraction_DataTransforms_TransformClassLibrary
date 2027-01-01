@@ -1,24 +1,55 @@
 function LiDAR_Data_Output = fcn_Transform_filterPointCloudInROI(LiDAR_Data,ROI)
-
 % fcn_Transform_filterPointCloudInROI
 %
 % Filters a sequence of LiDAR point clouds to retain only points within a
 % specified 3D region of interest (ROI) in the vehicle coordinate frame.
 %
+% FORMAT:
+%
+%      LiDAR_Data_Output = fcn_Transform_filterPointCloudInROI(LiDAR_Data, ROI)
+%
 % INPUTS:
 %   LiDAR_Data - either:
 %                 - a struct with field 'PointCloud' (cell array of NxM point clouds), or
 %                 - a raw cell array of point clouds
-%   ROI        - struct with fields:
+%                The cell array has one scan per row (N x 1)
+%   ROI        - struct with fields, in meters:
 %                 - X_lim: [xmin xmax] or N x 2 array for per-frame limits
 %                 - Y_lim: [ymin ymax] or N x 2 array
 %                 - Z_lim: [zmin zmax] or N x 2 array
 %
-% OUTPUT:
+% OUTPUTS:
 %   LiDAR_Data_Output - same format as input, but each point cloud filtered
 %                       to include only points inside the ROI.
+%
+% DEPENDENCIES:
+%
+%      (none)
+%
+% EXAMPLES:
+%
+%     See the script: script_test_fcn_Transform_filterPointCloudInROI
+%     for a full test suite.
+%
+% This function was written on 2025_11_25 by X. Cao (date of its first commit)
+% Questions or comments? xfc5113@psu.edu
 
-%% check input arguments
+% REVISION HISTORY:
+%
+% 2025_11_25 by Xinyu Cao, xfc5113@psu.edu
+% - first commit of the code (from the git history)
+%
+% 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Section titles and header as in template v1.11; no change to the results
+% - Renamed the internal function to fcn_INTERNAL_filterPointInXYZ
+
+% TO-DO:
+% (none)
+
+%% Debugging and Input checks
+% (this function has no debug mode)
+
+%% check input arguments?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____                   _       
 %  |_   _|                 | |      
@@ -41,7 +72,7 @@ end
 X_lim = ROI.X_lim;
 Y_lim = ROI.Y_lim;
 Z_lim = ROI.Z_lim;
-%% Main function
+%% Main code
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   __  __       _       
 %  |  \/  |     (_)      
@@ -52,7 +83,7 @@ Z_lim = ROI.Z_lim;
 % 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-filtered_PointCloud_cell = fcn_Internal_filterPointInXYZ(LiDAR_PointCloud_Cell,X_lim, Y_lim, Z_lim);
+filtered_PointCloud_cell = fcn_INTERNAL_filterPointInXYZ(LiDAR_PointCloud_Cell,X_lim, Y_lim, Z_lim);
 
 if isstruct(LiDAR_Data)
     LiDAR_Data_Output = LiDAR_Data;
@@ -72,7 +103,7 @@ end
 %                           |___/
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-end
+end % Ends main function
 
 %% Functions follow
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -86,7 +117,8 @@ end
 % See: https://patorjk.com/software/taag/#p=display&f=Big&t=Functions
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%§
 
-function filtered_PointCloud_cell = fcn_Internal_filterPointInXYZ(LiDAR_PointCloud,x_limits, y_limits, z_limits)
+%% fcn_INTERNAL_filterPointInXYZ
+function filtered_PointCloud_cell = fcn_INTERNAL_filterPointInXYZ(LiDAR_PointCloud,x_limits, y_limits, z_limits)
     filtered_PointCloud_cell = {};
     raw_PointCloud_cell = LiDAR_PointCloud;
     N_scans = length(raw_PointCloud_cell);
@@ -129,4 +161,4 @@ function filtered_PointCloud_cell = fcn_Internal_filterPointInXYZ(LiDAR_PointClo
     
     end
          
-end
+end % Ends fcn_INTERNAL_filterPointInXYZ

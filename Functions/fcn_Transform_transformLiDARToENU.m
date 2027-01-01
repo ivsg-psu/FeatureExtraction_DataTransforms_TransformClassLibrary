@@ -20,10 +20,10 @@ function LiDAR_PointCloud_Transformed_Cell = fcn_Transform_transformLiDARToENU(d
 %      Lidar_Velodyne_Rear.PointCloud
 %
 %
-%      fid: the fileID where to print. Default is 1, to print results to
-%      the console.
+%      fid: the fileID for the debugging messages. Default is 0, which prints
+%      nothing.
 %
-%      fig_num: a scalar integer value
+%      fig_num: not used: this function has no plot yet
 %
 %
 % OUTPUTS:
@@ -43,16 +43,18 @@ function LiDAR_PointCloud_Transformed_Cell = fcn_Transform_transformLiDARToENU(d
 % This function was written on 2024_11_05 by X. Cao
 % Questions or comments? xfc5113@psu.edu
 
-% Revision history
+% REVISION HISTORY:
 % 2024_11_05 - Xinyu Cao, xfc5113@psu.edu
 % -- wrote the code originally
 % 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - In fcn_Transform_transformLiDARToENU
 %   % * Fixed the LiDAR field name: the data has Lidar_Velodyne_Rear, and
 %   %   % the function looked for LiDAR_Velodyne_Rear
+%
+% 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Section titles and header as in template v1.11; no change to the results
 
-
-% To do list:
+% TO-DO:
 % Edit the comments
 % Add comments to some new created functions
 
@@ -72,7 +74,7 @@ else
 end
 
 
-%% check input arguments
+%% check input arguments?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____                   _
 %  |_   _|                 | |
@@ -122,15 +124,13 @@ if 3 <= nargin
 end
 
 
-
 if flag_do_debug
     st = dbstack; %#ok<*UNRCH>
     fprintf(1,'STARTING function: %s, in file: %s\n',st(1).name,st(1).file);
 end
 
 
-
-%% Main code starts here
+%% Main code
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   __  __       _
 %  |  \/  |     (_)
@@ -161,8 +161,6 @@ for idx_scan = 1:N_scans
     LiDAR_PointCloud_currentScan_Transformed = [LiDAR_PointCloud_currentScan_ENU, LiDAR_PointCloud_currentScan(:,4:end)];
     LiDAR_PointCloud_Transformed_Cell{idx_scan,1} = LiDAR_PointCloud_currentScan_Transformed;
 end
-
-
 
 
 %% Plot the results (for debugging)?
@@ -208,4 +206,4 @@ if flag_do_debug
     end
 end
 
-end
+end % Ends main function

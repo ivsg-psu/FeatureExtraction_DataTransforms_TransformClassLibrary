@@ -5,7 +5,7 @@ function M_transform_LiDARVelodyne_to_ENU = fcn_Transform_CalculateTransformatio
 % This function takes three GPS Antenna centers, GPSFront_ENU, GPSLeft_ENU and 
 % GPSRight_ENU, in ENU coordinates as a (1 x 3) vector representing 
 % [x, y, z] in meters as the inputs and outputs the transformation matrix
-% from LiDAR coordiante system to ENU coordinate system
+% from LiDAR coordinate system to ENU coordinate system
 %
 %
 % FORMAT:
@@ -22,12 +22,13 @@ function M_transform_LiDARVelodyne_to_ENU = fcn_Transform_CalculateTransformatio
 %
 %
 %      M_transform_LiDARVelodyne_to_RearRightGPS: a 4x4 homogeneous transformation 
-%      matrix from LiDAR coordinate system to rear right GPS coordiante system
+%      matrix from LiDAR coordinate system to rear right GPS coordinate system
 %
-%      fid: the fileID where to print. Default is 1, to print results to
-%      the console.
+%      fid: the fileID for the debugging messages. Default is 0, which prints
+%      nothing.
 %
-%      fig_num: a scalar integer value
+%      fig_num: a figure number to plot results. If set to -1, no figure is
+%      made.
 %
 %
 % OUTPUTS:
@@ -46,7 +47,7 @@ function M_transform_LiDARVelodyne_to_ENU = fcn_Transform_CalculateTransformatio
 % This function was written on 2024_11_03 by X. Cao
 % Questions or comments? xfc5113@psu.edu
 
-% Revision history
+% REVISION HISTORY:
 % 2024_11_03 - Xinyu Cao, xfc5113@psu.edu
 % -- wrote the code originally
 % 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
@@ -56,9 +57,12 @@ function M_transform_LiDARVelodyne_to_ENU = fcn_Transform_CalculateTransformatio
 %   % * The default calibration file is loaded only when needed, and is
 %   %   % found from any folder
 %   % * Fixed the figure number input and the plot
+%
+% 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Section titles and header as in template v1.11; no change to the results
+% - Fixed: fig_num = -1 (fast mode) stopped the function; it now makes no figure
 
-
-% To do list:
+% TO-DO:
 % Edit the comments
 % Add comments to some new created functions
 
@@ -78,7 +82,7 @@ else
 end
 
 
-%% check input arguments
+%% check input arguments?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____                   _
 %  |_   _|                 | |
@@ -128,12 +132,11 @@ fig_num = -1;
 flag_do_plots = 0;
 if 6 <= nargin
     temp = varargin{3};
-    if ~isempty(temp)
+    if ~isempty(temp) && ~isequal(temp,-1) % -1 is fast mode: no figure
         fig_num = temp;
         flag_do_plots = 1;
     end
 end
-
 
 
 if flag_do_debug
@@ -142,8 +145,7 @@ if flag_do_debug
 end
 
 
-
-%% Main code starts here
+%% Main code
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   __  __       _
 %  |  \/  |     (_)
@@ -213,4 +215,4 @@ if flag_do_debug
     end
 end
 
-end
+end % Ends main function
