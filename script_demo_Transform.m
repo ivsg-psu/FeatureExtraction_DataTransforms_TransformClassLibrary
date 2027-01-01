@@ -21,48 +21,17 @@
 % REVISION HISTORY:
 %
 % Releases before the one in progress are one line each; their full notes
-% are in README.md, "Release notes". The release in progress is written in
-% full below. At release time, CUT its entry (not copy) into README.md,
-% "Release notes", and leave one line here in its place.
+% are in README.md, "Release notes". So are the notes of the release in
+% progress, because they are long; its entry below is short.
 %
 % 2024_11_04 by Xinyu Cao, xfc5113@psu.edu
 % - wrote the script originally, as script_demo_DataTransforms
 %
 % 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% - What may break: GPS heights change; do not mix older saved results with
-%   % new ones. fcn_Transform_convertLLA2ENU and
-%   % fcn_Transform_fillGPSENUFields use the altitude plus GeoSep, which is
-%   % the height above the WGS84 ellipsoid. At the test track, zUp is 34.5 m
-%   % lower than before in the first and 68.9 m lower in the second. GPS
-%   % data must have GeoSep
-% - What may break: names. script_demo_DataTransforms is now
-%   % script_demo_Transform; script_demo_generatePointcloudMap is now the
-%   % function fcn_Transform_makePointCloudMap; six functions that began
-%   % with fcn_DataClean_ begin with fcn_Transform_;
-%   % fcn_Transform_transformLiDARToENU reads the field Lidar_Velodyne_Rear
-% - What may break: older functions are in Archive, off the path. Of those
-%   % the README described: fcn_transform_predictWheelVelocity,
-%   % fcn_transform_encoderCounts,
-%   % fcn_Transform_determineSensorTypeOrVehicle,
-%   % fcn_Transform_setPerturbationToSensorPose,
-%   % fcn_Transform_determineTransformMatrix,
-%   % fcn_Transform_SensorCoordToENU and fcn_Transform_ENUToSensorCoord
-% - Fixed: three functions that always stopped
-%   % (fcn_Transform_transformLiDARToENU,
-%   % fcn_Transform_transformVehicleToLiDAR,
-%   % fcn_Transform_CalculateTransformation_LiDARVelodyneToENU), and errors
-%   % in five others; see each file's revision history
-% - New: a made-up drive with known answers
-%   % (fcn_Transform_fillSampleDrive), a test script for every function, and
-%   % fcn_Transform_runAllTests, which runs them
-% - Fixed: FigNum = -1 (fast mode) stopped seven functions; it now makes
-%   % no figure
-% - Two functions have new names: fcn_Transform_convertXYtoSXY (was
-%   % fcn_Path_convertXYtoSXY) and
-%   % fcn_Transform_extractENUCoordinatesFromGPS (was fun_Transform_...).
-%   % The old names still work, with a warning, from Functions/DEPRECATED
-% - Moved to IVSG template v1.11: this script, the demo menu, three demos
-%   % as panels in DemoScripts, and the layout of functions and tests
+% - The next release: corrected GPS heights, no DataClean library needed,
+%   % a menu of three demos, a test for every function, two new function
+%   % names, and IVSG template v1.11. Full notes, with what may break:
+%   % README.md, "Release notes"
 
 % TO-DO:
 %
