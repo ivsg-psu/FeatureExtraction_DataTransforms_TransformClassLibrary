@@ -62,6 +62,10 @@ function [g_x_unit_gps,g_y_unit_gps,g_z_unit_gps] = fcn_Transform_constructOrtho
 % - Section titles and header as in template v1.11; no change to the results
 % - Renamed the internal function to fcn_INTERNAL_normalizeVector
 % - Fixed: fig_num = -1 (fast mode) stopped the function; it now makes no figure
+% - Fixed: the debug print stopped the function (B016); it can now be turned on
+%   % with MATLABFLAG_TRANSFORM_FLAG_DO_DEBUG, as in the template
+% - Fixed: a second plot in the same figure drew over the first, and the plot
+%   % printed three lines of angles (B017)
 
 % TO-DO:
 % (none)
@@ -69,8 +73,14 @@ function [g_x_unit_gps,g_y_unit_gps,g_z_unit_gps] = fcn_Transform_constructOrtho
 
 %% Debugging and Input checks
 
-flag_do_debug = 0;
-flag_check_inputs = 1;
+flag_do_debug = 0; % Flag to plot the results for debugging
+flag_check_inputs = 1; % Flag to perform input checking
+MATLABFLAG_TRANSFORM_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_TRANSFORM_FLAG_CHECK_INPUTS");
+MATLABFLAG_TRANSFORM_FLAG_DO_DEBUG = getenv("MATLABFLAG_TRANSFORM_FLAG_DO_DEBUG");
+if ~isempty(MATLABFLAG_TRANSFORM_FLAG_CHECK_INPUTS) && ~isempty(MATLABFLAG_TRANSFORM_FLAG_DO_DEBUG)
+    flag_do_debug = str2double(MATLABFLAG_TRANSFORM_FLAG_DO_DEBUG);
+    flag_check_inputs = str2double(MATLABFLAG_TRANSFORM_FLAG_CHECK_INPUTS);
+end
 if flag_do_debug
     st = dbstack; %#ok<*UNRCH>
     % fprintf(1,'STARTING function: %s, in file: %s\n',st(1).name,st(1).file);
@@ -200,28 +210,33 @@ end
 %                           |___/
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if flag_do_plots
-    figure(fig_num)
-
-    % Plot the Left GPS center
-    quiver3(origin_GPS_cooridnate_system(1,1), origin_GPS_cooridnate_system(1,2), origin_GPS_cooridnate_system(1,3), g_x_unit_gps(1,1), g_x_unit_gps(1,2), g_x_unit_gps(1,3), 'Color', 'b', 'LineWidth', 1);
-    hold on
-    quiver3(origin_GPS_cooridnate_system(1,1), origin_GPS_cooridnate_system(1,2), origin_GPS_cooridnate_system(1,3), g_y_unit_gps(1,1), g_y_unit_gps(1,2), g_y_unit_gps(1,3), 'Color', 'r', 'LineWidth', 1);
-    quiver3(origin_GPS_cooridnate_system(1,1), origin_GPS_cooridnate_system(1,2), origin_GPS_cooridnate_system(1,3), g_z_unit_gps(1,1), g_z_unit_gps(1,2), g_z_unit_gps(1,3), 'Color', 'g', 'LineWidth', 1);
-    xlabel('X East [m]')
-    ylabel('Y North [m]')
-    zlabel('Z Up [m]')
-    axis equal
-
-    angle_XY = rad2deg(fcn_Transform_CalculateAngleBetweenVectors(g_x_unit_gps,g_y_unit_gps));
-    angle_XZ = rad2deg(fcn_Transform_CalculateAngleBetweenVectors(g_x_unit_gps,g_z_unit_gps));
-    angle_YZ = rad2deg(fcn_Transform_CalculateAngleBetweenVectors(g_y_unit_gps,g_z_unit_gps));
-    fprintf("Angle between X and Y axis is %d degree\n\n", angle_XY)
-    fprintf("Angle between X and Z axis is %d degree\n\n", angle_XZ)
-    fprintf("Angle between Y and Z axis is %d degree\n\n", angle_YZ)
+    % Each plotting call names its axes, and a second call into the same
+    % figure starts clean
+    figHandle = figure(fig_num);
+    clf(figHandle);
+    axesHandle = axes(figHandle);
+    hold(axesHandle,'on');
+    grid(axesHandle,'on');
+    axis(axesHandle,'equal');
+    view(axesHandle,3);
+    axisVectors = [g_x_unit_gps(1,:); g_y_unit_gps(1,:); g_z_unit_gps(1,:)].'; % each column is one axis, 1 m long
+    plotOrigin  = origin_GPS_cooridnate_system(1,:);
+    axisColors  = {'b','r',[0 0.6 0]};
+    axisNames   = {'X-axis of the GPS frame','Y-axis of the GPS frame','Z-axis of the GPS frame'};
+    for ith_axis = 1:3
+        quiver3(axesHandle,plotOrigin(1),plotOrigin(2),plotOrigin(3),axisVectors(1,ith_axis),axisVectors(2,ith_axis),axisVectors(3,ith_axis),'off',...
+            'Color',axisColors{ith_axis},'LineWidth',2,'DisplayName',axisNames{ith_axis});
+    end
+    xlabel(axesHandle,'X East [m]');
+    ylabel(axesHandle,'Y North [m]');
+    zlabel(axesHandle,'Z Up [m]');
+    legend(axesHandle);
 end
 
 if flag_do_debug
-    fprintf(fileID,'ENDING function: %s, in file: %s\n\n',st(1).name,st(1).file);
+    if fid ~= 0
+        fprintf(fid,'ENDING function: %s, in file: %s\n\n',st(1).name,st(1).file);
+    end
 end
 
 end % Ends main function

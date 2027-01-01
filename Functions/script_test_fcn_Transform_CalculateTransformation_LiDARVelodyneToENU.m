@@ -16,6 +16,7 @@
 % 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Section titles and case numbers as in template v1.11; same checks
 % - Added a fast mode case: FigNum = -1 makes no figure
+% - Added BUG cases for B013 to B018, where they concern this function
 
 % TO-DO:
 % (none)
@@ -135,7 +136,7 @@ fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 
 % With the default calibration, the function always stopped. The file is
 % found from any folder: the check runs from the temporary folder.
-calibration = load(fullfile(fileparts(fileparts(which('fcn_Transform_fillSampleDrive'))),'Data','M_transform_LiDARVelodyne_to_RearRightGPS_2024_10_23.mat'));
+calibration = load(fullfile(fileparts(fileparts(which('fcn_Transform_fillSampleDrive'))),'Data','Config','M_transform_LiDARVelodyne_to_RearRightGPS_2025_03_27.mat'));
 oldFolder = cd(tempdir); % for automatic testing only
 M_default = fcn_Transform_CalculateTransformation_LiDARVelodyneToENU(front(1,:), rearLeft(1,:), rearRight(1,:));
 cd(oldFolder);           % for automatic testing only
@@ -149,6 +150,18 @@ fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 
 fcn_Transform_CalculateTransformation_LiDARVelodyneToENU(front(1,:), rearLeft(1,:), rearRight(1,:), [], [], figNum);
 assert(~isempty(findall(groot,'Type','figure','Number',figNum)));
+
+%% BUG case: a second plot in the same figure drew over the first (B017)
+figNum = 90003;
+titleString = 'BUG case: a second plot in the same figure drew over the first (B017)';
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+
+for ith_call = 1:2
+    printedText = evalc('fcn_Transform_CalculateTransformation_LiDARVelodyneToENU(front(1,:), rearLeft(1,:), rearRight(1,:), [], [], figNum);');
+end
+figHandle = findall(groot,'Type','figure','Number',figNum);
+assert(length(findall(figHandle,'Type','quiver'))==3);
+assert(isempty(printedText));
 
 %% Fail conditions
 if 1==0

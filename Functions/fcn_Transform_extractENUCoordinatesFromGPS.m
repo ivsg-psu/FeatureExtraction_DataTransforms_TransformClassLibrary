@@ -17,7 +17,8 @@ function [GPS_SparkFun_Front_ENU, GPS_SparkFun_LeftRear_ENU, GPS_SparkFun_RightR
 %      fid: the fileID for the debugging messages. Default is 0, which prints
 %      nothing.
 %
-%      fig_num: not used: this function has no plot yet
+%      fig_num: a figure number to plot the antennas' paths. If set to -1, no
+%      figure is made.
 %
 %
 % OUTPUTS:
@@ -38,7 +39,7 @@ function [GPS_SparkFun_Front_ENU, GPS_SparkFun_LeftRear_ENU, GPS_SparkFun_RightR
 %
 % EXAMPLES:
 %
-%     See the script: script_test_fcn_Transform_transformLiDARToENU
+%     See the script: script_test_fcn_Transform_extractENUCoordinatesFromGPS
 %     for a full test suite.
 %
 % This function was written on 2024_11_05 by X. Cao
@@ -54,6 +55,7 @@ function [GPS_SparkFun_Front_ENU, GPS_SparkFun_LeftRear_ENU, GPS_SparkFun_RightR
 % 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Renamed from fun_Transform_extractENUCoordinatesFromGPS
 % - Section titles and header as in template v1.11; no change to the results
+% - New: the figure number input, which did nothing, plots the antennas' paths
 
 % TO-DO:
 % Edit the comments
@@ -109,7 +111,7 @@ fig_num = -1;
 flag_do_plots = 0;
 if 3 <= nargin
     temp = varargin{2};
-    if ~isempty(temp)
+    if ~isempty(temp) && ~isequal(temp,-1) % -1 is fast mode: no figure
         fig_num = temp;
         flag_do_plots = 1;
     end
@@ -179,31 +181,29 @@ vehicleDGPS_mode = min(array_DGPS,[],2);
 %                            __/ |
 %                           |___/
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Add plot later
-% if flag_do_plots
-%     figure(fig_num)
-%     l_x_unit = M_transform_LiDARVelodyne_to_ENU(1:3,1).';
-%     l_y_unit = M_transform_LiDARVelodyne_to_ENU(1:3,2).';
-%     l_z_unit = M_transform_LiDARVelodyne_to_ENU(1:3,3).';
-%     LiDAROrigin = [0 0 0];
-%     % Plot the Left GPS center
-%     quiver3(LiDAROrigin(1,1), LiDAROrigin(1,2), LiDAROrigin(1,3), l_x_unit(1,1), l_x_unit(1,2), l_x_unit(1,3), 'Color', 'b', 'LineWidth', 1);
-%     hold on
-%     quiver3(LiDAROrigin(1,1), LiDAROrigin(1,2), LiDAROrigin(1,3), l_y_unit(1,1), l_y_unit(1,2), l_y_unit(1,3), 'Color', 'r', 'LineWidth', 1);
-%     quiver3(LiDAROrigin(1,1), LiDAROrigin(1,2), LiDAROrigin(1,3), l_z_unit(1,1), l_z_unit(1,2), l_z_unit(1,3), 'Color', 'g', 'LineWidth', 1);
-%     xlabel('X East [m]')
-%     ylabel('Y North [m]')
-%     zlabel('Z Up [m]')
-%     legend('X-axis','Y-axis','Z-axis')
-%     axis equal
-% 
-%     angle_XY = rad2deg(fcn_Transform_CalculateAngleBetweenVectors(l_x_unit,l_y_unit));
-%     angle_XZ = rad2deg(fcn_Transform_CalculateAngleBetweenVectors(l_x_unit,l_z_unit));
-%     angle_YZ = rad2deg(fcn_Transform_CalculateAngleBetweenVectors(l_y_unit,l_z_unit));
-%     fprintf("Angle between X and Y axis is %d degree\n\n", angle_XY)
-%     fprintf("Angle between X and Z axis is %d degree\n\n", angle_XZ)
-%     fprintf("Angle between Y and Z axis is %d degree\n\n", angle_YZ)
-% end
+if flag_do_plots
+    % Each plotting call names its axes, and a second call into the same
+    % figure starts clean
+    figHandle = figure(fig_num);
+    clf(figHandle);
+    axesHandle = axes(figHandle);
+    hold(axesHandle,'on');
+    grid(axesHandle,'on');
+    axis(axesHandle,'equal');
+    view(axesHandle,3);
+    antennaPaths = {GPS_SparkFun_Front_ENU, GPS_SparkFun_LeftRear_ENU, GPS_SparkFun_RightRear_ENU};
+    antennaNames = {'Front','Rear left','Rear right'};
+    for ith_antenna = 1:3
+        thisPath = antennaPaths{ith_antenna};
+        if ~isempty(thisPath)
+            plot3(axesHandle,thisPath(:,1),thisPath(:,2),thisPath(:,3),'.-','MarkerSize',12,'DisplayName',antennaNames{ith_antenna});
+        end
+    end
+    xlabel(axesHandle,'X East [m]');
+    ylabel(axesHandle,'Y North [m]');
+    zlabel(axesHandle,'Z Up [m]');
+    legend(axesHandle);
+end
 
 if flag_do_debug
     if fid ~= 0

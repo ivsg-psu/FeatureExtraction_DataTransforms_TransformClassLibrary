@@ -84,3 +84,8 @@ Affects: W009, W012.
 ## D015 · 2027-01-01 · Sean Brennan
 "B: Wait": `Functions/TimeRelated/` stays as it is, layout included, until the pause ends. Until then the template check cannot pass.  ← Q012 B
 Affects: W012, D008.
+
+## D016 · 2027-01-01, about 01:10 ET · Sean Brennan
+"A: 2025-03-27 for both": the default LiDAR calibration, when the caller gives none, is the file of 2025-03-27 in every function.  ← Q013 A
+Measured first: the two calibrations differ by 0.06 degrees and 4 mm.
+Affects: B018, fcn_Transform_CalculateTransformation_LiDARVelodyneToENU, fcn_Transform_transformLiDARToENU.

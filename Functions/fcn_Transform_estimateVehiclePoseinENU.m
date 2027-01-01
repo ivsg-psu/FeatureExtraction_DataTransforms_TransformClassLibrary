@@ -65,6 +65,7 @@ function [VehiclePose,M_transform_Vehicle_to_ENU_cell, tforms] = fcn_Transform_e
 % 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Section titles and header as in template v1.11; no change to the results
 % - Fixed: fig_num = -1 (fast mode) stopped the function; it now makes no figure
+% - The plot names its figure and axes, and always starts clean (B017)
 
 % TO-DO:
 % Edit the comments
@@ -228,13 +229,17 @@ end
 %                           |___/
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if flag_do_plots
-    figure(fig_num)
+    % Each plotting call names its figure or axes, so a second call into the
+    % same figure starts clean
+    figHandle = figure(fig_num);
+    clf(figHandle);
+    axesHandle = geoaxes(figHandle);
     VehiclePose_ENU_array = VehiclePose(:,1:3);
     VehiclePose_LLA_array = enu2lla(VehiclePose_ENU_array,ref_baseStationLLA,'ellipsoid');
     VehiclePose_latitude = VehiclePose_LLA_array(:,1);
     VehiclePose_longitude = VehiclePose_LLA_array(:,2);
-    geoscatter(VehiclePose_latitude,VehiclePose_longitude,40,'b','filled')
-    geobasemap satellite
+    geoscatter(axesHandle,VehiclePose_latitude,VehiclePose_longitude,40,'b','filled')
+    geobasemap(axesHandle,'satellite')
 
 end
 

@@ -16,6 +16,7 @@
 % 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Section titles and case numbers as in template v1.11; same checks
 % - Added a fast mode case: FigNum = -1 makes no figure
+% - Added BUG cases for B013 to B018, where they concern this function
 
 % TO-DO:
 % (none)
@@ -135,7 +136,33 @@ assert(length(findall(groot,'Type','figure'))==numFiguresBefore);
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % All bug case figures start with the number 9
 
-% (none)
+
+%% BUG case: a second plot in the same figure drew over the first (B017)
+figNum = 90001;
+titleString = 'BUG case: a second plot in the same figure drew over the first (B017)';
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+
+for ith_call = 1:2
+    printedText = evalc('fcn_Transform_constructOrthonormalBasis_GPSCoordinateSystem(front, rearLeft, rearRight, [], [], figNum);');
+end
+figHandle = findall(groot,'Type','figure','Number',figNum);
+assert(length(findall(figHandle,'Type','quiver'))==3);
+assert(isempty(printedText));
+
+%% BUG case: the debug print stopped the function (B016)
+figNum = 90002;
+titleString = 'BUG case: the debug print stopped the function (B016)';
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+
+oldChecks = getenv("MATLABFLAG_TRANSFORM_FLAG_CHECK_INPUTS"); oldDebug = getenv("MATLABFLAG_TRANSFORM_FLAG_DO_DEBUG");
+setenv("MATLABFLAG_TRANSFORM_FLAG_CHECK_INPUTS","1"); setenv("MATLABFLAG_TRANSFORM_FLAG_DO_DEBUG","1");
+printedText = '';
+try
+    printedText = evalc('fcn_Transform_constructOrthonormalBasis_GPSCoordinateSystem(front, rearLeft, rearRight, [], 1);');
+catch
+end
+setenv("MATLABFLAG_TRANSFORM_FLAG_CHECK_INPUTS",oldChecks); setenv("MATLABFLAG_TRANSFORM_FLAG_DO_DEBUG",oldDebug);
+assert(contains(printedText,'STARTING function') && contains(printedText,'ENDING function'));
 
 %% Fail conditions
 if 1==0

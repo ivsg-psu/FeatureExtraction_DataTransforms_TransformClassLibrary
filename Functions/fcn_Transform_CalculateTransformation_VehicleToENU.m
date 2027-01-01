@@ -61,6 +61,8 @@ function M_transform_Vehicle_to_ENU = fcn_Transform_CalculateTransformation_Vehi
 % 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Section titles and header as in template v1.11; no change to the results
 % - Fixed: fig_num = -1 (fast mode) stopped the function; it now makes no figure
+% - Fixed: a second plot in the same figure drew over the first, and the plot
+%   % printed three lines of angles (B017)
 
 % TO-DO:
 % Edit the comments
@@ -168,28 +170,27 @@ M_transform_Vehicle_to_ENU = se3(M_transform_RearRightGPS_to_ENU)/M_transform_Re
 %                           |___/
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if flag_do_plots
-    figure(fig_num)
-    M_rotation_Vehicle_to_ENU = rotm(M_transform_Vehicle_to_ENU);
-    v_x_unit = M_rotation_Vehicle_to_ENU(1:3,1).';
-    v_y_unit = M_rotation_Vehicle_to_ENU(1:3,2).';
-    v_z_unit = M_rotation_Vehicle_to_ENU(1:3,3).';
-    VehicleOrigin = [0 0 0];
-    % Plot the Left GPS center
-    quiver3(VehicleOrigin(1,1), VehicleOrigin(1,2), VehicleOrigin(1,3), v_x_unit(1,1), v_x_unit(1,2), v_x_unit(1,3), 'Color', 'b', 'LineWidth', 1);
-    hold on
-    quiver3(VehicleOrigin(1,1), VehicleOrigin(1,2), VehicleOrigin(1,3), v_y_unit(1,1), v_y_unit(1,2), v_y_unit(1,3), 'Color', 'r', 'LineWidth', 1);
-    quiver3(VehicleOrigin(1,1), VehicleOrigin(1,2), VehicleOrigin(1,3), v_z_unit(1,1), v_z_unit(1,2), v_z_unit(1,3), 'Color', 'g', 'LineWidth', 1);
-    xlabel('X East [m]')
-    ylabel('Y North [m]')
-    zlabel('Z Up [m]')
-    axis equal
-
-    angle_XY = rad2deg(fcn_Transform_CalculateAngleBetweenVectors(v_x_unit,v_y_unit));
-    angle_XZ = rad2deg(fcn_Transform_CalculateAngleBetweenVectors(v_x_unit,v_z_unit));
-    angle_YZ = rad2deg(fcn_Transform_CalculateAngleBetweenVectors(v_y_unit,v_z_unit));
-    fprintf("Angle between X and Y axis is %d degree\n\n", angle_XY)
-    fprintf("Angle between X and Z axis is %d degree\n\n", angle_XZ)
-    fprintf("Angle between Y and Z axis is %d degree\n\n", angle_YZ)
+    % Each plotting call names its axes, and a second call into the same
+    % figure starts clean
+    figHandle = figure(fig_num);
+    clf(figHandle);
+    axesHandle = axes(figHandle);
+    hold(axesHandle,'on');
+    grid(axesHandle,'on');
+    axis(axesHandle,'equal');
+    view(axesHandle,3);
+    axisVectors = rotm(M_transform_Vehicle_to_ENU); % each column is one axis, 1 m long
+    plotOrigin  = [0 0 0];
+    axisColors  = {'b','r',[0 0.6 0]};
+    axisNames   = {'X-axis of the vehicle frame','Y-axis of the vehicle frame','Z-axis of the vehicle frame'};
+    for ith_axis = 1:3
+        quiver3(axesHandle,plotOrigin(1),plotOrigin(2),plotOrigin(3),axisVectors(1,ith_axis),axisVectors(2,ith_axis),axisVectors(3,ith_axis),'off',...
+            'Color',axisColors{ith_axis},'LineWidth',2,'DisplayName',axisNames{ith_axis});
+    end
+    xlabel(axesHandle,'X East [m]');
+    ylabel(axesHandle,'Y North [m]');
+    zlabel(axesHandle,'Z Up [m]');
+    legend(axesHandle);
 end
 
 if flag_do_debug

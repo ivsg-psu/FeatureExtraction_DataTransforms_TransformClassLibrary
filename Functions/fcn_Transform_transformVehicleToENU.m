@@ -95,6 +95,9 @@ function [LiDAR_Data_Output,VehiclePose] = fcn_Transform_transformVehicleToENU(L
 %
 % 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Section titles and header as in template v1.11; no change to the results
+% - Fixed: scans given as a row of cells stopped the function; the output now
+%   % has the same shape as the input (B014)
+% - Fixed: another type of input gave an unclear error (B015)
 
 % TO-DO:
 % (none)
@@ -124,7 +127,14 @@ if isstruct(LiDAR_Data)
     LiDAR_PointCloud_Cell = LiDAR_Data.PointCloud;
 elseif iscell(LiDAR_Data)
     LiDAR_PointCloud_Cell = LiDAR_Data;
+else
+    error('fcn_Transform_transformVehicleToENU:badScans',...
+        'LiDAR_Data must be a structure with the field PointCloud, or a cell array of scans.');
 end
+
+% The scans may be a row or a column of cells; the output has the same shape
+scansShape = size(LiDAR_PointCloud_Cell);
+LiDAR_PointCloud_Cell = LiDAR_PointCloud_Cell(:);
 
 %% Main code
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -187,9 +197,9 @@ end
 % if the input was a cell array, return the transformed cell array.
 if isstruct(LiDAR_Data)
     LiDAR_Data_Output = LiDAR_Data;
-    LiDAR_Data_Output.PointCloud = transformed_PointCloud_ENU_Cell;
+    LiDAR_Data_Output.PointCloud = reshape(transformed_PointCloud_ENU_Cell,scansShape);
 elseif iscell(LiDAR_Data)
-    LiDAR_Data_Output = transformed_PointCloud_ENU_Cell;
+    LiDAR_Data_Output = reshape(transformed_PointCloud_ENU_Cell,scansShape);
 end
 
 %% Plot the results (for debugging)?

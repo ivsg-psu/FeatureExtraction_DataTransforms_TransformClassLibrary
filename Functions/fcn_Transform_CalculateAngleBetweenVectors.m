@@ -54,6 +54,8 @@ function angle = fcn_Transform_CalculateAngleBetweenVectors(V_1, V_2, varargin)
 % - Section titles and header as in template v1.11; no change to the results
 % - Corrected the FORMAT, DEPENDENCIES and EXAMPLES of the help text
 % - Fixed: fig_num = -1 (fast mode) stopped the function; it now makes no figure
+% - Fixed: a second plot in the same figure drew over the first. The plot now
+%   % gives the angle, and draws the first pair when there are several (B017)
 
 % TO-DO:
 % (none)
@@ -143,15 +145,22 @@ angle = acos(max(min(cos_angle,1),-1));
 %                           |___/ 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if flag_do_plots
-    figure(fig_num)
-    plot3(V_1_unit(1),V_1_unit(2),V_1_unit(3),'b-','lineWidth',2)
-    hold on
-    plot3(V_2_unit(1),V_2_unit(2),V_2_unit(3),'r-','lineWidth',2)
-    xlabel('X','FontSize',16)
-    ylabel('Y','FontSize',16)
-    zlabel('Z','FontSize',16)
-    legend('Unit Vector 1','Unit Vector 2')
-   
+    % Each plotting call names its axes, and a second call into the same
+    % figure starts clean
+    figHandle = figure(fig_num);
+    clf(figHandle);
+    axesHandle = axes(figHandle);
+    hold(axesHandle,'on');
+    grid(axesHandle,'on');
+    axis(axesHandle,'equal');
+    view(axesHandle,3);
+    quiver3(axesHandle,0,0,0,V_1_unit(1,1),V_1_unit(1,2),V_1_unit(1,3),'off','b','LineWidth',2,'DisplayName','Vector 1, scaled to length 1');
+    quiver3(axesHandle,0,0,0,V_2_unit(1,1),V_2_unit(1,2),V_2_unit(1,3),'off','r','LineWidth',2,'DisplayName','Vector 2, scaled to length 1');
+    title(axesHandle,sprintf('Angle between the vectors: %.1f degrees',rad2deg(angle(1))));
+    xlabel(axesHandle,'X (no unit)');
+    ylabel(axesHandle,'Y (no unit)');
+    zlabel(axesHandle,'Z (no unit)');
+    legend(axesHandle);
 end
 
 if flag_do_debug

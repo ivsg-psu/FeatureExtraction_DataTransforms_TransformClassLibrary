@@ -13,7 +13,7 @@ function LiDAR_Data_Output = fcn_Transform_transformVehicleToLiDAR(LiDAR_Data,Re
 %          M_calibration_GPS_to_Vehicle, M_transform_LiDARVelodyne_to_RearRightGPS)
 %
 % INPUTS:
-%   LiDAR_Data                             - A struct with field 'PointCloud' (cell array), or a raw cell array of point clouds, one scan per row (N x 1)
+%   LiDAR_Data                             - A struct with field 'PointCloud' (cell array), or a raw cell array of point clouds, one scan per cell
 %   RearRightGPS_offset_relative_to_VehicleOrigin
 %                                          - vector [x y z] of the rear-right GPS antenna in the vehicle frame, in meters
 %   M_calibration_GPS_to_Vehicle           - 4x4 homogeneous matrix: GPS → Vehicle calibration transform
@@ -45,6 +45,8 @@ function LiDAR_Data_Output = fcn_Transform_transformVehicleToLiDAR(LiDAR_Data,Re
 %
 % 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Section titles and header as in template v1.11; no change to the results
+% - Fixed: scans given as a row of cells stopped the function; the output now
+%   % has the same shape as the input (B014)
 
 % TO-DO:
 % (none)
@@ -72,6 +74,10 @@ elseif iscell(LiDAR_Data)
 else
     error('LiDAR_Data must be a struct or cell array.');
 end
+
+% The scans may be a row or a column of cells; the output has the same shape
+scansShape = size(LiDAR_PointCloud_Cell);
+LiDAR_PointCloud_Cell = LiDAR_PointCloud_Cell(:);
 
 %% Main code
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -110,9 +116,9 @@ end
 
 if isstruct(LiDAR_Data)
     LiDAR_Data_Output = LiDAR_Data;
-    LiDAR_Data_Output.PointCloud = transformed_PointCloud_Cell;
+    LiDAR_Data_Output.PointCloud = reshape(transformed_PointCloud_Cell,scansShape);
 elseif iscell(LiDAR_Data)
-    LiDAR_Data_Output = transformed_PointCloud_Cell;
+    LiDAR_Data_Output = reshape(transformed_PointCloud_Cell,scansShape);
 end
 %% Plot the results (for debugging)?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

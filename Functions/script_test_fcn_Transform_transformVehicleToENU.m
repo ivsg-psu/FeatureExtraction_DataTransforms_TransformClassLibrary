@@ -19,6 +19,7 @@
 %
 % 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Section titles and case numbers as in template v1.11; same checks
+% - Added BUG cases for B013 to B018, where they concern this function
 
 % TO-DO:
 % (none)
@@ -127,7 +128,28 @@ fprintf(1,'Figure: 8XXXXXX: FAST mode cases\n');
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % All bug case figures start with the number 9
 
-% (none)
+
+%% BUG case: scans given as a row of cells stopped the function (B014)
+figNum = 90001;
+titleString = 'BUG case: scans given as a row of cells stopped the function (B014)';
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+
+columnScans = fcn_Transform_transformVehicleToENU(lidarVehicle.PointCloud, front, rearLeft, rearRight, antennaOffset, M_GPSToVehicle);
+rowScans = fcn_Transform_transformVehicleToENU(lidarVehicle.PointCloud.', front, rearLeft, rearRight, antennaOffset, M_GPSToVehicle);
+assert(isequal(size(rowScans),[1 20]) && isequal(rowScans(:),columnScans));
+
+%% BUG case: a wrong type of input gave an unclear error (B015)
+figNum = 90002;
+titleString = 'BUG case: a wrong type of input gave an unclear error (B015)';
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+
+errorID = '';
+try
+    fcn_Transform_transformVehicleToENU(5, front, rearLeft, rearRight, antennaOffset, M_GPSToVehicle);
+catch ME
+    errorID = ME.identifier;
+end
+assert(strcmp(errorID,'fcn_Transform_transformVehicleToENU:badScans'));
 
 %% Fail conditions
 if 1==0

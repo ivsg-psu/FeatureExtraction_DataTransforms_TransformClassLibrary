@@ -18,6 +18,7 @@
 % 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Section titles and case numbers as in template v1.11; same checks
 % - Added a fast mode case: FigNum = -1 makes no figure
+% - Added BUG cases for B013 to B018, where they concern this function
 
 % TO-DO:
 % (none)
@@ -161,6 +162,18 @@ fcn_Transform_estimateVehiclePoseinENU(front, rearLeft, rearRight, antennaOffset
 plotted  = findall(findall(groot,'Type','figure','Number',figNum),'Type','scatter');
 expected = enu2lla(truth.VehiclePose(1,1:3), otherBase, 'ellipsoid');
 assert(abs(plotted(1).LatitudeData(1)-expected(1))<1e-9);
+
+%% BUG case: each plot starts clean (B017)
+figNum = 90002;
+titleString = 'BUG case: each plot starts clean (B017)';
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+
+for ith_call = 1:2
+    printedText = evalc('fcn_Transform_estimateVehiclePoseinENU(front, rearLeft, rearRight, antennaOffset, M_GPSToVehicle, [], figNum);');
+end
+figHandle = findall(groot,'Type','figure','Number',figNum);
+assert(length(findall(figHandle,'Type','scatter'))==1);
+assert(isempty(printedText));
 
 %% Fail conditions
 if 1==0

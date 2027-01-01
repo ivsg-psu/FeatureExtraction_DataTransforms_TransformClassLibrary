@@ -10,6 +10,7 @@
 %
 % 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Section titles and case numbers as in template v1.11; same checks
+% - Added BUG cases for B013 to B018, where they concern this function
 
 % TO-DO:
 % (none)
@@ -120,7 +121,15 @@ fprintf(1,'Figure: 8XXXXXX: FAST mode cases\n');
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % All bug case figures start with the number 9
 
-% (none)
+
+%% BUG case: scans given as a row of cells stopped the function (B014)
+figNum = 90001;
+titleString = 'BUG case: scans given as a row of cells stopped the function (B014)';
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+
+rowBox = struct('X_lim',[-2 2],'Y_lim',[-4 4],'Z_lim',[-1 3]);
+result = fcn_Transform_filterPointCloudInROI([scans scans], rowBox);
+assert(isequal(size(result),[1 2]) && isequal(result{2},[0 0 0 10; 0 0 3 40]));
 
 %% Fail conditions
 if 1==0

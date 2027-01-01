@@ -22,7 +22,8 @@ function M_transform_LiDARVelodyne_to_ENU = fcn_Transform_CalculateTransformatio
 %
 %
 %      M_transform_LiDARVelodyne_to_RearRightGPS: a 4x4 homogeneous transformation 
-%      matrix from LiDAR coordinate system to rear right GPS coordinate system
+%      matrix from LiDAR coordinate system to rear right GPS coordinate system.
+%      Default is the van's calibration of 2025-03-27, in Data/Config
 %
 %      fid: the fileID for the debugging messages. Default is 0, which prints
 %      nothing.
@@ -61,6 +62,11 @@ function M_transform_LiDARVelodyne_to_ENU = fcn_Transform_CalculateTransformatio
 % 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Section titles and header as in template v1.11; no change to the results
 % - Fixed: fig_num = -1 (fast mode) stopped the function; it now makes no figure
+% - Fixed: a second plot in the same figure drew over the first, and the plot
+%   % printed three lines of angles (B017)
+% - The default calibration is now that of 2025-03-27, as in
+%   % fcn_Transform_makePointCloudMap; before, it was that of 2024-10-23. Points
+%   % 10 m from the LiDAR move by about 1 cm (B018)
 
 % TO-DO:
 % Edit the comments
@@ -114,7 +120,7 @@ if isempty(M_transform_LiDARVelodyne_to_RearRightGPS)
     % built from this function's own location, so that it is found whatever
     % MATLAB's current folder is.
     repo_folder = fileparts(fileparts(mfilename('fullpath')));
-    M_transform_LiDARVelodyne_to_RearRightGPS = load(fullfile(repo_folder,'Data','M_transform_LiDARVelodyne_to_RearRightGPS_2024_10_23.mat'));
+    M_transform_LiDARVelodyne_to_RearRightGPS = load(fullfile(repo_folder,'Data','Config','M_transform_LiDARVelodyne_to_RearRightGPS_2025_03_27.mat'));
 end
 
 % Does user want to specify fid?
@@ -184,29 +190,27 @@ M_transform_LiDARVelodyne_to_ENU = M_transform_RearRightGPS_to_ENU*se3(M_transfo
 %                           |___/
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if flag_do_plots
-    figure(fig_num)
-    M_rotation_LiDARVelodyne_to_ENU = rotm(M_transform_LiDARVelodyne_to_ENU);
-    l_x_unit = M_rotation_LiDARVelodyne_to_ENU(1:3,1).';
-    l_y_unit = M_rotation_LiDARVelodyne_to_ENU(1:3,2).';
-    l_z_unit = M_rotation_LiDARVelodyne_to_ENU(1:3,3).';
-    LiDAROrigin = [0 0 0];
-    % Plot the Left GPS center
-    quiver3(LiDAROrigin(1,1), LiDAROrigin(1,2), LiDAROrigin(1,3), l_x_unit(1,1), l_x_unit(1,2), l_x_unit(1,3), 'Color', 'b', 'LineWidth', 1);
-    hold on
-    quiver3(LiDAROrigin(1,1), LiDAROrigin(1,2), LiDAROrigin(1,3), l_y_unit(1,1), l_y_unit(1,2), l_y_unit(1,3), 'Color', 'r', 'LineWidth', 1);
-    quiver3(LiDAROrigin(1,1), LiDAROrigin(1,2), LiDAROrigin(1,3), l_z_unit(1,1), l_z_unit(1,2), l_z_unit(1,3), 'Color', 'g', 'LineWidth', 1);
-    xlabel('X East [m]')
-    ylabel('Y North [m]')
-    zlabel('Z Up [m]')
-    legend('X-axis','Y-axis','Z-axis')
-    axis equal
-
-    angle_XY = rad2deg(fcn_Transform_CalculateAngleBetweenVectors(l_x_unit,l_y_unit));
-    angle_XZ = rad2deg(fcn_Transform_CalculateAngleBetweenVectors(l_x_unit,l_z_unit));
-    angle_YZ = rad2deg(fcn_Transform_CalculateAngleBetweenVectors(l_y_unit,l_z_unit));
-    fprintf("Angle between X and Y axis is %d degree\n\n", angle_XY)
-    fprintf("Angle between X and Z axis is %d degree\n\n", angle_XZ)
-    fprintf("Angle between Y and Z axis is %d degree\n\n", angle_YZ)
+    % Each plotting call names its axes, and a second call into the same
+    % figure starts clean
+    figHandle = figure(fig_num);
+    clf(figHandle);
+    axesHandle = axes(figHandle);
+    hold(axesHandle,'on');
+    grid(axesHandle,'on');
+    axis(axesHandle,'equal');
+    view(axesHandle,3);
+    axisVectors = rotm(M_transform_LiDARVelodyne_to_ENU); % each column is one axis, 1 m long
+    plotOrigin  = [0 0 0];
+    axisColors  = {'b','r',[0 0.6 0]};
+    axisNames   = {'X-axis of the LiDAR frame','Y-axis of the LiDAR frame','Z-axis of the LiDAR frame'};
+    for ith_axis = 1:3
+        quiver3(axesHandle,plotOrigin(1),plotOrigin(2),plotOrigin(3),axisVectors(1,ith_axis),axisVectors(2,ith_axis),axisVectors(3,ith_axis),'off',...
+            'Color',axisColors{ith_axis},'LineWidth',2,'DisplayName',axisNames{ith_axis});
+    end
+    xlabel(axesHandle,'X East [m]');
+    ylabel(axesHandle,'Y North [m]');
+    zlabel(axesHandle,'Z Up [m]');
+    legend(axesHandle);
 end
 
 if flag_do_debug

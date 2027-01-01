@@ -14,6 +14,7 @@
 %
 % 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Section titles and case numbers as in template v1.11; same checks
+% - Added BUG cases for B013 to B018, where they concern this function
 
 % TO-DO:
 % (none)
@@ -125,6 +126,40 @@ fprintf(1,'Figure: 8XXXXXX: FAST mode cases\n');
 %% BUG case: the name of the LiDAR field was misspelled
 % The function looked for the field LiDAR_Velodyne_Rear, and the data has
 % Lidar_Velodyne_Rear; every case above stopped
+
+%% BUG case: an empty scan, and scans as a row of cells, stopped the function (B013, B014)
+figNum = 90001;
+titleString = 'BUG case: an empty scan, and scans as a row of cells, stopped the function (B013, B014)';
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+
+dataWithGap = sampleData;
+dataWithGap.Lidar_Velodyne_Rear.PointCloud{2} = [];
+dataWithGap.Lidar_Velodyne_Rear.PointCloud = dataWithGap.Lidar_Velodyne_Rear.PointCloud.';
+scansWithGap = fcn_Transform_transformLiDARToENU(dataWithGap);
+assert(isequal(size(scansWithGap),[1 5]) && isempty(scansWithGap{2}));
+assert(isequal(scansWithGap([1 3:5]).',scansENU([1 3:5])));
+
+%% BUG case: the calibration could not be given, and the figure number did nothing (B013)
+figNum = 90002;
+titleString = 'BUG case: the calibration could not be given, and the figure number did nothing (B013)';
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+
+% The sample drive has its own calibration, and known answers
+[plainData, plainTruth] = fcn_Transform_fillSampleDrive(NumScans=5);
+scansGiven = fcn_Transform_transformLiDARToENU(plainData, [], figNum, plainTruth.M_transform_LiDARVelodyne_to_RearRightGPS);
+assert(max(abs(scansGiven{3}(:,1:3)-plainTruth.PointsENU),[],'all')<1e-9);
+assert(~isempty(findall(findall(groot,'Type','figure','Number',figNum),'Type','line')));
+
+%% BUG case: two functions used two default calibrations (B018)
+figNum = 90003;
+titleString = 'BUG case: two functions used two default calibrations (B018)';
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+
+% The default is the file that fcn_Transform_makePointCloudMap loads
+repoFolder = fileparts(fileparts(which('fcn_Transform_transformLiDARToENU')));
+vanCalibration = load(fullfile(repoFolder,'Data','Config','M_transform_LiDARVelodyne_to_RearRightGPS_2025_03_27.mat'));
+scansGiven = fcn_Transform_transformLiDARToENU(sampleData, [], -1, vanCalibration.M_transform_LiDARVelodyne_to_RearRightGPS);
+assert(isequal(scansGiven,scansENU));
 
 %% Fail conditions
 if 1==0

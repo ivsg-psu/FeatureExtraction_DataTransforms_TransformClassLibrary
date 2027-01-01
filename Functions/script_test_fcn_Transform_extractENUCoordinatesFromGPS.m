@@ -15,6 +15,7 @@
 % 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Renamed from script_test_fun_Transform_extractENUCoordinatesFromGPS
 % - Section titles and case numbers as in template v1.11; same checks
+% - Added BUG cases for B013 to B018, where they concern this function
 
 % TO-DO:
 % (none)
@@ -115,7 +116,14 @@ fprintf(1,'Figure: 8XXXXXX: FAST mode cases\n');
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % All bug case figures start with the number 9
 
-% (none)
+
+%% BUG case: the figure number did nothing
+figNum = 90001;
+titleString = 'BUG case: the figure number did nothing';
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+
+fcn_Transform_extractENUCoordinatesFromGPS(sampleData, [], figNum);
+assert(length(findall(findall(groot,'Type','figure','Number',figNum),'Type','line'))==3);
 
 %% Fail conditions
 if 1==0

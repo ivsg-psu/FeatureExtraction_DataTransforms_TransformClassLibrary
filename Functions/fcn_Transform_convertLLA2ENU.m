@@ -65,6 +65,7 @@ function converted_dataStructure = fcn_Transform_convertLLA2ENU(dataStructure, v
 % 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Section titles and header as in template v1.11; no change to the results
 % - Fixed: fig_num = -1 (fast mode) stopped the function; it now makes no figure
+% - Fixed: a second plot in the same figure drew over the first (B017)
 
 % TO-DO:
 % (none)
@@ -178,8 +179,15 @@ end
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if flag_do_plots
 
-    % check whether the figure already has data
-    figure(fig_num);
+    % Each plotting call names its axes, and a second call into the same
+    % figure starts clean
+    figHandle = figure(fig_num);
+    clf(figHandle);
+    axesHandle = axes(figHandle);
+    hold(axesHandle,'on');
+    grid(axesHandle,'on');
+    axis(axesHandle,'equal');
+    view(axesHandle,3);
     plot_colors = ['r','g','b'];
     for idx_gps_unit = 1:length(sensor_names_GPS_Time)
 
@@ -188,14 +196,13 @@ if flag_do_plots
 
         % Colors repeat when there are more than 3 GPS units
         this_color = plot_colors(mod(idx_gps_unit-1,length(plot_colors))+1);
-        scatter3(GPSENU_array(:,1), GPSENU_array(:,2),GPSENU_array(:,3),30,this_color,'filled');
-        hold on
+        scatter3(axesHandle,GPSENU_array(:,1), GPSENU_array(:,2),GPSENU_array(:,3),30,this_color,'filled');
         
     end 
-    legend(sensor_names_GPS_Time);
-    xlabel('X East [m]');
-    ylabel('Y North [m]')
-    zlabel('Z Up [m]')
+    legend(axesHandle,sensor_names_GPS_Time,'Interpreter','none');
+    xlabel(axesHandle,'X East [m]');
+    ylabel(axesHandle,'Y North [m]')
+    zlabel(axesHandle,'Z Up [m]')
     % title(sprintf('%s',sensor_names_GPS_Time{idx_gps_unit}),'interpreter','none','FontSize',12)
 end
 

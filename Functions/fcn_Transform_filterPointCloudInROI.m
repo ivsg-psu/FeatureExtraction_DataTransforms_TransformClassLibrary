@@ -12,7 +12,7 @@ function LiDAR_Data_Output = fcn_Transform_filterPointCloudInROI(LiDAR_Data,ROI)
 %   LiDAR_Data - either:
 %                 - a struct with field 'PointCloud' (cell array of NxM point clouds), or
 %                 - a raw cell array of point clouds
-%                The cell array has one scan per row (N x 1)
+%                The cells may be in a row or a column, one scan per cell
 %   ROI        - struct with fields, in meters:
 %                 - X_lim: [xmin xmax] or N x 2 array for per-frame limits
 %                 - Y_lim: [ymin ymax] or N x 2 array
@@ -42,6 +42,8 @@ function LiDAR_Data_Output = fcn_Transform_filterPointCloudInROI(LiDAR_Data,ROI)
 % 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Section titles and header as in template v1.11; no change to the results
 % - Renamed the internal function to fcn_INTERNAL_filterPointInXYZ
+% - Fixed: scans given as a row of cells stopped the function; the output now
+%   % has the same shape as the input (B014)
 
 % TO-DO:
 % (none)
@@ -66,12 +68,16 @@ if isstruct(LiDAR_Data)
 elseif iscell(LiDAR_Data)
     LiDAR_PointCloud_Cell = LiDAR_Data;
 else
-    error('Wrong data type')
+    error('LiDAR_Data must be a struct or cell array.')
 end
 
 X_lim = ROI.X_lim;
 Y_lim = ROI.Y_lim;
 Z_lim = ROI.Z_lim;
+% The scans may be a row or a column of cells; the output has the same shape
+scansShape = size(LiDAR_PointCloud_Cell);
+LiDAR_PointCloud_Cell = LiDAR_PointCloud_Cell(:);
+
 %% Main code
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   __  __       _       
@@ -84,6 +90,7 @@ Z_lim = ROI.Z_lim;
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 filtered_PointCloud_cell = fcn_INTERNAL_filterPointInXYZ(LiDAR_PointCloud_Cell,X_lim, Y_lim, Z_lim);
+filtered_PointCloud_cell = reshape(filtered_PointCloud_cell,scansShape);
 
 if isstruct(LiDAR_Data)
     LiDAR_Data_Output = LiDAR_Data;
@@ -119,9 +126,9 @@ end % Ends main function
 
 %% fcn_INTERNAL_filterPointInXYZ
 function filtered_PointCloud_cell = fcn_INTERNAL_filterPointInXYZ(LiDAR_PointCloud,x_limits, y_limits, z_limits)
-    filtered_PointCloud_cell = {};
     raw_PointCloud_cell = LiDAR_PointCloud;
     N_scans = length(raw_PointCloud_cell);
+    filtered_PointCloud_cell = cell(N_scans,1);
     
    
     for idx_scan = 1:N_scans
@@ -153,7 +160,6 @@ function filtered_PointCloud_cell = fcn_INTERNAL_filterPointInXYZ(LiDAR_PointClo
             z_valid_idxs = (xyz_array(:,3)<=max(z_limit) & (xyz_array(:,3)>=min(z_limit)));
             valid_idxs = x_valid_idxs&y_valid_idxs&z_valid_idxs;
             filtered_PointCloud = currentScan(valid_idxs,:);
-            valid_indices_cell{idx_scan, 1} = valid_idxs;
         else
             filtered_PointCloud = [];
         end

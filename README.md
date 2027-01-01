@@ -164,7 +164,7 @@ Each has a test script with examples, and a header that explains its inputs and 
 | fcn_Transform_transformLiDARToVehicle | Moves LiDAR scans to the vehicle frame |
 | fcn_Transform_transformVehicleToLiDAR | Moves them back |
 | fcn_Transform_transformVehicleToENU | Moves scans from the vehicle frame to ENU |
-| fcn_Transform_transformLiDARToENU | Moves scans from the LiDAR frame straight to ENU, with the stored calibration |
+| fcn_Transform_transformLiDARToENU | Moves scans from the LiDAR frame straight to ENU, with the van's calibration of 2025-03-27 or a given one |
 | fcn_Transform_filterPointCloudInROI | Keeps only the points inside a box |
 | fcn_Transform_makePointCloudMap | Does all steps from one recorded drive to a map, and can save it |
 | fcn_Transform_CalculateTransformation_... | Five functions, one for each step between two frames |
@@ -971,7 +971,12 @@ Releases are listed newest first. The most important change since the last relea
 * **What may break:** older functions are in Archive, off the path. Of those the README described: fcn_transform_predictWheelVelocity, fcn_transform_encoderCounts, fcn_Transform_determineSensorTypeOrVehicle, fcn_Transform_setPerturbationToSensorPose, fcn_Transform_determineTransformMatrix, fcn_Transform_SensorCoordToENU and fcn_Transform_ENUToSensorCoord
 * **Fixed:** three functions that always stopped (fcn_Transform_transformLiDARToENU, fcn_Transform_transformVehicleToLiDAR, fcn_Transform_CalculateTransformation_LiDARVelodyneToENU), and errors in five others; see each file's revision history
 * **New:** a made-up drive with known answers (fcn_Transform_fillSampleDrive), a test script for every function, and fcn_Transform_runAllTests, which runs them
+* **What may break:** the default LiDAR calibration of fcn_Transform_transformLiDARToENU and fcn_Transform_CalculateTransformation_LiDARVelodyneToENU is that of 2025-03-27, as in fcn_Transform_makePointCloudMap; before, it was that of 2024-10-23. Points 10 m from the LiDAR move by about 1 cm, and points 30 m away by about 3 cm
+* **What may break:** a plot now clears its figure first. To draw two results in one figure, plot them yourself
 * **Fixed:** FigNum = -1 (fast mode) stopped seven functions; it now makes no figure
+* **Fixed:** scans given as a row of cells, and an empty scan in fcn_Transform_transformLiDARToENU, stopped the functions; the output now has the same shape as the input
+* **Fixed:** plots printed three lines of angles; they no longer do. All axes have labels
+* **New:** fcn_Transform_transformLiDARToENU takes a calibration as its fourth input, and its figure number input makes a plot; so does that of fcn_Transform_extractENUCoordinatesFromGPS
 * Two functions have new names: fcn_Transform_convertXYtoSXY (was fcn_Path_convertXYtoSXY) and fcn_Transform_extractENUCoordinatesFromGPS (was fun_Transform_...). The old names still work, with a warning, from Functions/DEPRECATED
 * Moved to IVSG template v1.11: this script, the demo menu, three demos as panels in DemoScripts, and the layout of functions and tests
 

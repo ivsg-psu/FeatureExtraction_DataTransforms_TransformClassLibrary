@@ -10,6 +10,7 @@
 %
 % 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Section titles and case numbers as in template v1.11; same checks
+% - Added BUG cases for B013 to B018, where they concern this function
 
 % TO-DO:
 % (none)
@@ -119,7 +120,14 @@ fprintf(1,'Figure: 8XXXXXX: FAST mode cases\n');
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % All bug case figures start with the number 9
 
-% (none)
+
+%% BUG case: scans given as a row of cells stopped the function (B014)
+figNum = 90001;
+titleString = 'BUG case: scans given as a row of cells stopped the function (B014)';
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+
+result = fcn_Transform_transformLiDARToVehicle([scans scans], antennaOffset, M_GPSToVehicle, M_LidarToGPS);
+assert(isequal(result,[scansVehicle scansVehicle])); % the same shape as the input
 
 %% Fail conditions
 if 1==0

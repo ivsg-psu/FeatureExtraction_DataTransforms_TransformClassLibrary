@@ -15,6 +15,7 @@
 % 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Section titles and case numbers as in template v1.11; same checks
 % - Added a fast mode case: FigNum = -1 makes no figure
+% - Added BUG cases for B013 to B018, where they concern this function
 
 % TO-DO:
 % (none)
@@ -148,6 +149,18 @@ fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 rng(1);
 vectors = rand(1000,3);
 assert(isreal(fcn_Transform_CalculateAngleBetweenVectors(vectors,vectors*3)));
+
+%% BUG case: a second plot in the same figure drew over the first (B017)
+figNum = 90003;
+titleString = 'BUG case: a second plot in the same figure drew over the first (B017)';
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+
+for ith_call = 1:2
+    printedText = evalc('fcn_Transform_CalculateAngleBetweenVectors([1 0 0; 0 1 0], [0 1 0; 0 0 1], figNum);');
+end
+figHandle = findall(groot,'Type','figure','Number',figNum);
+assert(length(findall(figHandle,'Type','quiver'))==2);
+assert(isempty(printedText));
 
 %% Fail conditions
 if 1==0

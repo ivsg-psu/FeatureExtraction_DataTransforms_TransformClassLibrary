@@ -10,7 +10,7 @@ function LiDAR_PointCloud_Transformed_Cell = fcn_Transform_transformLiDARToENU(d
 %
 % FORMAT:
 %
-%      LiDAR_PointCloud_Transformed_Cell = fcn_Transform_transformLiDARToENU(dataStructure, (fid), (fig_num))
+%      LiDAR_PointCloud_Transformed_Cell = fcn_Transform_transformLiDARToENU(dataStructure, (fid), (fig_num), (M_transform_LiDARVelodyne_to_RearRightGPS))
 %
 % INPUTS:
 %
@@ -23,13 +23,19 @@ function LiDAR_PointCloud_Transformed_Cell = fcn_Transform_transformLiDARToENU(d
 %      fid: the fileID for the debugging messages. Default is 0, which prints
 %      nothing.
 %
-%      fig_num: not used: this function has no plot yet
+%      fig_num: a figure number to plot all scans. If set to -1, no figure is
+%      made.
+%
+%      M_transform_LiDARVelodyne_to_RearRightGPS: the calibration of the LiDAR,
+%      a 4x4 matrix or se3 object. Default is the van's calibration of
+%      2025-03-27, in Data/Config
 %
 %
 % OUTPUTS:
 %
 %      LiDAR_PointCloud_Transformed_Cell: A cell array contains LiDAR point 
-%      cloud data in ENU coordinate system
+%      cloud data in ENU coordinate system, in the shape of the input. An empty
+%      scan stays empty
 %
 %
 % DEPENDENCIES:
@@ -53,6 +59,10 @@ function LiDAR_PointCloud_Transformed_Cell = fcn_Transform_transformLiDARToENU(d
 %
 % 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Section titles and header as in template v1.11; no change to the results
+% - Fixed: an empty scan stopped the function (B013), and so did scans given
+%   % as a row of cells (B014)
+% - New: an optional fourth input, the calibration; and the plot (B013)
+% - The default calibration is now that of 2025-03-27 (B018)
 
 % TO-DO:
 % Edit the comments
@@ -90,17 +100,8 @@ end
 
 if flag_check_inputs == 1
     % Are there the right number of inputs?
-    narginchk(1,3);
+    narginchk(1,4);
 end
-
-% % Does user want to specify calibration matrix?
-% M_transform_LiDARVelodyne_to_RearRightGPS = load("Data\M_transform_LiDARVelodyne_to_RearRightGPS_2024_10_23.mat");
-% if 2 <= nargin
-%     temp = varargin{1};
-%     if ~isempty(temp)
-%         M_transform_LiDARVelodyne_to_RearRightGPS = temp;
-%     end
-% end
 
 % Does user want to specify fid?
 fid = 0;
@@ -117,7 +118,7 @@ fig_num = -1;
 flag_do_plots = 0;
 if 3 <= nargin
     temp = varargin{2};
-    if ~isempty(temp)
+    if ~isempty(temp) && ~isequal(temp,-1) % -1 is fast mode: no figure
         fig_num = temp;
         flag_do_plots = 1;
     end
@@ -127,6 +128,14 @@ end
 if flag_do_debug
     st = dbstack; %#ok<*UNRCH>
     fprintf(1,'STARTING function: %s, in file: %s\n',st(1).name,st(1).file);
+end
+
+
+% Does user want to specify the calibration? Empty: the function called below
+% loads the default
+M_transform_LiDARVelodyne_to_RearRightGPS = [];
+if 4 <= nargin
+    M_transform_LiDARVelodyne_to_RearRightGPS = varargin{3};
 end
 
 
@@ -149,19 +158,20 @@ LiDAR_Velodyne_Rear_structure = dataStructure.Lidar_Velodyne_Rear;
 LiDAR_PointCloud_Cell = LiDAR_Velodyne_Rear_structure.PointCloud;
 %% Step 3 - Transform LiDAR point cloud data from LiDAR coordinate system to ENU coordinate system
 N_scans = length(LiDAR_PointCloud_Cell);
-LiDAR_PointCloud_Transformed_Cell = {};
+LiDAR_PointCloud_Transformed_Cell = cell(size(LiDAR_PointCloud_Cell));
 for idx_scan = 1:N_scans
+    LiDAR_PointCloud_currentScan = LiDAR_PointCloud_Cell{idx_scan};
+    if isempty(LiDAR_PointCloud_currentScan)
+        continue % an empty scan stays empty
+    end
     GPSFront_ENU = GPS_SparkFun_Front_ENU_array(idx_scan,:);
     GPSLeft_ENU = GPS_SparkFun_LeftRear_ENU_array(idx_scan,:);
     GPSRight_ENU = GPS_SparkFun_RightRear_ENU_array(idx_scan,:);
-    M_transform_LiDARVelodyne_to_ENU = fcn_Transform_CalculateTransformation_LiDARVelodyneToENU(GPSFront_ENU, GPSLeft_ENU, GPSRight_ENU);
-    LiDAR_PointCloud_currentScan = LiDAR_PointCloud_Cell{idx_scan,1};
+    M_transform_LiDARVelodyne_to_ENU = fcn_Transform_CalculateTransformation_LiDARVelodyneToENU(GPSFront_ENU, GPSLeft_ENU, GPSRight_ENU, M_transform_LiDARVelodyne_to_RearRightGPS);
     LiDAR_PointCloud_currentScan_XYZ = LiDAR_PointCloud_currentScan(:,1:3);
     LiDAR_PointCloud_currentScan_ENU = se3(M_transform_LiDARVelodyne_to_ENU).transform(LiDAR_PointCloud_currentScan_XYZ);
-    LiDAR_PointCloud_currentScan_Transformed = [LiDAR_PointCloud_currentScan_ENU, LiDAR_PointCloud_currentScan(:,4:end)];
-    LiDAR_PointCloud_Transformed_Cell{idx_scan,1} = LiDAR_PointCloud_currentScan_Transformed;
+    LiDAR_PointCloud_Transformed_Cell{idx_scan} = [LiDAR_PointCloud_currentScan_ENU, LiDAR_PointCloud_currentScan(:,4:end)];
 end
-
 
 %% Plot the results (for debugging)?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -174,31 +184,27 @@ end
 %                            __/ |
 %                           |___/
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Add plot later
-% if flag_do_plots
-%     figure(fig_num)
-%     l_x_unit = M_transform_LiDARVelodyne_to_ENU(1:3,1).';
-%     l_y_unit = M_transform_LiDARVelodyne_to_ENU(1:3,2).';
-%     l_z_unit = M_transform_LiDARVelodyne_to_ENU(1:3,3).';
-%     LiDAROrigin = [0 0 0];
-%     % Plot the Left GPS center
-%     quiver3(LiDAROrigin(1,1), LiDAROrigin(1,2), LiDAROrigin(1,3), l_x_unit(1,1), l_x_unit(1,2), l_x_unit(1,3), 'Color', 'b', 'LineWidth', 1);
-%     hold on
-%     quiver3(LiDAROrigin(1,1), LiDAROrigin(1,2), LiDAROrigin(1,3), l_y_unit(1,1), l_y_unit(1,2), l_y_unit(1,3), 'Color', 'r', 'LineWidth', 1);
-%     quiver3(LiDAROrigin(1,1), LiDAROrigin(1,2), LiDAROrigin(1,3), l_z_unit(1,1), l_z_unit(1,2), l_z_unit(1,3), 'Color', 'g', 'LineWidth', 1);
-%     xlabel('X East [m]')
-%     ylabel('Y North [m]')
-%     zlabel('Z Up [m]')
-%     legend('X-axis','Y-axis','Z-axis')
-%     axis equal
-% 
-%     angle_XY = rad2deg(fcn_Transform_CalculateAngleBetweenVectors(l_x_unit,l_y_unit));
-%     angle_XZ = rad2deg(fcn_Transform_CalculateAngleBetweenVectors(l_x_unit,l_z_unit));
-%     angle_YZ = rad2deg(fcn_Transform_CalculateAngleBetweenVectors(l_y_unit,l_z_unit));
-%     fprintf("Angle between X and Y axis is %d degree\n\n", angle_XY)
-%     fprintf("Angle between X and Z axis is %d degree\n\n", angle_XZ)
-%     fprintf("Angle between Y and Z axis is %d degree\n\n", angle_YZ)
-% end
+if flag_do_plots
+    % Each plotting call names its axes, and a second call into the same
+    % figure starts clean
+    figHandle = figure(fig_num);
+    clf(figHandle);
+    axesHandle = axes(figHandle);
+    hold(axesHandle,'on');
+    grid(axesHandle,'on');
+    axis(axesHandle,'equal');
+    view(axesHandle,3);
+    allPoints = cellfun(@(scan) scan(:,1:min(3,end)),LiDAR_PointCloud_Transformed_Cell(:),'UniformOutput',false);
+    allPoints = cell2mat(allPoints(~cellfun(@isempty,allPoints)));
+    if ~isempty(allPoints)
+        plot3(axesHandle,allPoints(:,1),allPoints(:,2),allPoints(:,3),'.','Color',[0 0.35 0.75],'DisplayName','Points of all scans');
+    end
+    plot3(axesHandle,GPS_SparkFun_Front_ENU_array(:,1),GPS_SparkFun_Front_ENU_array(:,2),GPS_SparkFun_Front_ENU_array(:,3),'r.-','DisplayName','Front antenna');
+    xlabel(axesHandle,'X East [m]');
+    ylabel(axesHandle,'Y North [m]');
+    zlabel(axesHandle,'Z Up [m]');
+    legend(axesHandle);
+end
 
 if flag_do_debug
     if fid ~= 0
