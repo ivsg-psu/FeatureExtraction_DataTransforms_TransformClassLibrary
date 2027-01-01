@@ -1,5 +1,5 @@
 # Work queue: TransformClassLibrary   (updated 2027-01-01)
-Next IDs: Q013 · S001 · W014 · D013 · T002 · B020 · L001 · R001
+Next IDs: Q013 · S001 · W014 · D016 · T002 · B020 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -15,11 +15,11 @@ Next IDs: Q013 · S001 · W014 · D013 · T002 · B020 · L001 · R001
 - **Sample drive**: the made-up drive with known answers from `fcn_Transform_fillSampleDrive`.
 
 ## Priorities
-*As of: 2026-12-27 05:28*
+*As of: 2027-01-01 00:54*
 *One card per topic, its open W- and T-items inside, ranked in the user's order (#1 first); 7 cards or fewer recommended. Only this repo's own work. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The library is released
-*The repo is moved to template v1.11 (D012) except for the names and the paused folder of Q010 to Q012. Seven known faults are open (B013 to B019), so no release can be asked for (Sean, 2026-12-30). The release and everything shared with DataClean are paused (D008).*
+*The repo is moved to template v1.11 (D012) except for the paused folder `Functions/TimeRelated/` (D015), which alone keeps the template check from passing. Seven known faults are open (B013 to B019), so no release can be asked for (Sean, 2026-12-30). The release and everything shared with DataClean are paused (D008).*
 - **Status:** Paused
 - **Goal:** G1
 - **What:** run the release check, then ask Sean for the merge and the release.
@@ -27,15 +27,15 @@ Next IDs: Q013 · S001 · W014 · D013 · T002 · B020 · L001 · R001
 - **How:** skill `merge-and-release`; the receipt for DataClean's request gets its Done line with the last commit.
 - **Then:** Sean merges and releases.
 - **Next by:** Sean
-- **Next:** Q010 to Q012, then T001, a look at the three demos; neither has to wait for the end of the pause.
+- **Next:** T001, a look at the three demos; it does not have to wait for the end of the pause.
 - **Sean's part:** Light: T001, one question, the word that ends the pause, the review of the merge, and the release
 - **Duration:** Claude 15 min (estimate), Sean 30 min
 - **Can start:** T001 now; the rest when Sean ends the pause
 - **Waits on:** Sean's word that ends the pause (D008)
-- **As of:** 2026-12-27 05:28
+- **As of:** 2027-01-01 00:54
 - **W-items:**
   - T001 (Sean, light): the pace, clarity and look of the three demos
-  - W012 (Claude, waiting): the repo passes the template check for v1.11, and then the release check, `fcn_DebugTools_testRepoForRelease`; the layout is done except what Q010 to Q012 decide; the release check needs one download of DebugTools, which Claude asks Sean for when the pause ends
+  - W012 (Claude, waiting): the repo passes the template check for v1.11, and then the release check, `fcn_DebugTools_testRepoForRelease`; the layout is done except `Functions/TimeRelated/`, which waits for the end of the pause (D015); the release check needs one download of DebugTools, which Claude asks Sean for when the pause ends
   - W013 (Claude, can start when Sean says so): B013 to B018 are fixed, each with a kept test; B019 waits for the end of the pause
   - W010 (Claude, waiting): request REQ_DataCleanClassLibrary_W003, taken; the LiDAR-to-vehicle step is in demo 3 and in `fcn_Transform_makePointCloudMap`; next: add Done to the receipt with the last commit before the release
   - W011 (Claude, waiting): `CLAUDE.md` matches the repo as it is now; the new text is ready. Resumes when: Sean answers Q006
@@ -63,9 +63,6 @@ Next IDs: Q013 · S001 · W014 · D013 · T002 · B020 · L001 · R001
 *Self-contained: files, items, options (recommended first), what each leads to.*
 - **Q006** (asked in this repo's chat) May Claude update `CLAUDE.md` to match the repo as it is now? The new text is in Claude's work folder, `scratch\claude_md_proposed.md`. (A) Yes. (B) No: it stays as it is, and its Commands, Related repos and Gotchas sections describe the state before 2026-12-27. (W011)
 
-- **Q010** May Claude rename the two functions whose names break the template's naming rule? `fcn_Path_convertXYtoSXY` becomes `fcn_Transform_convertXYtoSXY`, and `fun_Transform_extractENUCoordinatesFromGPS` becomes `fcn_Transform_extractENUCoordinatesFromGPS`. (A) Yes; wrappers with the old names go to `Functions/DEPRECATED/`, so old calls keep working. (B) No: the names stay, as recorded exceptions. (W012)
-- **Q011** May three old scripts move to `Archive/`? They are `Scripts for development/script_transform_encoderCounts.m` and `script_transform_wheelVelocity.m` (2023), and `Data/OldData/Example_vehicleParameters_and_sensorPoseParameters_Struct.m`. No current function calls them. (A) Yes, by `git mv`. (B) No: they stay, as recorded exceptions. (W012)
-- **Q012** May Claude change only the layout (section titles, headers, one internal helper's name) of the six functions and tests in `Functions/TimeRelated/`, which are paused with DataClean (D008)? (A) Yes, layout only; no result changes. (B) No: they wait for the end of the pause, and until then the template check cannot pass. (W012)
 
 ### Tests to run
 *T-step ranges and the design file they are in.*

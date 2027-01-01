@@ -143,7 +143,7 @@ end
 
 
 %% Step 1 - Grab ENU data from GPS units
-[GPS_SparkFun_Front_ENU_array, GPS_SparkFun_LeftRear_ENU_array, GPS_SparkFun_RightRear_ENU_array] = fun_Transform_extractENUCoordinatesFromGPS(dataStructure);
+[GPS_SparkFun_Front_ENU_array, GPS_SparkFun_LeftRear_ENU_array, GPS_SparkFun_RightRear_ENU_array] = fcn_Transform_extractENUCoordinatesFromGPS(dataStructure);
 %% Step 2 - Grab LiDAR point cloud data
 LiDAR_Velodyne_Rear_structure = dataStructure.Lidar_Velodyne_Rear;
 LiDAR_PointCloud_Cell = LiDAR_Velodyne_Rear_structure.PointCloud;

@@ -69,3 +69,18 @@ Checked first: all 21 files in the zip, and all 175 objects of the git folder in
 "Yes, both": this repo goes from template v1.10 to v1.11.  ← Kit Q433
 With it, from the Kit's message of 10:15 PM: no merge or release request yet; Sean tries the tools by hand first; what is shared with DataClean stays paused; questions go to Sean in this repo's own chat (KIT-D105).
 Affects: W012, T001.
+
+*D013 to D015: Sean's clicks in this repo's own chat, 2027-01-01, between 12:20 and 12:50 AM.*
+
+## D013 · 2027-01-01 · Sean Brennan
+"A: Rename both": `fcn_Path_convertXYtoSXY` is now `fcn_Transform_convertXYtoSXY`, and `fun_Transform_extractENUCoordinatesFromGPS` is now `fcn_Transform_extractENUCoordinatesFromGPS`. Wrappers with the old names are in `Functions/DEPRECATED/`.  ← Q010 A
+Affects: W012.
+
+## D014 · 2027-01-01 · Sean Brennan
+"A: Move to Archive": the two scripts of `Scripts for development/` and the parameter script of `Data/OldData/`.  ← Q011 A
+Found on the way: `Archive/` already held a different version of the parameter script, so the moved one is named `..._Struct_fromOldData.m`. Both are kept.
+Affects: W009, W012.
+
+## D015 · 2027-01-01 · Sean Brennan
+"B: Wait": `Functions/TimeRelated/` stays as it is, layout included, until the pause ends. Until then the template check cannot pass.  ← Q012 B
+Affects: W012, D008.

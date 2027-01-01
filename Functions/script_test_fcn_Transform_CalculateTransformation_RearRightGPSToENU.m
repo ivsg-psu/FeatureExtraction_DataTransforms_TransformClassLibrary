@@ -89,7 +89,7 @@ titleString = 'TEST case: the other antennas come out at their places on the veh
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 
 [sampleData, truth] = fcn_Transform_fillSampleDrive;
-[front, rearLeft, rearRight] = fun_Transform_extractENUCoordinatesFromGPS(sampleData);
+[front, rearLeft, rearRight] = fcn_Transform_extractENUCoordinatesFromGPS(sampleData);
 for ith_row = 1:size(front,1)
     M_GPSToENU = fcn_Transform_CalculateTransformation_RearRightGPSToENU(front(ith_row,:), rearLeft(ith_row,:), rearRight(ith_row,:));
     assert(max(abs(transform(M_GPSToENU,[2.8 0.75 0; 0 1.5 0])-[front(ith_row,:); rearLeft(ith_row,:)]),[],'all')<1e-9);

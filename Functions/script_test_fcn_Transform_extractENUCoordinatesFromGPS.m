@@ -1,5 +1,5 @@
-% script_test_fun_Transform_extractENUCoordinatesFromGPS
-% Exercises the function: fun_Transform_extractENUCoordinatesFromGPS
+% script_test_fcn_Transform_extractENUCoordinatesFromGPS
+% Exercises the function: fcn_Transform_extractENUCoordinatesFromGPS
 %
 % IVSG template: test script v1.3 (2026-12-28)
 
@@ -13,6 +13,7 @@
 % - Added checks against the known answers
 %
 % 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Renamed from script_test_fun_Transform_extractENUCoordinatesFromGPS
 % - Section titles and case numbers as in template v1.11; same checks
 
 % TO-DO:
@@ -46,7 +47,7 @@ figNum = 10001;
 titleString = 'DEMO case: the ENU positions of the three antennas, one row per time';
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 
-[front, rearLeft, rearRight, qualityMode] = fun_Transform_extractENUCoordinatesFromGPS(sampleData);
+[front, rearLeft, rearRight, qualityMode] = fcn_Transform_extractENUCoordinatesFromGPS(sampleData);
 
 % For automatic testing only: check the results
 assert(isequal(front,    [sampleData.GPS_SparkFun_Front.xEast     sampleData.GPS_SparkFun_Front.yNorth     sampleData.GPS_SparkFun_Front.zUp]));
@@ -77,7 +78,7 @@ titleString = 'TEST case: the quality is that of the worst antenna at each time'
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 
 sampleData.GPS_SparkFun_LeftRear.DGPS_mode(4) = 2;
-[~, ~, ~, qualityMode] = fun_Transform_extractENUCoordinatesFromGPS(sampleData);
+[~, ~, ~, qualityMode] = fcn_Transform_extractENUCoordinatesFromGPS(sampleData);
 assert(qualityMode(4)==2 && all(qualityMode([1:3 5:20])==6));
 
 %% Fast Mode Tests

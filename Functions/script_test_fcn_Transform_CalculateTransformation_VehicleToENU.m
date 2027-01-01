@@ -24,7 +24,7 @@
 close all
 
 [sampleData, truth] = fcn_Transform_fillSampleDrive;
-[front, rearLeft, rearRight] = fun_Transform_extractENUCoordinatesFromGPS(sampleData);
+[front, rearLeft, rearRight] = fcn_Transform_extractENUCoordinatesFromGPS(sampleData);
 antennaOffset  = truth.RearRightGPS_offset_relative_to_VehicleOrigin;
 M_GPSToVehicle = truth.M_calibration_GPS_to_Vehicle;
 

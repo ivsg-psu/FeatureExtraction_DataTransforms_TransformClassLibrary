@@ -40,7 +40,7 @@ figNum = 10001;
 titleString = 'DEMO case: run only the tests whose names match a pattern';
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 
-results = fcn_Transform_runAllTests(NamePattern='script_test_fcn_Path_*.m');
+results = fcn_Transform_runAllTests(NamePattern='script_test_fcn_Transform_convertXY*.m');
 
 % For automatic testing only: check the results
 assert(height(results)==1);

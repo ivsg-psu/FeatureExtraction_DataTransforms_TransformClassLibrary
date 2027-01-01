@@ -57,6 +57,10 @@
 %   % fcn_Transform_runAllTests, which runs them
 % - Fixed: FigNum = -1 (fast mode) stopped seven functions; it now makes
 %   % no figure
+% - Two functions have new names: fcn_Transform_convertXYtoSXY (was
+%   % fcn_Path_convertXYtoSXY) and
+%   % fcn_Transform_extractENUCoordinatesFromGPS (was fun_Transform_...).
+%   % The old names still work, with a warning, from Functions/DEPRECATED
 % - Moved to IVSG template v1.11: this script, the demo menu, three demos
 %   % as panels in DemoScripts, and the layout of functions and tests
 

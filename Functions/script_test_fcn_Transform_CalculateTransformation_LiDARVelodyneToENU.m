@@ -24,7 +24,7 @@
 close all
 
 [sampleData, truth] = fcn_Transform_fillSampleDrive;
-[front, rearLeft, rearRight] = fun_Transform_extractENUCoordinatesFromGPS(sampleData);
+[front, rearLeft, rearRight] = fcn_Transform_extractENUCoordinatesFromGPS(sampleData);
 scans = sampleData.Lidar_Velodyne_Rear.PointCloud;
 
 %% Code demos start here

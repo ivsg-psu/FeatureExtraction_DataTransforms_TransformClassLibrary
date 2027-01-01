@@ -70,7 +70,7 @@ titleString = 'TEST case: it is the same step that VehicleToENU takes inside';
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 
 [sampleData, truth] = fcn_Transform_fillSampleDrive;
-[front, rearLeft, rearRight] = fun_Transform_extractENUCoordinatesFromGPS(sampleData);
+[front, rearLeft, rearRight] = fcn_Transform_extractENUCoordinatesFromGPS(sampleData);
 M_full = fcn_Transform_CalculateTransformation_RearRightGPSToVehicle(antennaOffset, M_GPSToVehicle);
 M_GPSToENU     = fcn_Transform_CalculateTransformation_RearRightGPSToENU(front(1,:), rearLeft(1,:), rearRight(1,:));
 M_VehicleToENU = fcn_Transform_CalculateTransformation_VehicleToENU(front(1,:), rearLeft(1,:), rearRight(1,:), antennaOffset, M_GPSToVehicle);

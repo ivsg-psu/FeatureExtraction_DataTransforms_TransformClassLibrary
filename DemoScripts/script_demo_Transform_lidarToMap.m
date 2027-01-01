@@ -67,7 +67,7 @@ end
 %% The work: every result the panels show, computed first
 % A made-up drive past level ground and a wall
 [sampleData, truth] = fcn_Transform_fillSampleDrive;
-[frontENU, rearLeftENU, rearRightENU] = fun_Transform_extractENUCoordinatesFromGPS(sampleData);
+[frontENU, rearLeftENU, rearRightENU] = fcn_Transform_extractENUCoordinatesFromGPS(sampleData);
 antennaOffset  = truth.RearRightGPS_offset_relative_to_VehicleOrigin; % the rear right antenna in the vehicle frame, meters
 M_GPSToVehicle = truth.M_calibration_GPS_to_Vehicle;                  % 4x4, antenna frame to vehicle frame
 M_LidarToGPS   = truth.M_transform_LiDARVelodyne_to_RearRightGPS;     % 4x4, LiDAR frame to antenna frame

@@ -26,7 +26,7 @@ close all
 % The function has no calibration input: it always uses the calibration file
 % in the Data folder. So the scans are made again here for that calibration,
 % by going backwards from the known ENU points.
-[front, rearLeft, rearRight] = fun_Transform_extractENUCoordinatesFromGPS(sampleData);
+[front, rearLeft, rearRight] = fcn_Transform_extractENUCoordinatesFromGPS(sampleData);
 for ith_scan = 1:5
     M_LidarToENU = tform(fcn_Transform_CalculateTransformation_LiDARVelodyneToENU(front(ith_scan,:), rearLeft(ith_scan,:), rearRight(ith_scan,:)));
     pointsLidar = (M_LidarToENU\[truth.PointsENU ones(size(truth.PointsENU,1),1)].').';

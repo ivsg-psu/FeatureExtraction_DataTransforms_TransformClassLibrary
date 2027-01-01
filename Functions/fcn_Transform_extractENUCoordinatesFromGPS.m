@@ -1,13 +1,13 @@
-function [GPS_SparkFun_Front_ENU, GPS_SparkFun_LeftRear_ENU, GPS_SparkFun_RightRear_ENU,vehicleDGPS_mode] = fun_Transform_extractENUCoordinatesFromGPS(dataStructure, varargin)
+function [GPS_SparkFun_Front_ENU, GPS_SparkFun_LeftRear_ENU, GPS_SparkFun_RightRear_ENU,vehicleDGPS_mode] = fcn_Transform_extractENUCoordinatesFromGPS(dataStructure, varargin)
 
-% fun_Transform_extractENUCoordinatesFromGPS
+% fcn_Transform_extractENUCoordinatesFromGPS
 % This function takes ENU calculated data strucutre as input and outputs
 % ENU arrays for three GPS units and vehicleDGPS_mode
 %
 %
 % FORMAT:
 %
-%      [GPS_SparkFun_Front_ENU, GPS_SparkFun_LeftRear_ENU, GPS_SparkFun_RightRear_ENU,vehicleDGPS_mode] = fun_Transform_extractENUCoordinatesFromGPS(dataStructure, (fid), (fig_num))
+%      [GPS_SparkFun_Front_ENU, GPS_SparkFun_LeftRear_ENU, GPS_SparkFun_RightRear_ENU,vehicleDGPS_mode] = fcn_Transform_extractENUCoordinatesFromGPS(dataStructure, (fid), (fig_num))
 %
 % INPUTS:
 %      
@@ -48,10 +48,11 @@ function [GPS_SparkFun_Front_ENU, GPS_SparkFun_LeftRear_ENU, GPS_SparkFun_RightR
 % 2024_11_05 - Xinyu Cao, xfc5113@psu.edu
 % -- wrote the code originally
 % 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% - In fun_Transform_extractENUCoordinatesFromGPS
+% - In fcn_Transform_extractENUCoordinatesFromGPS
 %   % * Calls this library's own copy of the data-pulling function
 %
 % 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Renamed from fun_Transform_extractENUCoordinatesFromGPS
 % - Section titles and header as in template v1.11; no change to the results
 
 % TO-DO:

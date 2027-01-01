@@ -1,10 +1,10 @@
-function pathSXY = fcn_Path_convertXYtoSXY(X,Y)
-% fcn_Path_convertXYtoSXY
+function pathSXY = fcn_Transform_convertXYtoSXY(X,Y)
+% fcn_Transform_convertXYtoSXY
 % Takes XY positions and creates a SXY path where S is the path distance
 %
 % FORMAT: 
 %
-%     pathSXY = fcn_Path_convertXYtoSXY(X,Y)
+%     pathSXY = fcn_Transform_convertXYtoSXY(X,Y)
 %
 % INPUTS:
 %
@@ -24,7 +24,7 @@ function pathSXY = fcn_Path_convertXYtoSXY(X,Y)
 % EXAMPLES:
 %      
 %     See the script:
-%     script_test_fcn_Path_convertXYtoSXY.m for a full
+%     script_test_fcn_Transform_convertXYtoSXY.m for a full
 %     test suite. 
 %
 % This function was written on 2020_11_16 by S. Brennan
@@ -35,6 +35,7 @@ function pathSXY = fcn_Path_convertXYtoSXY(X,Y)
 %     - wrote the code
 %
 % 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Renamed from fcn_Path_convertXYtoSXY
 % - Section titles and header as in template v1.11; no change to the results
 
 % TO-DO:

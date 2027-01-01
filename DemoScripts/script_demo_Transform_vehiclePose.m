@@ -68,7 +68,7 @@ end
 % The antenna positions of a made-up drive, in ENU: one row per time, 0.1 s
 % apart
 [sampleData, truth] = fcn_Transform_fillSampleDrive;
-[frontENU, rearLeftENU, rearRightENU] = fun_Transform_extractENUCoordinatesFromGPS(sampleData);
+[frontENU, rearLeftENU, rearRightENU] = fcn_Transform_extractENUCoordinatesFromGPS(sampleData);
 
 % The axes of the GPS frame at the first time
 [xUnitGPS, yUnitGPS] = fcn_Transform_constructOrthonormalBasis_GPSCoordinateSystem(frontENU(1,:), rearLeftENU(1,:), rearRightENU(1,:));

@@ -1,5 +1,5 @@
-% script_test_fcn_Path_convertXYtoSXY
-% Exercises the function: fcn_Path_convertXYtoSXY
+% script_test_fcn_Transform_convertXYtoSXY
+% Exercises the function: fcn_Transform_convertXYtoSXY
 %
 % IVSG template: test script v1.3 (2026-12-28)
 
@@ -9,6 +9,7 @@
 % - wrote the code originally
 %
 % 2027_01_01 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Renamed from script_test_fcn_Path_convertXYtoSXY
 % - Section titles and case numbers as in template v1.11; same checks
 
 % TO-DO:
@@ -42,7 +43,7 @@ fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 
 X = [0; 3; 3]; % meters
 Y = [0; 4; 6];
-pathSXY = fcn_Path_convertXYtoSXY(X, Y);
+pathSXY = fcn_Transform_convertXYtoSXY(X, Y);
 
 % For automatic testing only: check the results
 assert(isequal(pathSXY,[0 0 0; 5 3 4; 7 3 6]));
@@ -71,7 +72,7 @@ fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 
 flagFailed = false;
 try
-    fcn_Path_convertXYtoSXY([1;2],[1;2;3]);
+    fcn_Transform_convertXYtoSXY([1;2],[1;2;3]);
 catch
     flagFailed = true;
 end
@@ -115,7 +116,7 @@ fprintf(1,'Figure: 8XXXXXX: FAST mode cases\n');
 
 %% Fail conditions
 if 1==0
-    fcn_Path_convertXYtoSXY([1;2],[1;2;3]);
+    fcn_Transform_convertXYtoSXY([1;2],[1;2;3]);
 end
 
 %% Functions follow

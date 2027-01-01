@@ -120,7 +120,7 @@ To get a local copy up and running follow these simple steps.
 
 The following are the top level directories within the repository:
 <ul>
- <li>Functions folder: Contains all functions and their test scripts. The TimeRelated folder inside it holds the functions that line up sensor times.</li>
+ <li>Functions folder: Contains all functions and their test scripts. The TimeRelated folder inside it holds the functions that line up sensor times. The DEPRECATED folder keeps two old function names working; new code should use the new names.</li>
  <li>DemoScripts folder: The demos that the menu of script_demo_Transform.m runs.</li>
  <li>Data folder: Calibration files of the mapping van, and example data.</li>
  <li>Documents folder: One explanation file per demo, and other documents.</li>
@@ -158,7 +158,7 @@ Each has a test script with examples, and a header that explains its inputs and 
 | fcn_Transform_convertLLA2ENU | Converts the GPS positions in a data structure to ENU |
 | fcn_Transform_fillGPSENUFields | Does the same for raw data |
 | fcn_Transform_convertAltitudeToEllipsoidHeight | Gives the height above the WGS84 ellipsoid: altitude plus GeoSep |
-| fun_Transform_extractENUCoordinatesFromGPS | Takes the ENU positions of the three antennas out of a data structure |
+| fcn_Transform_extractENUCoordinatesFromGPS | Takes the ENU positions of the three antennas out of a data structure |
 | fcn_Transform_constructOrthonormalBasis_GPSCoordinateSystem | Gives the axes of the GPS frame from three antenna positions |
 | fcn_Transform_estimateVehiclePoseinENU | Gives the vehicle's position, roll, pitch and yaw at each time |
 | fcn_Transform_transformLiDARToVehicle | Moves LiDAR scans to the vehicle frame |
@@ -171,7 +171,7 @@ Each has a test script with examples, and a header that explains its inputs and 
 | fcn_Transform_CreateTransformationMatrix, fcn_Transform_createTransformMatrix | Make a transform from a position and three angles |
 | fcn_Transform_CalculateAnglesofRotation | Gives roll, pitch and yaw from a transform |
 | fcn_Transform_CalculateAngleBetweenVectors | Gives the angle between two vectors |
-| fcn_Path_convertXYtoSXY | Gives the distance along a path |
+| fcn_Transform_convertXYtoSXY | Gives the distance along a path |
 | fcn_Transform_runAllTests | Runs all test scripts and lists the results |
 | fcn_Transform_demoPanels, fcn_Transform_demoMenu, fcn_Transform_demoIcon | Play the demos and show their menu; copied from the IVSG template |
 
@@ -185,6 +185,13 @@ In the TimeRelated folder:
 | fcn_Transform_TrimByCommonGPS | Starts all sensors at the same time |
 | fcn_Transform_synchronizeGPSToLiDARTime | Gives the GPS data at the time of each scan |
 | fcn_Transform_splitPointCloudByTime | Cuts scans into short pieces of time |
+
+Two functions have new names. The old names still work, with a warning, from the DEPRECATED folder:
+
+| Old name | New name |
+|---|---|
+| fcn_Path_convertXYtoSXY | fcn_Transform_convertXYtoSXY |
+| fun_Transform_extractENUCoordinatesFromGPS | fcn_Transform_extractENUCoordinatesFromGPS |
 
 <a href="#featureextraction_datatransforms_transformclasslibrary">Back to top</a>
 
